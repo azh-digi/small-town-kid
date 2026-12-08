@@ -22,7 +22,7 @@
 --landecon:#0e7490; --landecon-bg:#e0f2f7; --mao:#be123c; --mao-bg:#ffe4e6;
 --arcgis:#111113; --arcgis-bg:#eaecf0; --carto:#854d0e; --carto-bg:#fef0c7;
 --mgmt:#7c3aed; --mgmt-bg:#f0e8fd; --nannong:#15803d; --nannong-bg:#dcfce7;
---basket:#c2410c; --basket-bg:#ffedd5;
+--basket:#ea580c; --basket-bg:#ffedd5;
 --econ:#b45309; --econ-bg:#fef3c7;
 --politics:#6941c6; --politics-bg:#ebe9fe; --morality:#c01048; --morality-bg:#ffe4ec;
 --history:#9a3412; --history-bg:#fdeadd;
@@ -752,7 +752,7 @@ var ALIASES = {
 "土地经济学":["土经"],
 "土地资源学":["土资","土地"],
 "地图学":["地图"],
-"ArcGIS":["GIS"],
+"ArcGIS":["GIS","地理信息系统","地信","地理信息"],
 "管理学":["管理"],
 "南农有关信息":["南农","南京农业大学"],
 "篮球课":["篮球"],
@@ -762,12 +762,101 @@ var ALIASES = {
 "中国近现代史纲要":["近现代史","史纲","中国近现代史"]
 };
 
-/* 资料数据（由管理台同步，getpublishedcontent version 59）：每条含 channel 主科目、
+/* 资料数据（由管理台同步，getpublishedcontent version 70）：每条含 channel 主科目、
 secondaryChannel 副科目（选填）、type 类型、version 版本号、updatedAt 更新时间、
 updateNote 最新更新说明（选填）、yearTerm 年份学期（选填）、chapter 章节专题（选填）、
 source 来源（选填）、verifyStatus 核实状态（选填）、files:[{name,meta,link}]（link 为文件链接，
 PDF/图片预览、其他下载）。 */
 var POSTS = [{
+id:"30",
+categoryId:4,
+channel:"测量学",
+type:"真题",
+sharer:"匿名",
+time:"2026-12-08T16:02:00Z",
+publishedAt:"2026-12-08T16:02:00Z",
+updatedAt:"2026-12-08T16:02:00Z",
+version:1,
+yearTerm:"2023",
+source:"南京农业大学试题纸",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"测量学2023年期末试卷",
+desc:"南京农业大学《测量学》2023年期末考试真题（扫描版），共3页。",
+detail:"南京农业大学《测量学》2023年期末考试真题（扫描版），共3页。",
+tags:["真题","测量学","2023"],
+files:[{name:"测量学_2023年期末试卷_匿名.pdf", meta:"PDF · 0.94MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E6%B5%8B%E9%87%8F%E5%AD%A6_2023%E5%B9%B4%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
+id:"29",
+categoryId:7,
+channel:"ArcGIS",
+type:"真题",
+sharer:"匿名",
+time:"2026-12-08T16:01:00Z",
+publishedAt:"2026-12-08T16:01:00Z",
+updatedAt:"2026-12-08T16:01:00Z",
+version:1,
+yearTerm:"2025-2026第一学期",
+source:"南京农业大学试题纸",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"地理信息系统期末试题A卷（2025-2026，符老师班）",
+desc:"南京农业大学《地理信息系统》2025-2026学年第一学期期末考试真题A卷（符老师班，课程号ScPM3405，必修3学分），共2页：选择题、名词解释、简答题等。",
+detail:"南京农业大学《地理信息系统》2025-2026学年第一学期期末考试真题A卷（符老师班，课程号ScPM3405，必修3学分），共2页：选择题、名词解释、简答题等。",
+tags:["真题","地理信息系统","符老师班"],
+files:[{name:"地理信息系统_2025-2026期末试题A卷_匿名.pdf", meta:"PDF · 0.22MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E5%9C%B0%E7%90%86%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F_2025-2026%E6%9C%9F%E6%9C%AB%E8%AF%95%E9%A2%98A%E5%8D%B7_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
+id:"28",
+categoryId:1,
+channel:"土地资源学",
+type:"真题",
+sharer:"匿名",
+time:"2026-12-08T16:00:00Z",
+publishedAt:"2026-12-08T16:00:00Z",
+updatedAt:"2026-12-08T16:00:00Z",
+version:1,
+yearTerm:"2025-2026第一学期",
+source:"南京农业大学试题纸",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"土地资源学期末试题A卷（2025-2026）",
+desc:"南京农业大学《土地资源学》2025-2026学年第一学期期末考试真题A卷（课程号ScPM3401，必修2学分），共3页：填空题、名词解释、简答题、论述题等。",
+detail:"南京农业大学《土地资源学》2025-2026学年第一学期期末考试真题A卷（课程号ScPM3401，必修2学分），共3页：填空题、名词解释、简答题、论述题等。",
+tags:["真题","土地资源学"],
+files:[{name:"土地资源学_2025-2026期末试题A卷_匿名.pdf", meta:"PDF · 0.37MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E5%9C%9F%E5%9C%B0%E8%B5%84%E6%BA%90%E5%AD%A6_2025-2026%E6%9C%9F%E6%9C%AB%E8%AF%95%E9%A2%98A%E5%8D%B7_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
+id:"27",
+categoryId:5,
+channel:"土地经济学",
+type:"真题",
+sharer:"匿名",
+time:"2026-12-08T15:58:11Z",
+publishedAt:"2026-12-08T15:58:11Z",
+updatedAt:"2026-12-08T15:58:11Z",
+version:1,
+updateNote:"asen 微信上传，匿名上架",
+yearTerm:"2025-2026第一学期",
+source:"南京农业大学试题纸",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"土地经济学真题（2025-2026，蓝老师班）",
+desc:"南京农业大学《土地经济学》2025-2026学年第一学期期末考试真题A卷（蓝老师班，课程号ScPM3407，必修3学分），共3页：单项选择题、判断题、名词解释、简答题、计算题、论述题。",
+detail:"南京农业大学《土地经济学》2025-2026学年第一学期期末考试真题A卷（蓝老师班，课程号ScPM3407，必修3学分），共3页：单项选择题、判断题、名词解释、简答题、计算题、论述题。",
+tags:["真题","土地经济学","蓝老师班"],
+files:[{name:"土地经济学_2025真题蓝老师班_匿名.pdf", meta:"PDF · 0.49MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E5%9C%9F%E5%9C%B0%E7%BB%8F%E6%B5%8E%E5%AD%A6_2025%E7%9C%9F%E9%A2%98%E8%93%9D%E8%80%81%E5%B8%88%E7%8F%AD_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
 id:"26",
 categoryId:15,
 channel:"中国近现代史纲要",
