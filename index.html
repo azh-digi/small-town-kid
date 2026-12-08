@@ -23,6 +23,7 @@
 --arcgis:#111113; --arcgis-bg:#eaecf0; --carto:#854d0e; --carto-bg:#fef0c7;
 --mgmt:#7c3aed; --mgmt-bg:#f0e8fd; --nannong:#15803d; --nannong-bg:#dcfce7;
 --basket:#c2410c; --basket-bg:#ffedd5;
+--econ:#b45309; --econ-bg:#fef3c7;
 --other:#54606b; --other-bg:#e8ecef; --pin:#9a5b00; --pin-bg:#fdf0d5;
 --avatar-bg:#f2f2ef; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(30,36,33,.07),0 4px 14px rgba(30,36,33,.05);
@@ -36,6 +37,7 @@
 --arcgis:#6fc3dd; --arcgis-bg:#17333d; --carto:#e0a3c6; --carto-bg:#38222f;
 --mgmt:#c9aef7; --mgmt-bg:#2e2445; --nannong:#6fce8f; --nannong-bg:#1d3326;
 --basket:#fda26b; --basket-bg:#3a2415;
+--econ:#f0b26b; --econ-bg:#3a2a12;
 --other:#a7b4bf; --other-bg:#2a3238; --pin:#e6b95c; --pin-bg:#38300f;
 --avatar-bg:#e8e8e4; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);}
@@ -168,6 +170,7 @@ box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
 .b-mgmt{background:var(--mgmt-bg);color:var(--mgmt)}
 .b-nannong{background:var(--nannong-bg);color:var(--nannong)}
 .b-basket{background:var(--basket-bg);color:var(--basket)}
+.b-econ{background:var(--econ-bg);color:var(--econ)}
 .b-other{background:var(--other-bg);color:var(--other)}
 .material-card h3{margin:10px 0 6px;font-size:18px;line-height:1.4}
 .titlebtn{background:none;border:0;padding:2px 0;text-align:left;font:inherit;font-weight:700;cursor:pointer}
@@ -695,7 +698,8 @@ var CHANNELS = [
 {id:8, name:"地图学", color:"var(--carto)", cls:"b-carto"},
 {id:9, name:"管理学", color:"var(--mgmt)", cls:"b-mgmt"},
 {id:10, name:"南农有关信息", color:"var(--nannong)", cls:"b-nannong"},
-{id:11, name:"篮球课", color:"#ea580c", cls:"b-basket"}
+{id:11, name:"篮球课", color:"#ea580c", cls:"b-basket"},
+{id:12, name:"经济学", color:"#b45309", cls:"b-econ"}
 ];
 var TYPES = ["全部类型","真题","复习提纲","重点笔记","专题资料","其他"];
 var ALIASES = {
@@ -708,10 +712,11 @@ var ALIASES = {
 "ArcGIS":["GIS"],
 "管理学":["管理"],
 "南农有关信息":["南农","南京农业大学"],
-"篮球课":["篮球"]
+"篮球课":["篮球"],
+"经济学":["经济","经济学原理","西方经济学"]
 };
 
-/* 资料数据（由管理台同步，getpublishedcontent version 18）：每条含 channel 主科目、
+/* 资料数据（由管理台同步，getpublishedcontent version 37）：每条含 channel 主科目、
 secondaryChannel 副科目（选填）、type 类型、version 版本号、updatedAt 更新时间、
 updateNote 最新更新说明（选填）、yearTerm 年份学期（选填）、chapter 章节专题（选填）、
 source 来源（选填）、verifyStatus 核实状态（选填）、files:[{name,meta,link}]（link 为文件链接，
@@ -920,6 +925,138 @@ detail:"篮球课理论题库：篮球规则、历史、技战术、运动损伤
 tags:["题库","含答案","篮球规则","理论考试"],
 files:[{name:"篮球课_理论题库含答案_匿名.docx", meta:"Word · 0.03MB",
 link:"https://azh-digi.github.io/small-town-kid/files/%E7%AF%AE%E7%90%83%E8%AF%BE_%E7%90%86%E8%AE%BA%E9%A2%98%E5%BA%93%E5%90%AB%E7%AD%94%E6%A1%88_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"12",
+categoryId:12,
+channel:"经济学",
+type:"复习提纲",
+sharer:"匿名",
+time:"2026-12-08T01:00:00Z",
+publishedAt:"2026-12-08T01:00:00Z",
+updatedAt:"2026-12-08T01:00:00Z",
+version:1,
+yearTerm:"2024-2025第二学期",
+chapter:"绪论、供求理论、弹性理论等",
+source:"南京农业大学课程笔记",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"经济学原理复习提纲（课程笔记）",
+desc:"南京农业大学《经济学原理》课程笔记及复习提纲（公共管理学院本科一年级，必修闭卷，4学分），含绪论、供求理论、弹性理论等章节要点。",
+detail:"南京农业大学《经济学原理》课程笔记及复习提纲（公共管理学院本科一年级，必修闭卷，4学分），含绪论、供求理论、弹性理论等章节要点。",
+tags:["复习提纲","课程笔记","经济学原理","供求理论","弹性理论"],
+files:[{name:"经济学_经济学原理复习提纲_匿名.docx", meta:"Word · 0.05MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%8E%9F%E7%90%86%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"13",
+categoryId:12,
+channel:"经济学",
+type:"重点笔记",
+sharer:"匿名",
+time:"2026-12-08T01:01:00Z",
+publishedAt:"2026-12-08T01:01:00Z",
+updatedAt:"2026-12-08T01:01:00Z",
+version:1,
+chapter:"经济学发展史、稀缺性与机会成本、需求供给均衡等",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"经济学原理重点笔记",
+desc:"经济学原理详细重点笔记，涵盖经济学发展史、稀缺性与机会成本、需求供给均衡等核心内容，图文并茂。",
+detail:"经济学原理详细重点笔记，涵盖经济学发展史、稀缺性与机会成本、需求供给均衡等核心内容，图文并茂。",
+tags:["重点笔记","经济学原理","机会成本","需求供给均衡"],
+files:[{name:"经济学_经济学原理重点笔记_匿名.docx", meta:"Word · 7.7MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%8E%9F%E7%90%86%E9%87%8D%E7%82%B9%E7%AC%94%E8%AE%B0_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"14",
+categoryId:12,
+channel:"经济学",
+type:"专题资料",
+sharer:"匿名",
+time:"2026-12-08T01:02:00Z",
+publishedAt:"2026-12-08T01:02:00Z",
+updatedAt:"2026-12-08T01:02:00Z",
+version:1,
+yearTerm:"2024-2025第二学期",
+chapter:"绪论、微观与宏观各章核心名词解释",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"经济学原理名词解释专题",
+desc:"《经济学原理》名词解释专题整理，涵盖绪论、微观与宏观各章核心名词解释，适合考前速记。",
+detail:"《经济学原理》名词解释专题整理，涵盖绪论、微观与宏观各章核心名词解释，适合考前速记。",
+tags:["专题资料","名词解释","经济学原理","考前速记"],
+files:[{name:"经济学_经济学原理名词解释专题_匿名.docx", meta:"Word · 0.03MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%8E%9F%E7%90%86%E5%90%8D%E8%AF%8D%E8%A7%A3%E9%87%8A%E4%B8%93%E9%A2%98_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"15",
+categoryId:12,
+channel:"经济学",
+type:"真题",
+sharer:"匿名",
+time:"2026-12-08T01:03:00Z",
+publishedAt:"2026-12-08T01:03:00Z",
+updatedAt:"2026-12-08T01:03:00Z",
+version:1,
+yearTerm:"2023-2024第二学期",
+source:"南京农业大学试题纸",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"经济学原理A卷真题（2023-2024）",
+desc:"南京农业大学《经济学原理》期末考试真题 A 卷（2023~2024 学年第二学期，公共管理学院 2023 级，课程号 ScPM2003，必修 4 学分），共 6 页。",
+detail:"南京农业大学《经济学原理》期末考试真题 A 卷（2023~2024 学年第二学期，公共管理学院 2023 级，课程号 ScPM2003，必修 4 学分），共 6 页。",
+tags:["真题","经济学原理","A卷","2023-2024"],
+files:[{name:"经济学_经济学原理A卷2023-2024_匿名.pdf", meta:"PDF · 0.21MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%8E%9F%E7%90%86A%E5%8D%B72023-2024_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
+id:"16",
+categoryId:12,
+channel:"经济学",
+type:"专题资料",
+sharer:"匿名",
+time:"2026-12-08T01:04:00Z",
+publishedAt:"2026-12-08T01:04:00Z",
+updatedAt:"2026-12-08T01:04:00Z",
+version:1,
+chapter:"微观部分全覆盖",
+source:"马工程《西方经济学（上册）》第2版配套",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"西方经济学上册复习笔记与习题详解",
+desc:"马工程《西方经济学（上册）》（第2版）配套复习笔记、课后习题详解与考研真题详解，微观部分全覆盖，共 211 页。",
+detail:"马工程《西方经济学（上册）》（第2版）配套复习笔记、课后习题详解与考研真题详解，微观部分全覆盖，共 211 页。",
+tags:["专题资料","西方经济学","复习笔记","习题详解","微观"],
+files:[{name:"经济学_上册复习笔记与习题详解_匿名.pdf", meta:"PDF · 5.4MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E4%B8%8A%E5%86%8C%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0%E4%B8%8E%E4%B9%A0%E9%A2%98%E8%AF%A6%E8%A7%A3_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
+id:"17",
+categoryId:12,
+channel:"经济学",
+type:"专题资料",
+sharer:"匿名",
+time:"2026-12-08T01:05:00Z",
+publishedAt:"2026-12-08T01:05:00Z",
+updatedAt:"2026-12-08T01:05:00Z",
+version:1,
+chapter:"考研真题精选＋宏观章节题库",
+source:"马工程《西方经济学（下册）》第2版配套",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"西方经济学下册配套题库（考研真题精选＋章节题库）",
+desc:"马工程《西方经济学（下册）》（第2版）配套题库：考研真题精选（名词解释、简答、计算、论述）＋宏观章节题库，共 169 页。",
+detail:"马工程《西方经济学（下册）》（第2版）配套题库：考研真题精选（名词解释、简答、计算、论述）＋宏观章节题库，共 169 页。",
+tags:["专题资料","西方经济学","题库","考研真题","宏观"],
+files:[{name:"经济学_下册配套题库_匿名.pdf", meta:"PDF · 3.3MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E4%B8%8B%E5%86%8C%E9%85%8D%E5%A5%97%E9%A2%98%E5%BA%93_%E5%8C%BF%E5%90%8D.pdf"}],
 reviews:[]
 }];
 
@@ -1400,7 +1537,7 @@ return '<div class="empty">'+icon+'<h3>还没有收藏的资料</h3>'
 if(state.view==="files"){
 var filesTitle = state.channel==="全部"? "文件库还是空的": "「"+state.channel+"」还没有文件";
 var filesInvite = state.channel==="全部"
-? "投稿的课程资料、提纲和笔记审核收录后，文件会按十一个科目汇总到这里，方便一次找齐。"
+? "投稿的课程资料、提纲和笔记审核收录后，文件会按十二个科目汇总到这里，方便一次找齐。"
 : "这个科目的资料审核收录后，文件会汇总到这里。你手里有的话，发到 digiasen0514@163.com，审核后就收录到这个科目。";
 return '<div class="empty">'+icon+'<h3>'+esc(filesTitle)+'</h3>'
 + '<p>'+filesInvite+'</p>'
