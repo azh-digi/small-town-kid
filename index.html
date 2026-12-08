@@ -122,6 +122,22 @@ display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
 .recent-empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;
 padding:16px;text-align:center;color:var(--muted);font-size:14.5px}
 
+/* ---- 总站榜单 ---- */
+.board-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.board-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+box-shadow:var(--shadow);padding:12px 14px;text-align:left;min-height:132px;
+display:flex;flex-direction:column;gap:3px;width:100%}
+button.board-card:hover{border-color:var(--accent)}
+.board-card .blabel{color:var(--muted);font-size:13px;font-weight:700;
+display:flex;align-items:center;gap:6px}
+.board-card .blabel svg{color:var(--accent);flex:none}
+.board-card .bvalue{font-size:20px;font-weight:800;line-height:1.25;color:var(--accent)}
+.board-card .bvalue.stars-value{color:var(--pin);font-size:17px;letter-spacing:.5px}
+.board-card .btitle{font-weight:700;font-size:14.5px;line-height:1.4;word-break:break-word}
+.board-card .bmeta{color:var(--muted);font-size:12.5px}
+.board-card .bempty{color:var(--muted);font-size:14px}
+.board-note{color:var(--muted);font-size:13px;margin:8px 2px 0}
+
 /* ---- 工具栏 ---- */
 .toolbar{position:sticky;top:0;z-index:6;background:var(--bg);padding:10px 0 8px;
 border-bottom:1px solid var(--line);margin-top:6px}
@@ -399,6 +415,7 @@ opacity:1;pointer-events:auto}
 padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
 .subject-grid{grid-template-columns:repeat(2,1fr)}
+.board-grid{grid-template-columns:repeat(2,1fr)}
 .announce-toggle{display:inline-block;background:none;border:0;color:var(--accent);
 font-weight:700;padding:6px 0;min-height:36px;font-size:14px}
 .announce.collapsed p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -479,6 +496,10 @@ h1{font-size:24px}
 年份学期：（选填，如 2025秋）
 章节专题：（选填）</div></div>
 </section>
+
+<h2 class="home-h">总站榜单</h2>
+<div class="board-grid" id="boardGrid" aria-live="polite"></div>
+<p class="board-note">点击量按打开资料详情计，下载量按点开或下载文件计，两项从榜单上线后开始累计；评价量与星级按现有评价统计。同一会话重复点同一份资料只计一次。</p>
 
 <h2 class="home-h">按科目查阅</h2>
 <div class="subject-grid" id="subjectGrid"></div>
@@ -1486,6 +1507,160 @@ var sum = ratingSummary([post]);
 el.innerHTML = ratingSummaryInner(sum, post.example);
 el.className = "rrating" + (sum.n? "": " none");
 });
+renderLeaderboard();
+}
+/* ---- 总站榜单：最高点击量 / 最高下载量 / 最高评价量 / 最高星级 ----
+点击与下载没有现成的统计表，借用评价表存统计行：page_id = stat-click-<资料id> /
+stat-download-<资料id>，昵称「系统统计」，不进任何资料的评价列表（评价按
+page_id = post-<资料id> 精确查询）。同一会话对同一份资料只计一次。 */
+var statCounts = {click:{}, download:{}};
+var statState = "loading";
+function statCount(kind, id){ return statCounts[kind][id] || 0;}
+function recordStat(kind, id){
+var key = "stk-stat-" + kind + "-" + id;
+try{
+if(window.sessionStorage.getItem(key) === "1") return;
+window.sessionStorage.setItem(key, "1");
+}catch(e){}
+statCounts[kind][id] = statCount(kind, id) + 1;
+renderLeaderboard();
+fetchWithTimeout(SUPABASE_COMMENTS_URL, {
+method: "POST",
+headers: supabaseHeaders({
+"Content-Type": "application/json",
+"Prefer": "return=minimal"
+}),
+body: JSON.stringify({
+page_id: "stat-" + kind + "-" + id,
+nick: "系统统计",
+rating: 5,
+content: kind
+})
+}).then(function(res){
+if(!res.ok) throw new Error("stat record failed: " + res.status);
+}).catch(function(){
+statCounts[kind][id] = Math.max(0, statCount(kind, id) - 1);
+try{ window.sessionStorage.removeItem(key);}catch(e){}
+renderLeaderboard();
+});
+}
+function loadStats(){
+var url = SUPABASE_COMMENTS_URL
++ "?select=page_id&page_id=like.stat-*&limit=10000";
+fetchWithTimeout(url, {headers: supabaseHeaders()})
+.then(function(res){
+if(!res.ok) throw new Error("stats load failed: " + res.status);
+return res.json();
+})
+.then(function(rows){
+var known = {};
+POSTS.forEach(function(p){ known[p.id] = true;});
+var loaded = {click:{}, download:{}};
+(Array.isArray(rows)? rows: []).forEach(function(row){
+var m = String(row.page_id || "").match(/^stat-(click|download)-(.+)$/);
+if(m && known[m[2]]) loaded[m[1]][m[2]] = (loaded[m[1]][m[2]] || 0) + 1;
+});
+["click","download"].forEach(function(kind){
+Object.keys(loaded[kind]).forEach(function(id){
+statCounts[kind][id] = Math.max(statCount(kind, id), loaded[kind][id]);
+});
+});
+statState = "ready";
+})
+.catch(function(){ statState = "error";})
+.then(function(){ renderLeaderboard();});
+}
+function boardIcon(kind){
+var paths = {
+click: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+reviews: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+stars: '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/>'
+};
+return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
++ paths[kind] + '</svg>';
+}
+function renderLeaderboard(){
+var grid = document.getElementById("boardGrid");
+if(!grid) return;
+var entries = POSTS.filter(function(p){ return!p.example;}).map(function(p){
+var sum = ratingSummary([p]);
+return {p:p, click:statCount("click", p.id),
+download:statCount("download", p.id),
+reviews:sum.n, avg:sum.avg, pending:sum.pending};
+});
+var reviewsPending = entries.some(function(e){ return e.pending;});
+function topBy(score, tieScore){
+var best = null, ties = 0;
+entries.forEach(function(e){
+if(score(e) <= 0) return;
+if(!best || score(e) > score(best)
+|| (score(e) === score(best) && tieScore(e) > tieScore(best))){
+best = e; ties = 1;
+} else if(score(e) === score(best) && tieScore(e) === tieScore(best)){
+ties++;
+}
+});
+return best? {entry:best, ties:ties}: null;
+}
+function statEmpty(kind){
+if(statState === "loading") return "统计加载中…";
+if(statState === "error") return "统计加载失败，稍后再试";
+return kind === "click"
+? "暂无记录，等第一份资料被点开"
+: "暂无记录，等第一份资料被下载";
+}
+function reviewEmpty(){
+return reviewsPending? "评价加载中…": "暂无评价";
+}
+var cards = [
+{kind:"click", label:"最高点击量",
+top: topBy(function(e){ return e.click;}, function(e){ return e.download;}),
+value: function(e){ return e.click + " 次";},
+empty: statEmpty("click")},
+{kind:"download", label:"最高下载量",
+top: topBy(function(e){ return e.download;}, function(e){ return e.click;}),
+value: function(e){ return e.download + " 次";},
+empty: statEmpty("download")},
+{kind:"reviews", label:"最高评价量",
+top: topBy(function(e){ return e.reviews;},
+function(e){ return e.avg === null? 0: e.avg;}),
+value: function(e){ return e.reviews + " 条评价";},
+empty: reviewEmpty()},
+{kind:"stars", label:"最高星级",
+top: topBy(function(e){ return e.avg === null? 0: e.avg;},
+function(e){ return e.reviews;}),
+value: function(e){ return starString(e.avg) + " " + e.avg.toFixed(1);},
+valueCls: " stars-value",
+empty: reviewEmpty()}
+];
+grid.innerHTML = cards.map(function(card){
+var head = '<span class="blabel">' + boardIcon(card.kind)
++ esc(card.label) + '</span>';
+if(!card.top){
+return '<div class="board-card">' + head
++ '<span class="bempty">' + esc(card.empty) + '</span></div>';
+}
+var e = card.top.entry, p = e.p;
+var meta = (postChannels(p)[0] || "") + " · " + postType(p);
+if(card.kind === "stars") meta += " · " + e.reviews + " 条评价";
+if(card.kind === "reviews" && e.avg !== null)
+meta += " · 平均 " + e.avg.toFixed(1) + " 星";
+if(card.top.ties > 1) meta += " · 并列 " + card.top.ties + " 份";
+return '<button type="button" class="board-card" data-board-post="'
++ esc(p.id) + '" aria-label="' + esc(card.label) + "：" + esc(p.title)
++ "，" + esc(card.value(e)) + '">'
++ head
++ '<span class="bvalue' + (card.valueCls || "") + '">'
++ esc(card.value(e)) + '</span>'
++ '<span class="btitle">' + esc(p.title) + '</span>'
++ '<span class="bmeta">' + esc(meta) + '</span></button>';
+}).join("");
+Array.prototype.forEach.call(
+grid.querySelectorAll("[data-board-post]"), function(btn){
+btn.addEventListener("click", function(){
+openDetail(btn.getAttribute("data-board-post"));});
+});
 }
 function fileLinkOf(p, f){
 var link = f.link || f.url || f.href || f.fileLink || "";
@@ -1533,12 +1708,12 @@ if(link){
 var backup = backupLinkOf(link);
 if(backup){
 inner += '</span></span><span class="file-actions">'
-+ '<a class="fileact file-link" href="'+esc(link)
++ '<a class="fileact file-link" data-download-post="'+esc(p.id)+'" href="'+esc(link)
 + '" target="_blank" rel="noopener noreferrer"'
 + (preview? "": ' download') + ' aria-label="'
 + (preview? "预览文件 ": "下载文件 ") + esc(f.name) + '">'
 + (preview? "预览": "下载文件") + '</a>'
-+ '<a class="fileact backup" href="'+esc(backup)
++ '<a class="fileact backup" data-download-post="'+esc(p.id)+'" href="'+esc(backup)
 + '" target="_blank" rel="noopener noreferrer" download aria-label="备用下载文件 '
 + esc(f.name) + '">备用下载（慢了点这个）</a></span>';
 return '<div class="filechip has-backup'+(prominent? " prominent": "")+'">'
@@ -1546,7 +1721,7 @@ return '<div class="filechip has-backup'+(prominent? " prominent": "")+'">'
 }
 inner += '</span></span>'
 + '<span class="fileact">'+(preview? "预览": "下载文件")+'</span>';
-return '<a class="filechip file-link'+(prominent? " prominent": "")+'" href="'+esc(link)
+return '<a class="filechip file-link'+(prominent? " prominent": "")+'" data-download-post="'+esc(p.id)+'" href="'+esc(link)
 + '" target="_blank" rel="noopener noreferrer"'
 + (preview? "": ' download') + ' aria-label="'
 + (preview? "预览文件 ": "下载文件 ") + esc(f.name) + '">' + inner + '</a>';
@@ -2102,6 +2277,7 @@ function openDetail(id){
 var p = null;
 POSTS.forEach(function(x){ if(x.id===id) p = x;});
 if(!p) return;
+recordStat("click", p.id);
 var channels = postChannels(p);
 var kv = '<dt>科目</dt><dd>'+esc(channels[0] || "")
 + (channels.length > 1? "（副科目："+esc(channels.slice(1).join("、"))+"）": "")
@@ -2716,8 +2892,14 @@ submitBtn.textContent = "提交意见";
 });
 });
 
+document.addEventListener("click", function(ev){
+var a = ev.target && ev.target.closest
+? ev.target.closest("a[data-download-post]"): null;
+if(a) recordStat("download", a.getAttribute("data-download-post"));
+});
 renderHome();
 render();
+loadStats();
 loadChat();
 loadOpinions();
 POSTS.forEach(function(p){ fetchReviews(p);});
