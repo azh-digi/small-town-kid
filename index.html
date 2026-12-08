@@ -102,11 +102,13 @@ display:inline-flex;align-items:center;justify-content:center;min-height:46px}
 .home-h{font-size:17px;margin:20px 2px 10px}
 .subject-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .subject-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;
-box-shadow:var(--shadow);padding:12px 14px;text-align:left;min-height:82px;
+box-shadow:var(--shadow);padding:12px 14px;text-align:left;min-height:112px;
 display:flex;flex-direction:column;gap:2px}
 .subject-card:hover{border-color:var(--accent)}
 .subject-card .sname{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px}
 .subject-card .scount{color:var(--muted);font-size:13px}
+.subject-card .srating{color:var(--pin);font-weight:700;font-size:13px;letter-spacing:.5px}
+.subject-card .srating.none{color:var(--muted);font-weight:400}
 .subject-card .sdate{color:var(--muted);font-size:12.5px}
 .recent-list{display:flex;flex-direction:column;gap:8px}
 .recent-row{background:var(--surface);border:1px solid var(--line);border-radius:12px;
@@ -114,6 +116,8 @@ box-shadow:var(--shadow);padding:10px 14px;min-height:52px;width:100%;text-align
 display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
 .recent-row:hover{border-color:var(--accent)}
 .recent-row .rtitle{font-weight:700;flex:1 1 220px;min-width:0;word-break:break-word}
+.recent-row .rrating{color:var(--pin);font-weight:700;font-size:13px;letter-spacing:.5px;white-space:nowrap}
+.recent-row .rrating.none{color:var(--muted);font-weight:400}
 .recent-row .rmeta{color:var(--muted);font-size:13px;white-space:nowrap}
 .recent-empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;
 padding:16px;text-align:center;color:var(--muted);font-size:14.5px}
@@ -184,7 +188,9 @@ box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
 .titlebtn:hover{color:var(--accent)}
 .material-card .desc{margin:0;color:var(--muted);font-size:14.5px}
 .meta-line{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:13.5px;margin-top:9px}
-.meta-line .rating{color:var(--pin);font-weight:700}
+.rating{color:var(--pin);font-weight:700;letter-spacing:.5px}
+.rating.none{color:var(--muted);font-weight:400}
+.rstars,.rcount{white-space:nowrap}
 .filechip{display:flex;align-items:center;gap:10px;background:var(--surface-2);
 border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;
 text-decoration:none;color:inherit}
@@ -1425,6 +1431,62 @@ if(avg === null) return "";
 var n = approvedReviews(p).length;
 return "★ " + avg.toFixed(1) + "（" + n + " 条评价" + (p.example? "·示例": "") + "）";
 }
+/* 星级汇总：单份资料传 [p]，一个科目传该科目全部资料（按评价条数加权平均） */
+function ratingSummary(posts){
+var sum = 0, n = 0, pending = false;
+posts.forEach(function(p){
+approvedReviews(p).forEach(function(r){ sum += Number(r.stars) || 0; n++;});
+var st = reviewsCache[p.id];
+if(!st || (!st.items && !st.error)) pending = true;
+});
+return {avg: n? sum / n: null, n: n, pending: pending};
+}
+function starString(avg){
+var full = avg === null? 0: Math.max(0, Math.min(5, Math.round(avg)));
+var s = "";
+for(var i = 1; i <= 5; i++) s += i <= full? "★": "☆";
+return s;
+}
+/* 星星+分数与条数各成一段，窄屏换行时不拆词 */
+function ratingSummaryInner(sum, example){
+if(sum.n) return '<span class="rstars">' + starString(sum.avg) + " "
++ sum.avg.toFixed(1) + '</span> <span class="rcount">（' + sum.n
++ " 条评价" + (example? "·示例": "") + "）</span>";
+return '<span class="rstars">☆☆☆☆☆</span> <span class="rcount">'
++ (sum.pending? "评价加载中…": "暂无评价") + "</span>";
+}
+function ratingSummaryHtml(sum, cls, example, dataAttr){
+return '<span class="' + cls + (sum.n? "": " none") + '"'
++ (dataAttr? " " + dataAttr: "") + '>'
++ ratingSummaryInner(sum, example) + '</span>';
+}
+function ratingAriaText(sum){
+if(sum.n) return "平均 " + sum.avg.toFixed(1) + " 星，" + sum.n + " 条评价";
+return sum.pending? "评价加载中": "暂无评价";
+}
+/* 评价数据陆续加载回来后，刷新科目卡与最近收录上的星级（不用点进详情） */
+function updateHomeRatings(){
+Array.prototype.forEach.call(
+document.querySelectorAll("[data-subject-rating]"), function(el){
+var name = el.getAttribute("data-subject-rating");
+var sum = ratingSummary(POSTS.filter(function(p){
+return !p.example && postChannels(p).indexOf(name) >= 0;}));
+el.innerHTML = ratingSummaryInner(sum);
+el.className = "srating" + (sum.n? "": " none");
+if(el.parentNode) el.parentNode.setAttribute("aria-label",
+"查看" + name + "的资料，" + ratingAriaText(sum));
+});
+Array.prototype.forEach.call(
+document.querySelectorAll("[data-recent-rating]"), function(el){
+var id = el.getAttribute("data-recent-rating");
+var post = null;
+POSTS.forEach(function(p){ if(p.id === id) post = p;});
+if(!post) return;
+var sum = ratingSummary([post]);
+el.innerHTML = ratingSummaryInner(sum, post.example);
+el.className = "rrating" + (sum.n? "": " none");
+});
+}
 function fileLinkOf(p, f){
 var link = f.link || f.url || f.href || f.fileLink || "";
 if(!link && p.fileLink && (p.files || []).length === 1) link = p.fileLink;
@@ -1631,12 +1693,15 @@ var exInChannel = POSTS.filter(function(p){
 return p.example && postChannels(p).indexOf(c.name) >= 0;}).length;
 var latest = sortPosts(inChannel, "latest").filter(function(p){
 return dateValue(p) > 0;})[0];
+var sum = ratingSummary(inChannel);
 return '<button type="button" class="subject-card" data-subject="'+esc(c.name)+'"'
-+ ' aria-label="查看'+esc(c.name)+'的资料">'
++ ' aria-label="查看'+esc(c.name)+'的资料，'+esc(ratingAriaText(sum))+'">'
 + '<span class="sname"><span class="dot" style="background:'+c.color+'"></span>'
 + esc(c.name) + '</span>'
 + '<span class="scount">' + inChannel.length + ' 份资料'
 + (exInChannel? "（另有示例）": "") + '</span>'
++ ratingSummaryHtml(sum, "srating", false,
+'data-subject-rating="'+esc(c.name)+'"')
 + '<span class="sdate">最近更新：'
 + (latest? esc(formatDate(latest)): "暂无") + '</span></button>';
 }).join("");
@@ -1656,6 +1721,8 @@ document.getElementById("recentList").innerHTML = recent.length
 return '<button type="button" class="recent-row" data-recent="'+p.id+'">'
 + '<span class="badges">'+badgesHtml(p,false)+'</span>'
 + '<span class="rtitle">'+esc(p.title)+'</span>'
++ ratingSummaryHtml(ratingSummary([p]), "rrating", p.example,
+'data-recent-rating="'+esc(p.id)+'"')
 + '<span class="rmeta">更新 '+esc(formatDate(p))+" · "+esc(versionLabel(p))
 + " · 分享人："+esc(p.sharer)+'</span></button>';
 }).join("")
@@ -1699,7 +1766,6 @@ var reviewCount = approvedReviews(p).length;
 var reviewLabel = reviewCount
 ? "评价 " + reviewCount + (p.example? "（示例）": "")
 : "写评价";
-var rating = ratingText(p);
 return '<article class="material-card">'
 + '<div class="card-top"><span class="badges">'+badgesHtml(p,false)+'</span>'
 + '<span class="byline">分享人：'+hl(p.sharer)+'</span></div>'
@@ -1708,7 +1774,7 @@ return '<article class="material-card">'
 + '<p class="desc">'+hl(p.desc)+'</p>'
 + '<div class="meta-line"><span>更新 '+esc(formatDate(p))+'</span>'
 + '<span>'+esc(versionLabel(p))+'</span>'
-+ (rating? '<span class="rating">'+esc(rating)+'</span>': '')
++ ratingSummaryHtml(ratingSummary([p]), "rating", p.example)
 + '</div>'
 + filesHtml(p,false)
 + '<div class="card-foot"><div class="tags">'+tags+'</div>'
@@ -1728,7 +1794,8 @@ return '<article class="material-card file-row">'
 + '<span class="byline">分享人：'+esc(p.sharer)+'</span></div>'
 + fileChipHtml(p, f, false)
 + '<p class="from">来自资料：'+hl(p.title)
-+ ' · 更新 '+esc(formatDate(p))+" · "+esc(versionLabel(p))+'</p>'
++ ' · 更新 '+esc(formatDate(p))+" · "+esc(versionLabel(p))+" · "
++ ratingSummaryHtml(ratingSummary([p]), "rating", p.example) + '</p>'
 + '<div class="card-foot"><div class="tags"></div>'
 + '<button type="button" class="actbtn" data-post="'+p.id+'">查看资料详情</button>'
 + '</div></article>';
@@ -1805,6 +1872,7 @@ btn.addEventListener("click", function(){ state.view = "feed"; render();});
 }
 
 function render(){
+updateHomeRatings();
 renderChips();
 Array.prototype.forEach.call(document.querySelectorAll(".viewtabs button"), function(btn){
 btn.setAttribute("aria-pressed", btn.getAttribute("data-view")===state.view? "true": "false");
@@ -1834,7 +1902,8 @@ rows.push(f? fileRowHtml(p, f)
 + '<div class="card-top"><span class="badges">'+badgesHtml(p,false)+'</span>'
 + '<span class="byline">分享人：'+esc(p.sharer)+'</span></div>'
 + filesHtml(p,false)
-+ '<p class="from">来自资料：'+hl(p.title)+'</p>'
++ '<p class="from">来自资料：'+hl(p.title)+" · "
++ ratingSummaryHtml(ratingSummary([p]), "rating", p.example) + '</p>'
 + '<div class="card-foot"><div class="tags"></div>'
 + '<button type="button" class="actbtn" data-post="'+p.id+'">查看资料详情</button>'
 + '</div></article>');
