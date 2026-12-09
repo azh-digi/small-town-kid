@@ -453,7 +453,7 @@ h1{font-size:24px}
 <div class="announce" id="announce">
 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
 <div>
-<p><b>公告</b>　南京农业大学知识资料百科：课程资料、复习提纲、重点笔记、专题资料与校园实用信息，都收录在这里。支持匿名投稿：分享人写『匿名』即可，不显示姓名。投稿发到 <span class="addr">digiasen0514@163.com</span>，审核后上架。</p>
+<p><b>公告</b>　南京农业大学知识资料百科：课程资料、复习提纲、重点笔记、专题资料与校园实用信息，都收录在这里。投稿不用套格式，把文件发到 <span class="addr">digiasen0514@163.com</span> 就行；不写姓名就默认匿名，审核后上架。</p>
 <button type="button" class="announce-toggle" id="announceToggle" aria-expanded="true">收起公告</button>
 </div>
 </div>
@@ -478,26 +478,22 @@ h1{font-size:24px}
 
 <section class="submit-panel" id="submitPanel" hidden aria-labelledby="submitPanelTitle">
 <div class="submit-panel-head">
-<h3 id="submitPanelTitle">投稿：复制模板后发邮件</h3>
+<h3 id="submitPanelTitle">投稿：把文件发过来就行</h3>
 <button type="button" class="submit-panel-close" id="submitPanelClose" aria-label="关闭投稿面板">✕</button>
 </div>
-<p class="submit-panel-hint">打开邮件 App 后，把标题和正文粘贴进去，改括号里的内容，附上文件发送。</p>
+<p class="submit-panel-hint">不用套格式：标题带上「资料投稿」和科目名，附上文件发送就可以。想署名就在正文写名字，不写默认匿名；下面的示例只是参考，可用可不用。</p>
 <p class="submit-panel-addr">投稿邮箱 <b class="addr" id="submitAddrText">digiasen0514@163.com</b></p>
 <div class="submit-panel-actions">
-<button type="button" class="copybtn" id="copySubjectBtn">复制标题模板</button>
-<button type="button" class="copybtn" id="copyBodyBtn">复制正文模板</button>
+<button type="button" class="copybtn" id="copySubjectBtn">复制标题示例</button>
+<button type="button" class="copybtn" id="copyBodyBtn">复制正文示例</button>
 <button type="button" class="copybtn" id="copyPanelAddrBtn">复制邮箱</button>
 <a class="btn-primary" href="mailto:digiasen0514@163.com">打开邮件 App</a>
 </div>
 <p class="copystatus" id="submitPanelStatus" aria-live="polite"></p>
-<div class="template submit-template"><div>标题：<span id="submitSubjectText">资料投稿｜（科目）｜（资料名）</span></div><div>正文：</div><div id="submitBodyText">科目：（直接写科目名）
+<div class="template submit-template"><div>标题示例：<span id="submitSubjectText">资料投稿｜（科目）｜（资料名）</span></div><div>正文示例（可写可不写）：</div><div id="submitBodyText">科目：
 资料名：
-类型：（真题 / 复习提纲 / 重点笔记 / 专题资料 / 其他）
-分享人：（姓名，或写「匿名」）
-资料说明：（一句话：是什么、适合什么时候用）（申请精华请在此注明并写理由）
-附件：（文件名，命名为 科目_资料名_分享人.扩展名；多文件打包为 科目_资料名.zip）
-年份学期：（选填，如 2025秋）
-章节专题：（选填）</div></div>
+分享人：（可不写，不写默认匿名）
+说明：（选填，一句话就行；想申请精华提一句）</div></div>
 </section>
 
 <h2 class="home-h">总站榜单</h2>
@@ -547,7 +543,7 @@ h1{font-size:24px}
 <main id="feed"></main>
 <div class="submitbar">
 <div class="submitbar-in">
-<span class="hint">有课程资料、复习提纲、重点笔记或校园实用信息？发到 <span class="addr">digiasen0514@163.com</span>，审核后收录到对应科目。支持匿名投稿，面向南农师生开放。</span>
+<span class="hint">有课程资料、复习提纲、重点笔记或校园实用信息？把文件发到 <span class="addr">digiasen0514@163.com</span> 就行，不用套格式、不用改文件名，支持匿名。</span>
 <a class="btn-primary oneclick-mail" href="mailto:digiasen0514@163.com" aria-expanded="false" aria-controls="submitPanel">一键投稿</a>
 </div>
 </div>
@@ -558,64 +554,29 @@ h1{font-size:24px}
 如何投稿资料
 </h2>
 <p class="note" style="margin-top:0">投稿邮箱 <b class="addr">digiasen0514@163.com</b>。<button type="button" class="copyaddrbtn" id="copyAddrBtn">复制邮箱</button><span class="copystatus" id="copyAddrStatus" aria-live="polite"></span></p>
-<p>请严格按下面的固定格式投稿。格式统一，方便统计、整理和上架；<b>缺字段会被退回补齐</b>。</p>
-<h3>1. 一封邮件只投一份资料</h3>
-<p><b>一封邮件只投一份资料。</b>有多份资料时，请分开发送（一份资料一封邮件），方便逐份统计、审核和上架，不要把多份资料塞进同一封邮件。</p>
-<h3>2. 邮件标题（必须严格照写）</h3>
-<p>标题必须严格按 <b>资料投稿｜科目｜资料名</b> 写，科目直接写科目名，<b>不要多字、不要少字</b>，也不要改分隔符。例：资料投稿｜概率论与数理统计｜期末真题2025。</p>
-<h3>3. 正文固定字段（逐行填写）</h3>
-<p>正文按下面的固定字段清单逐行填写，不要改字段名、不要调换顺序：</p>
+<p><b>不用套格式，把文件发过来就行。</b>整理、分类、改文件名这些事由管理员来做，你只管发。</p>
 <ul class="checklist">
-<li><span class="tick">✓</span><span><b>科目：</b>直接写科目名即可（如『管理学』『篮球课』），不用对着现有分类选；百科里还没有的科目不用担心，审核时会新开分类收录。</span></li>
-<li><span class="tick">✓</span><span><b>资料名：</b>写清是什么，真题注明年份，如「期末真题2025」；与标题里的资料名保持一致。</span></li>
-<li><span class="tick">✓</span><span><b>类型：</b>真题 / 复习提纲 / 重点笔记 / 专题资料 / 其他，五选一。</span></li>
-<li><span class="tick">✓</span><span><b>分享人：</b>写姓名，或写「匿名」——支持匿名投稿，上架时不显示姓名。</span></li>
-<li><span class="tick">✓</span><span><b>资料说明：</b>一句话写清这份资料是什么、适合什么时候用。</span></li>
-<li><span class="tick">✓</span><span><b>附件：</b>写附件文件名，并把文件附在邮件里；命名见下。</span></li>
+<li><span class="tick">✓</span><span><b>标题</b>带上「资料投稿」和科目名，方便找到你的邮件就行，例：资料投稿｜概率论 期末真题。后面怎么写都随意。</span></li>
+<li><span class="tick">✓</span><span><b>文件</b>直接附在邮件里，原文件名不用改。多份资料可以一次发：一封邮件带多个附件、或分开发，都行。PDF、图片、Word、PPT、压缩包都收；文件太大发不出去时，压缩一下再发。</span></li>
+<li><span class="tick">✓</span><span><b>正文</b>可写可不写。想署名就写名字，不写默认匿名；知道年份、来源的顺手写一句，不知道也不影响上架。</span></li>
 </ul>
-<p>选填字段（有就写，没有可留空）：</p>
-<ul>
-<li><b>年份学期：（选填）</b>如 2025秋。</li>
-<li><b>章节专题：（选填）</b>如第3章、决策专题。</li>
-</ul>
-<h3>4. 附件文件命名</h3>
-<ul>
-<li>单个文件统一命名为 <b>科目_资料名_分享人.扩展名</b>，例：概率论与数理统计_期末真题2025_匿名.pdf。</li>
-<li>多个文件打包成一个 zip，命名为 <b>科目_资料名.zip</b>。</li>
-<li>单个文件建议 ≤20MB；更大的先压缩再发。常见格式都收：PDF、图片、Word、PPT、压缩包。</li>
-</ul>
-<h3>怎么发（3 步）</h3>
-<ol>
-<li>点「一键投稿」，在展开的面板里复制标题模板和正文模板，再打开邮件 App 粘贴进去，改括号里的内容、附上文件发送；也可以复制下面的模板自己发。</li>
-<li>发送前核对：标题是「资料投稿｜科目｜资料名」、正文字段齐全、附件已附上且命名正确；一封邮件只投一份资料。</li>
-<li>管理员 asen 每天早上统一审核：通过后收录到对应科目；缺字段或不合格的会被退回补齐，补齐后再发。</li>
-</ol>
+<p class="note">百科里还没有的科目也欢迎投，审核时会新开分类收录。</p>
+<h3>想照着写？参考一下（可用可不用）</h3>
 <div class="template" id="template">标题：资料投稿｜（科目）｜（资料名）
-科目：（直接写科目名）
+科目：
 资料名：
-类型：（真题 / 复习提纲 / 重点笔记 / 专题资料 / 其他）
-分享人：（姓名，或写「匿名」）
-资料说明：（一句话：是什么、适合什么时候用）（申请精华请在此注明并写理由）
-附件：（文件名，命名为 科目_资料名_分享人.扩展名；多文件打包为 科目_资料名.zip）
-年份学期：（选填，如 2025秋）
-章节专题：（选填）</div>
+分享人：（可不写，不写默认匿名）
+说明：（选填，一句话就行；想申请精华提一句）</div>
 <div class="copyrow">
 <a class="btn-primary oneclick-mail" href="mailto:digiasen0514@163.com" aria-expanded="false" aria-controls="submitPanel">一键投稿</a>
-<button type="button" class="copybtn" id="copyBtn">复制模板</button>
+<button type="button" class="copybtn" id="copyBtn">复制示例</button>
 <span class="copystatus" id="copyStatus" aria-live="polite"></span>
 </div>
-<h3>审核规则</h3>
+<h3>上架说明</h3>
 <ul>
-<li>收录南京农业大学相关资料：课程资料、真题、复习提纲、重点笔记、专题资料与校园实用信息。</li>
-<li>缺字段会被退回补齐；文件打不开或看不清的，也退回修改后再上架。</li>
-<li>重复资料只收录一份；投稿前先搜一下百科里有没有。</li>
-<li>科目不在现有分类里的，写清科目名即可，审核时会新开分类收录。</li>
-</ul>
-<h3>精华投稿</h3>
-<ul>
-<li>精华资料与普通投稿同一通道：发到 <b class="addr">digiasen0514@163.com</b>，标题、正文字段和附件命名格式都不变，不用另发一封。</li>
-<li>想申请精华的，在正文「资料说明」中注明「申请精华」，并写一句理由，如含真题及答案、整理完整、独家资料。</li>
-<li>精华由管理员审核时评定；评上的资料在首页置顶展示，并带精华标识。</li>
+<li>管理员 asen 每天早上统一看投稿，整理好后收录到对应科目；格式没写全不会退回。</li>
+<li>只有文件打不开、看不清，或与南农学习、校园生活无关，或站里已有重复的，才可能不上架。</li>
+<li>想申请精华：在标题或正文里提一句「申请精华」就行，理由可写可不写。精华由管理员审核时评定，评上的在首页置顶展示，并带精华标识。</li>
 </ul>
 <p class="note manage">管理说明：资料的增删改、审核和置顶由管理员 asen 统一处理，有问题联系 asen。</p>
 </section>
@@ -632,8 +593,8 @@ h1{font-size:24px}
 <span class="step">收录到对应科目</span>
 </div>
 <ul>
-<li>每份投稿收录前都会检查：必填信息是否完整、文件是否清晰可读、百科里是否已有重复资料。</li>
-<li>不合格的不会收录，会退回修改；补齐或换清晰版本后再发即可。</li>
+<li>收录前会看文件能不能打开、是否清晰、百科里是否已有重复资料；信息没写全的，管理员会帮忙补齐整理，不会因为格式退回。</li>
+<li>文件打不开或看不清的可能没法上架，换个清晰版本再发即可。</li>
 <li>评价直接在页面填写并显示，支持匿名；不当评价管理员可删除。发现资料有错，用详情里的「纠错」入口发邮件。</li>
 </ul>
 <h3>权限说明</h3>
@@ -645,8 +606,8 @@ h1{font-size:24px}
 <h3>使用约定</h3>
 <ul>
 <li>发与南京农业大学课程学习、校园生活相关的资料：课程资料、真题、复习提纲、重点笔记、专题资料与校园实用信息。</li>
-<li>文件名写清科目和内容，方便查阅、搜索和保存。</li>
-<li>真题注明年份和来源，不确定的内容先说明，别误导读者。</li>
+<li>投稿不用改文件名、不用套格式，把文件发到投稿邮箱就行。</li>
+<li>真题如果知道年份和来源，可以顺手写一句；不知道也没关系。</li>
 <li>评价只谈资料本身：好不好用、适合什么时候看。</li>
 <li>不发广告和无关链接。</li>
 </ul>
@@ -2491,7 +2452,7 @@ document.body.removeChild(ta);
 document.getElementById("copyBtn").addEventListener("click", function(){
 copyText(document.getElementById("template").textContent,
 document.getElementById("copyStatus"),
-"已复制，粘贴到邮件里填好就行。",
+"已复制，粘贴到邮件里改一下就行，不改直接发也可以。",
 "没复制上，长按上面的格式手动复制也可以。");
 });
 document.getElementById("copyAddrBtn").addEventListener("click", function(){
@@ -2503,13 +2464,13 @@ document.getElementById("copyAddrStatus"),
 document.getElementById("copySubjectBtn").addEventListener("click", function(){
 var el = document.getElementById("submitSubjectText");
 copyText(el.textContent, document.getElementById("submitPanelStatus"),
-"标题模板已复制。",
+"标题示例已复制。",
 "没自动复制上，已选中标题文本，长按（或右键）复制即可。", el);
 });
 document.getElementById("copyBodyBtn").addEventListener("click", function(){
 var el = document.getElementById("submitBodyText");
 copyText(el.textContent, document.getElementById("submitPanelStatus"),
-"正文模板已复制。",
+"正文示例已复制。",
 "没自动复制上，已选中正文文本，长按（或右键）复制即可。", el);
 });
 document.getElementById("copyPanelAddrBtn").addEventListener("click", function(){
