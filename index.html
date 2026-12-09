@@ -26,6 +26,7 @@
 --econ:#b45309; --econ-bg:#fef3c7;
 --politics:#6941c6; --politics-bg:#ebe9fe; --morality:#c01048; --morality-bg:#ffe4ec;
 --history:#9a3412; --history-bg:#fdeadd;
+--botany:#65a30d; --botany-bg:#ecfccb;
 --other:#54606b; --other-bg:#e8ecef; --pin:#9a5b00; --pin-bg:#fdf0d5;
 --avatar-bg:#f2f2ef; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(30,36,33,.07),0 4px 14px rgba(30,36,33,.05);
@@ -42,6 +43,7 @@
 --econ:#f0b26b; --econ-bg:#3a2a12;
 --politics:#b7a6f9; --politics-bg:#2b2450; --morality:#fda4c0; --morality-bg:#3d1a28;
 --history:#f0a868; --history-bg:#3a2412;
+--botany:#bef264; --botany-bg:#2a3312;
 --other:#a7b4bf; --other-bg:#2a3238; --pin:#e6b95c; --pin-bg:#38300f;
 --avatar-bg:#e8e8e4; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);}
@@ -198,6 +200,7 @@ box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
 .b-politics{background:var(--politics-bg);color:var(--politics)}
 .b-morality{background:var(--morality-bg);color:var(--morality)}
 .b-history{background:var(--history-bg);color:var(--history)}
+.b-botany{background:var(--botany-bg);color:var(--botany)}
 .b-other{background:var(--other-bg);color:var(--other)}
 .material-card h3{margin:10px 0 6px;font-size:18px;line-height:1.4}
 .titlebtn{background:none;border:0;padding:2px 0;text-align:left;font:inherit;font-weight:700;cursor:pointer}
@@ -742,7 +745,8 @@ var CHANNELS = [
 {id:12, name:"经济学", color:"#b45309", cls:"b-econ"},
 {id:13, name:"政治学基础", color:"#6941c6", cls:"b-politics"},
 {id:14, name:"思想道德与法治", color:"#c01048", cls:"b-morality"},
-{id:15, name:"中国近现代史纲要", color:"#9a3412", cls:"b-history"}
+{id:15, name:"中国近现代史纲要", color:"#9a3412", cls:"b-history"},
+{id:17, name:"植物学1", color:"#65a30d", cls:"b-botany"}
 ];
 var TYPES = ["全部类型","真题","复习提纲","重点笔记","专题资料","其他"];
 var ALIASES = {
@@ -762,12 +766,34 @@ var ALIASES = {
 "中国近现代史纲要":["近现代史","史纲","中国近现代史"]
 };
 
-/* 资料数据（由管理台同步，getpublishedcontent version 70）：每条含 channel 主科目、
+/* 资料数据（由管理台同步，getpublishedcontent version 76）：每条含 channel 主科目、
 secondaryChannel 副科目（选填）、type 类型、version 版本号、updatedAt 更新时间、
 updateNote 最新更新说明（选填）、yearTerm 年份学期（选填）、chapter 章节专题（选填）、
 source 来源（选填）、verifyStatus 核实状态（选填）、files:[{name,meta,link}]（link 为文件链接，
 PDF/图片预览、其他下载）。 */
 var POSTS = [{
+id:"31",
+categoryId:17,
+channel:"植物学1",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T01:58:10.365Z",
+publishedAt:"2026-12-09T01:58:10.365Z",
+updatedAt:"2026-12-09T01:58:10.365Z",
+version:1,
+updateNote:"asen 批准上架；下载链接已验证",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"植物学1复习资料与往年习题",
+desc:"《植物学1》复习资料与往年习题整理：名词解释、简答等题型要点，含种子休眠、胚轴、种子类型等核心概念，适合期末复习背诵。",
+detail:"《植物学1》复习资料与往年习题整理：名词解释、简答等题型要点，含种子休眠、胚轴、种子类型等核心概念，适合期末复习背诵。",
+tags:["其他"],
+files:[{name:"植物学1_复习资料与往年习题_匿名.docx", meta:"Word · 0.82MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%a4%8d%e7%89%a9%e5%ad%a61_%e5%a4%8d%e4%b9%a0%e8%b5%84%e6%96%99%e4%b8%8e%e5%be%80%e5%b9%b4%e4%b9%a0%e9%a2%98_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
 id:"30",
 categoryId:4,
 channel:"测量学",
