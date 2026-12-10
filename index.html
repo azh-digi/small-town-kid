@@ -39,6 +39,10 @@
 --zoology:#0e7490; --zoology-bg:#cffafe;
 --grad:#7c3aed; --grad-bg:#ede9fe;
 --inorg:#111113; --inorg-bg:#eaecf0;
+--sociology:#0f766e; --sociology-bg:#ccfbf1;
+--biochem:#a21caf; --biochem-bg:#fae8ff;
+--microbio:#15803d; --microbio-bg:#dcfce7;
+--biostat:#1d4ed8; --biostat-bg:#dbeafe;
 --other:#54606b; --other-bg:#e8ecef; --pin:#9a5b00; --pin-bg:#fdf0d5;
 --avatar-bg:#f2f2ef; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(30,36,33,.07),0 4px 14px rgba(30,36,33,.05);
@@ -68,6 +72,10 @@
 --zoology:#67e8f9; --zoology-bg:#17333d;
 --grad:#c4b5fd; --grad-bg:#2e2445;
 --inorg:#6fc3dd; --inorg-bg:#17333d;
+--sociology:#5eead4; --sociology-bg:#17332f;
+--biochem:#f0abfc; --biochem-bg:#38123d;
+--microbio:#86efac; --microbio-bg:#1d3326;
+--biostat:#93c5fd; --biostat-bg:#1d2f47;
 --other:#a7b4bf; --other-bg:#2a3238; --pin:#e6b95c; --pin-bg:#38300f;
 --avatar-bg:#e8e8e4; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);}
@@ -258,6 +266,10 @@ box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
 .b-zoology{background:var(--zoology-bg);color:var(--zoology)}
 .b-grad{background:var(--grad-bg);color:var(--grad)}
 .b-inorg{background:var(--inorg-bg);color:var(--inorg)}
+.b-sociology{background:var(--sociology-bg);color:var(--sociology)}
+.b-biochem{background:var(--biochem-bg);color:var(--biochem)}
+.b-microbio{background:var(--microbio-bg);color:var(--microbio)}
+.b-biostat{background:var(--biostat-bg);color:var(--biostat)}
 .b-other{background:var(--other-bg);color:var(--other)}
 .material-card h3{margin:10px 0 6px;font-size:18px;line-height:1.4}
 .titlebtn{background:none;border:0;padding:2px 0;text-align:left;font:inherit;font-weight:700;cursor:pointer}
@@ -811,9 +823,13 @@ var CHANNELS = [
 {id:38, name:"社科类", color:"#4c1d95", cls:"b-socialsci"},
 {id:39, name:"普通动物学", color:"#0e7490", cls:"b-zoology"},
 {id:40, name:"考研复试", color:"#7c3aed", cls:"b-grad"},
-{id:41, name:"无机化学", color:"#111113", cls:"b-inorg"}
+{id:41, name:"无机化学", color:"#111113", cls:"b-inorg"},
+{id:42, name:"社会学", color:"#0f766e", cls:"b-sociology"},
+{id:43, name:"生物化学", color:"#a21caf", cls:"b-biochem"},
+{id:44, name:"微生物学", color:"#15803d", cls:"b-microbio"},
+{id:45, name:"生物统计学", color:"#1d4ed8", cls:"b-biostat"}
 ];
-var TYPES = ["全部类型","真题","复习提纲","重点笔记","专题资料","其他"];
+var TYPES = ["全部类型","真题","复习提纲","重点笔记","专题资料","课件","题库","互动刷题","其他"];
 var ALIASES = {
 "马克思主义基本原理":["马原"],
 "概率论与数理统计":["概统", "概率论"],
@@ -851,15 +867,409 @@ var ALIASES = {
 "社科类":["社科", "社会科学", "社会科学方法论"],
 "普通动物学":["动物学", "动物"],
 "考研复试":["考研", "复试"],
-"无机化学":["无机"]
+"无机化学":["无机"],
+"社会学":["社会"],
+"生物化学":["生化"],
+"微生物学":["微生物"],
+"生物统计学":["生统", "生物统计", "试验统计方法", "试验统计"]
 };
 
-/* 资料数据（由管理台同步，getpublishedcontent version 172）：每条含 channel 主科目、
+/* 资料数据（由管理台同步，getpublishedcontent version 185）：每条含 channel 主科目、
 secondaryChannel 副科目（选填）、type 类型、version 版本号、updatedAt 更新时间、
 updateNote 最新更新说明（选填）、yearTerm 年份学期（选填）、chapter 章节专题（选填）、
 source 来源（选填）、verifyStatus 核实状态（选填）、files:[{name,meta,link}]（link 为文件链接，
 PDF/图片预览、其他下载）。 */
 var POSTS = [{
+id:"96",
+categoryId:45,
+channel:"生物统计学",
+type:"复习提纲",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T18:00:00.000Z",
+publishedAt:"2026-12-10T18:00:00.000Z",
+updatedAt:"2026-12-10T18:00:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2023 · 大二上",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"大二上生统复习2023",
+desc:"大二上生物统计学复习资料包，共 2 份：生物统计学、名词解释（ZIP 压缩包）。原文件夹名「试验统计方法复习2023」。",
+detail:"大二上生物统计学复习资料包，共 2 份：生物统计学、名词解释（ZIP 压缩包）。原文件夹名「试验统计方法复习2023」。",
+tags:["复习提纲"],
+files:[{name:"生物统计学_大二上生统复习2023_幻太子.zip", meta:"压缩包",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%94%9f%e7%89%a9%e7%bb%9f%e8%ae%a1%e5%ad%a6_%e5%a4%a7%e4%ba%8c%e4%b8%8a%e7%94%9f%e7%bb%9f%e5%a4%8d%e4%b9%a02023_%e5%b9%bb%e5%a4%aa%e5%ad%90.zip"}],
+reviews:[]
+},{
+id:"95",
+categoryId:44,
+channel:"微生物学",
+type:"复习提纲",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:59:00.000Z",
+publishedAt:"2026-12-10T17:59:00.000Z",
+updatedAt:"2026-12-10T17:59:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2023 · 大二上",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"大二上微生物复习2023",
+desc:"大二上微生物学复习资料包，共 5 份：知识点总结、讲义、试卷、试卷讲义、考点与名词解释（ZIP 压缩包）。",
+detail:"大二上微生物学复习资料包，共 5 份：知识点总结、讲义、试卷、试卷讲义、考点与名词解释（ZIP 压缩包）。",
+tags:["复习提纲"],
+files:[{name:"微生物学_大二上微生物复习2023_幻太子.zip", meta:"压缩包",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%be%ae%e7%94%9f%e7%89%a9%e5%ad%a6_%e5%a4%a7%e4%ba%8c%e4%b8%8a%e5%be%ae%e7%94%9f%e7%89%a9%e5%a4%8d%e4%b9%a02023_%e5%b9%bb%e5%a4%aa%e5%ad%90.zip"}],
+reviews:[]
+},{
+id:"94",
+categoryId:43,
+channel:"生物化学",
+type:"复习提纲",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:58:00.000Z",
+publishedAt:"2026-12-10T17:58:00.000Z",
+updatedAt:"2026-12-10T17:58:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2023 · 大二上",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"大二上生化复习2023",
+desc:"大二上生物化学复习资料包，共 6 份：基础生物化学整理、习题册、名词解释、学习指导、梳理、试卷（ZIP 压缩包）。",
+detail:"大二上生物化学复习资料包，共 6 份：基础生物化学整理、习题册、名词解释、学习指导、梳理、试卷（ZIP 压缩包）。",
+tags:["复习提纲"],
+files:[{name:"生物化学_大二上生化复习2023_幻太子.zip", meta:"压缩包",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%94%9f%e7%89%a9%e5%8c%96%e5%ad%a6_%e5%a4%a7%e4%ba%8c%e4%b8%8a%e7%94%9f%e5%8c%96%e5%a4%8d%e4%b9%a02023_%e5%b9%bb%e5%a4%aa%e5%ad%90.zip"}],
+reviews:[]
+},{
+id:"93",
+categoryId:2,
+channel:"马克思主义基本原理",
+type:"重点笔记",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:57:00.000Z",
+publishedAt:"2026-12-10T17:57:00.000Z",
+updatedAt:"2026-12-10T17:57:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2023-2024",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"马原思维导图2023-2024",
+desc:"马原思维导图 2023-2024（ZIP 压缩包）。",
+detail:"马原思维导图 2023-2024（ZIP 压缩包）。",
+tags:["重点笔记"],
+files:[{name:"马克思主义基本原理_马原思维导图2023-2024_幻太子.zip", meta:"压缩包",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%a9%ac%e5%85%8b%e6%80%9d%e4%b8%bb%e4%b9%89%e5%9f%ba%e6%9c%ac%e5%8e%9f%e7%90%86_%e9%a9%ac%e5%8e%9f%e6%80%9d%e7%bb%b4%e5%af%bc%e5%9b%be2023-2024_%e5%b9%bb%e5%a4%aa%e5%ad%90.zip"}],
+reviews:[]
+},{
+id:"92",
+categoryId:2,
+channel:"马克思主义基本原理",
+type:"真题",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:56:00.000Z",
+publishedAt:"2026-12-10T17:56:00.000Z",
+updatedAt:"2026-12-10T17:56:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2017-2023",
+source:"南京农业大学历年期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"南农马原历年期末试卷2017-2023",
+desc:"南京农业大学马原历年期末试卷 2017-2023，共 5 份（ZIP 压缩包）。",
+detail:"南京农业大学马原历年期末试卷 2017-2023，共 5 份（ZIP 压缩包）。",
+tags:["真题"],
+files:[{name:"马克思主义基本原理_南农马原历年期末试卷2017-2023_幻太子.zip", meta:"压缩包",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%a9%ac%e5%85%8b%e6%80%9d%e4%b8%bb%e4%b9%89%e5%9f%ba%e6%9c%ac%e5%8e%9f%e7%90%86_%e5%8d%97%e5%86%9c%e9%a9%ac%e5%8e%9f%e5%8e%86%e5%b9%b4%e6%9c%9f%e6%9c%ab%e8%af%95%e5%8d%b72017-2023_%e5%b9%bb%e5%a4%aa%e5%ad%90.zip"}],
+reviews:[]
+},{
+id:"91",
+categoryId:2,
+channel:"马克思主义基本原理",
+type:"专题资料",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:55:00.000Z",
+publishedAt:"2026-12-10T17:55:00.000Z",
+updatedAt:"2026-12-10T17:55:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"马原历年考试题目与习题",
+desc:"马原历年考试题目与习题合集（ZIP 压缩包）。",
+detail:"马原历年考试题目与习题合集（ZIP 压缩包）。",
+tags:["其他"],
+files:[{name:"马克思主义基本原理_马原历年考试题目与习题_幻太子.zip", meta:"压缩包",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%a9%ac%e5%85%8b%e6%80%9d%e4%b8%bb%e4%b9%89%e5%9f%ba%e6%9c%ac%e5%8e%9f%e7%90%86_%e9%a9%ac%e5%8e%9f%e5%8e%86%e5%b9%b4%e8%80%83%e8%af%95%e9%a2%98%e7%9b%ae%e4%b8%8e%e4%b9%a0%e9%a2%98_%e5%b9%bb%e5%a4%aa%e5%ad%90.zip"}],
+reviews:[]
+},{
+id:"90",
+categoryId:2,
+channel:"马克思主义基本原理",
+type:"题库",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:54:00.000Z",
+publishedAt:"2026-12-10T17:54:00.000Z",
+updatedAt:"2026-12-10T17:54:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"马原题库",
+desc:"马原题库（ZIP 压缩包）。",
+detail:"马原题库（ZIP 压缩包）。",
+tags:["其他"],
+files:[{name:"马克思主义基本原理_马原题库_幻太子.zip", meta:"压缩包",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%a9%ac%e5%85%8b%e6%80%9d%e4%b8%bb%e4%b9%89%e5%9f%ba%e6%9c%ac%e5%8e%9f%e7%90%86_%e9%a9%ac%e5%8e%9f%e9%a2%98%e5%ba%93_%e5%b9%bb%e5%a4%aa%e5%ad%90.zip"}],
+reviews:[]
+},{
+id:"89",
+categoryId:2,
+channel:"马克思主义基本原理",
+type:"复习提纲",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:53:00.000Z",
+publishedAt:"2026-12-10T17:53:00.000Z",
+updatedAt:"2026-12-10T17:53:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"腿姐26冲刺背诵手册-马原（新大纲版）",
+desc:"腿姐 26 冲刺背诵手册 · 马原（新大纲版）（PDF，69 页）。",
+detail:"腿姐 26 冲刺背诵手册 · 马原（新大纲版）（PDF，69 页）。",
+tags:["复习提纲"],
+files:[{name:"马克思主义基本原理_腿姐26冲刺背诵手册-马原_幻太子.pdf", meta:"PDF",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%a9%ac%e5%85%8b%e6%80%9d%e4%b8%bb%e4%b9%89%e5%9f%ba%e6%9c%ac%e5%8e%9f%e7%90%86_%e8%85%bf%e5%a7%9026%e5%86%b2%e5%88%ba%e8%83%8c%e8%af%b5%e6%89%8b%e5%86%8c-%e9%a9%ac%e5%8e%9f_%e5%b9%bb%e5%a4%aa%e5%ad%90.pdf"}],
+reviews:[]
+},{
+id:"88",
+categoryId:42,
+channel:"社会学",
+type:"课件",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-10T17:52:00.000Z",
+publishedAt:"2026-12-10T17:52:00.000Z",
+updatedAt:"2026-12-10T17:52:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"社会学ppt2",
+desc:"社会学课件 PPT 第二部分（PDF，86 页）。",
+detail:"社会学课件 PPT 第二部分（PDF，86 页）。",
+tags:["其他"],
+files:[{name:"社会学_社会学ppt2_匿名.pdf", meta:"PDF",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%a4%be%e4%bc%9a%e5%ad%a6_%e7%a4%be%e4%bc%9a%e5%ad%a6ppt2_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"87",
+categoryId:42,
+channel:"社会学",
+type:"课件",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-10T17:51:00.000Z",
+publishedAt:"2026-12-10T17:51:00.000Z",
+updatedAt:"2026-12-10T17:51:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"社会学ppt1",
+desc:"社会学课件 PPT 第一部分（PDF，100 页）。",
+detail:"社会学课件 PPT 第一部分（PDF，100 页）。",
+tags:["其他"],
+files:[{name:"社会学_社会学ppt1_匿名.pdf", meta:"PDF",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%a4%be%e4%bc%9a%e5%ad%a6_%e7%a4%be%e4%bc%9a%e5%ad%a6ppt1_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"86",
+categoryId:41,
+channel:"无机化学",
+type:"真题",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:50:00.000Z",
+publishedAt:"2026-12-10T17:50:00.000Z",
+updatedAt:"2026-12-10T17:50:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2018-2019",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"无机化学2018-2019期末试卷",
+desc:"无机化学 2018-2019 学年期末试卷（PDF，11 页）。",
+detail:"无机化学 2018-2019 学年期末试卷（PDF，11 页）。",
+tags:["真题"],
+files:[{name:"无机化学_无机化学2018-2019期末试卷_幻太子.pdf", meta:"PDF",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%97%a0%e6%9c%ba%e5%8c%96%e5%ad%a6_%e6%97%a0%e6%9c%ba%e5%8c%96%e5%ad%a62018-2019%e6%9c%9f%e6%9c%ab%e8%af%95%e5%8d%b7_%e5%b9%bb%e5%a4%aa%e5%ad%90.pdf"}],
+reviews:[]
+},{
+id:"85",
+categoryId:39,
+channel:"普通动物学",
+type:"互动刷题",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:49:00.000Z",
+publishedAt:"2026-12-10T17:49:00.000Z",
+updatedAt:"2026-12-10T17:49:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"动物学刷题互动题库",
+desc:"互动刷题题库，共 718 道题，题目来自 2019 真题和普通动物学。点开直接刷题：这是 HTML 互动页面，打开就能在线做题，不是下载文件。",
+detail:"互动刷题题库，共 718 道题，题目来自 2019 真题和普通动物学。点开直接刷题：这是 HTML 互动页面，打开就能在线做题，不是下载文件。",
+tags:["其他"],
+files:[{name:"普通动物学_动物学刷题互动题库_幻太子.html", meta:"HTML",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%99%ae%e9%80%9a%e5%8a%a8%e7%89%a9%e5%ad%a6_%e5%8a%a8%e7%89%a9%e5%ad%a6%e5%88%b7%e9%a2%98%e4%ba%92%e5%8a%a8%e9%a2%98%e5%ba%93_%e5%b9%bb%e5%a4%aa%e5%ad%90.html"}],
+reviews:[]
+},{
+id:"84",
+categoryId:39,
+channel:"普通动物学",
+type:"真题",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:48:00.000Z",
+publishedAt:"2026-12-10T17:48:00.000Z",
+updatedAt:"2026-12-10T17:48:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2006-2007",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"普通动物学2006-2007期末试卷",
+desc:"普通动物学 2006-2007 学年期末试卷（Word 文档）。",
+detail:"普通动物学 2006-2007 学年期末试卷（Word 文档）。",
+tags:["真题"],
+files:[{name:"普通动物学_普通动物学2006-2007期末试卷_幻太子.docx", meta:"Word",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%99%ae%e9%80%9a%e5%8a%a8%e7%89%a9%e5%ad%a6_%e6%99%ae%e9%80%9a%e5%8a%a8%e7%89%a9%e5%ad%a62006-2007%e6%9c%9f%e6%9c%ab%e8%af%95%e5%8d%b7_%e5%b9%bb%e5%a4%aa%e5%ad%90.docx"}],
+reviews:[]
+},{
+id:"83",
+categoryId:39,
+channel:"普通动物学",
+type:"复习提纲",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:47:00.000Z",
+publishedAt:"2026-12-10T17:47:00.000Z",
+updatedAt:"2026-12-10T17:47:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"动物学复习资料",
+desc:"动物学复习资料（Word 文档）。",
+detail:"动物学复习资料（Word 文档）。",
+tags:["复习提纲"],
+files:[{name:"普通动物学_动物学复习资料_幻太子.docx", meta:"Word",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%99%ae%e9%80%9a%e5%8a%a8%e7%89%a9%e5%ad%a6_%e5%8a%a8%e7%89%a9%e5%ad%a6%e5%a4%8d%e4%b9%a0%e8%b5%84%e6%96%99_%e5%b9%bb%e5%a4%aa%e5%ad%90.docx"}],
+reviews:[]
+},{
+id:"82",
+categoryId:39,
+channel:"普通动物学",
+type:"专题资料",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:46:00.000Z",
+publishedAt:"2026-12-10T17:46:00.000Z",
+updatedAt:"2026-12-10T17:46:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"动物学2017习题及答案",
+desc:"动物学 2017 年习题及答案（PDF，74 页）。",
+detail:"动物学 2017 年习题及答案（PDF，74 页）。",
+tags:["其他"],
+files:[{name:"普通动物学_动物学2017习题及答案_幻太子.pdf", meta:"PDF",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%99%ae%e9%80%9a%e5%8a%a8%e7%89%a9%e5%ad%a6_%e5%8a%a8%e7%89%a9%e5%ad%a62017%e4%b9%a0%e9%a2%98%e5%8f%8a%e7%ad%94%e6%a1%88_%e5%b9%bb%e5%a4%aa%e5%ad%90.pdf"}],
+reviews:[]
+},{
+id:"81",
+categoryId:39,
+channel:"普通动物学",
+type:"真题",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:45:00.000Z",
+publishedAt:"2026-12-10T17:45:00.000Z",
+updatedAt:"2026-12-10T17:45:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2017-2018",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"动物学2017-2018期末试卷A卷含答案",
+desc:"动物学 2017-2018 学年期末试卷 A 卷，含答案（PDF，77 页）。",
+detail:"动物学 2017-2018 学年期末试卷 A 卷，含答案（PDF，77 页）。",
+tags:["真题"],
+files:[{name:"普通动物学_动物学2017-2018期末试卷A卷含答案_幻太子.pdf", meta:"PDF",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%99%ae%e9%80%9a%e5%8a%a8%e7%89%a9%e5%ad%a6_%e5%8a%a8%e7%89%a9%e5%ad%a62017-2018%e6%9c%9f%e6%9c%ab%e8%af%95%e5%8d%b7A%e5%8d%b7%e5%90%ab%e7%ad%94%e6%a1%88_%e5%b9%bb%e5%a4%aa%e5%ad%90.pdf"}],
+reviews:[]
+},{
 id:"80",
 categoryId:40,
 channel:"考研复试",
@@ -2976,11 +3386,20 @@ function fileChipHtml(p, f, prominent){
 var ext = (fileExt(f.name) || "文件").toUpperCase().slice(0,4);
 var link = fileLinkOf(p, f);
 var preview = isPreviewable(f.name);
+var online = fileExt(f.name) === "html" || fileExt(f.name) === "htm";
 var meta = f.meta || (ext + (f.size? " · " + f.size: ""));
 var inner = '<span class="fileicon">'+esc(ext)+'</span>'
 + '<span class="fmain"><span class="fname">'+esc(f.name)+'</span><br>'
 + '<span class="fmeta">'+esc(meta);
 if(link){
+if(online){
+/* HTML 互动页：点开直接在线使用，不是下载文件，也不给备用下载 */
+inner += '</span></span>'
++ '<span class="fileact">打开做题</span>';
+return '<a class="filechip file-link'+(prominent? " prominent": "")+'" href="'+esc(link)
++ '" target="_blank" rel="noopener noreferrer" aria-label="打开互动题库 '
++ esc(f.name) + '（在线做题，不是下载文件）">' + inner + '</a>';
+}
 var backup = backupLinkOf(link);
 if(backup){
 inner += '</span></span><span class="file-actions">'
