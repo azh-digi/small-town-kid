@@ -37,6 +37,7 @@
 --advmath:#0369a1; --advmath-bg:#e0f2fe; --autocad:#9333ea; --autocad-bg:#f3e8ff;
 --circuit:#be123c; --circuit-bg:#ffe4e6; --socialsci:#4c1d95; --socialsci-bg:#ede9fe;
 --zoology:#0e7490; --zoology-bg:#cffafe;
+--grad:#7c3aed; --grad-bg:#ede9fe;
 --other:#54606b; --other-bg:#e8ecef; --pin:#9a5b00; --pin-bg:#fdf0d5;
 --avatar-bg:#f2f2ef; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(30,36,33,.07),0 4px 14px rgba(30,36,33,.05);
@@ -64,6 +65,7 @@
 --advmath:#7dd3fc; --advmath-bg:#17333d; --autocad:#d8b4fe; --autocad-bg:#2e2445;
 --circuit:#fda4af; --circuit-bg:#3d1a28; --socialsci:#c4b5fd; --socialsci-bg:#2a1e4a;
 --zoology:#67e8f9; --zoology-bg:#17333d;
+--grad:#c4b5fd; --grad-bg:#2e2445;
 --other:#a7b4bf; --other-bg:#2a3238; --pin:#e6b95c; --pin-bg:#38300f;
 --avatar-bg:#e8e8e4; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);}
@@ -241,6 +243,7 @@ box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
 .b-circuit{background:var(--circuit-bg);color:var(--circuit)}
 .b-socialsci{background:var(--socialsci-bg);color:var(--socialsci)}
 .b-zoology{background:var(--zoology-bg);color:var(--zoology)}
+.b-grad{background:var(--grad-bg);color:var(--grad)}
 .b-other{background:var(--other-bg);color:var(--other)}
 .material-card h3{margin:10px 0 6px;font-size:18px;line-height:1.4}
 .titlebtn{background:none;border:0;padding:2px 0;text-align:left;font:inherit;font-weight:700;cursor:pointer}
@@ -406,6 +409,17 @@ border-radius:12px;padding:12px 14px}
 .msg-date{color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
 .chat-msg p,.opinion p{margin:5px 0 0;font-size:14.5px;
 white-space:pre-wrap;word-break:break-word}
+.chat-img{max-width:100%;border-radius:10px;margin-top:8px;display:block}
+.chat-img-btn{display:inline-block;background:var(--surface-2);color:var(--accent);
+border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;
+font-weight:700;cursor:pointer}
+.chat-img-preview{max-width:180px;border-radius:10px;margin-top:8px;display:block}
+.chat-img-remove{background:none;border:0;color:var(--muted);font-size:13px;
+padding:6px 0;cursor:pointer;text-decoration:underline}
+.admin-badge{background:var(--accent);color:var(--accent-ink);font-size:12px;
+font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.chat-admin-row{display:flex;align-items:center;gap:8px;margin-top:4px}
+.chat-admin-row input[type="password"]{flex:1;min-width:0}
 .board-empty{color:var(--muted);font-size:14.5px;margin:0;text-align:center;padding:10px 0}
 .opinion-list .board-empty{border:1px dashed var(--line);border-radius:12px;padding:16px}
 .board-form{margin-top:14px}
@@ -641,7 +655,7 @@ h1{font-size:24px}
 <ul>
 <li><b>管理员 asen</b> 拥有最高权限：增删改资料、审核投稿、置顶精华、维护科目与公告。</li>
 <li><b>南农师生</b>可以浏览、搜索、下载、投稿、评价；投稿和评价都支持匿名。</li>
-<li>聊天区和提意见区在页面下方，都支持匿名；不当言论管理员可删除。想补充或纠正资料，走投稿邮箱。</li>
+<li>聊天区和提意见区在页面下方，都支持匿名，也都可以发图片（最多 1 张，发送前自动压缩）；不当言论管理员可删除。想补充或纠正资料，走投稿邮箱。</li>
 </ul>
 <h3>使用约定</h3>
 <ul>
@@ -664,7 +678,7 @@ h1{font-size:24px}
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
 聊天区
 </h2>
-<p class="board-intro">聊天区：随便聊聊，支持匿名；可往上翻看历史，也可查找历史消息。不当言论管理员可删除。</p>
+<p class="board-intro">聊天区：随便聊聊，支持匿名，也可以发图片（点下方「选择图片」，最多 1 张）；可往上翻看历史，也可查找历史消息。不当言论管理员可删除。</p>
 <form class="chat-search" id="chatSearchForm">
 <input type="search" id="chatSearchInput" placeholder="查找历史消息：输入昵称或关键词" aria-label="查找历史消息" maxlength="50">
 <button type="submit">查找</button>
@@ -684,8 +698,15 @@ h1{font-size:24px}
 <input type="text" id="chatNick" name="昵称" placeholder="留空即匿名" autocomplete="name" maxlength="30">
 </div>
 <div class="review-field">
-<label for="chatContent">内容 <span class="hint">（必填，最多 300 字）</span></label>
-<textarea id="chatContent" name="内容" required maxlength="300" placeholder="随便聊聊"></textarea>
+<label for="chatContent">内容 <span class="hint">（文字或图片至少发一个；文字最多 300 字）</span></label>
+<textarea id="chatContent" name="内容" maxlength="300" placeholder="随便聊聊"></textarea>
+</div>
+<div class="review-field">
+<label>图片 <span class="hint">（选填，最多 1 张，发送前自动压缩）</span></label>
+<div><label class="chat-img-btn" for="chatImage">选择图片</label>
+<input type="file" class="sr-only" id="chatImage" accept="image/*"></div>
+<img class="chat-img-preview" id="chatImagePreview" hidden alt="图片预览">
+<button type="button" class="chat-img-remove" id="chatImageRemove" hidden>移除图片</button>
 </div>
 <p class="review-status ok" id="chatStatus" role="status" hidden></p>
 <div><button type="submit" class="reviewbtn" id="chatSubmit">发送</button></div>
@@ -697,7 +718,7 @@ h1{font-size:24px}
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
 提意见
 </h2>
-<p class="board-intro">对百科有什么想法、想要什么资料、哪里不好用，都可以写在这里，支持匿名。意见和管理员回复都会公开显示。</p>
+<p class="board-intro">对百科有什么想法、想要什么资料、哪里不好用，都可以写在这里，支持匿名，也可以附一张图片（比如页面截图），方便说明问题。意见和管理员回复都会公开显示。</p>
 <div class="opinion-list" id="opinionList" aria-live="polite">
 <p class="board-empty">意见加载中…</p>
 </div>
@@ -707,8 +728,15 @@ h1{font-size:24px}
 <input type="text" id="opinionNick" name="昵称" placeholder="留空即匿名" autocomplete="name" maxlength="30">
 </div>
 <div class="review-field">
-<label for="opinionContent">意见 <span class="hint">（必填，最多 500 字）</span></label>
-<textarea id="opinionContent" name="意见" required maxlength="500" placeholder="想要什么资料、哪里不好用，都可以写"></textarea>
+<label for="opinionContent">意见 <span class="hint">（文字或图片至少发一个；文字最多 500 字）</span></label>
+<textarea id="opinionContent" name="意见" maxlength="500" placeholder="想要什么资料、哪里不好用，都可以写"></textarea>
+</div>
+<div class="review-field">
+<label>图片 <span class="hint">（选填，最多 1 张，发送前自动压缩）</span></label>
+<div><label class="chat-img-btn" for="opinionImage">选择图片</label>
+<input type="file" class="sr-only" id="opinionImage" accept="image/*"></div>
+<img class="chat-img-preview" id="opinionImagePreview" hidden alt="图片预览">
+<button type="button" class="chat-img-remove" id="opinionImageRemove" hidden>移除图片</button>
 </div>
 <p class="review-status ok" id="opinionStatus" role="status" hidden></p>
 <div><button type="submit" class="reviewbtn" id="opinionSubmit">提交意见</button></div>
@@ -767,7 +795,8 @@ var CHANNELS = [
 {id:36, name:"AutoCAD", color:"#9333ea", cls:"b-autocad"},
 {id:37, name:"电路", color:"#e11d48", cls:"b-circuit"},
 {id:38, name:"社科类", color:"#4c1d95", cls:"b-socialsci"},
-{id:39, name:"普通动物学", color:"#0e7490", cls:"b-zoology"}
+{id:39, name:"普通动物学", color:"#0e7490", cls:"b-zoology"},
+{id:40, name:"考研复试", color:"#7c3aed", cls:"b-grad"}
 ];
 var TYPES = ["全部类型","真题","复习提纲","重点笔记","专题资料","其他"];
 var ALIASES = {
@@ -805,15 +834,41 @@ var ALIASES = {
 "AutoCAD":["CAD", "cad", "机械AutoCAD"],
 "电路":["电路理论"],
 "社科类":["社科", "社会科学", "社会科学方法论"],
-"普通动物学":["动物学", "动物"]
+"普通动物学":["动物学", "动物"],
+"考研复试":["考研", "复试"]
 };
 
-/* 资料数据（由管理台同步，getpublishedcontent version 165）：每条含 channel 主科目、
+/* 资料数据（由管理台同步，getpublishedcontent version 172）：每条含 channel 主科目、
 secondaryChannel 副科目（选填）、type 类型、version 版本号、updatedAt 更新时间、
 updateNote 最新更新说明（选填）、yearTerm 年份学期（选填）、chapter 章节专题（选填）、
 source 来源（选填）、verifyStatus 核实状态（选填）、files:[{name,meta,link}]（link 为文件链接，
 PDF/图片预览、其他下载）。 */
 var POSTS = [{
+id:"80",
+categoryId:40,
+channel:"考研复试",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-10T02:55:26.000Z",
+publishedAt:"2026-12-10T02:55:26.000Z",
+updatedAt:"2026-12-10T02:55:26.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2023",
+source:"贝语网校",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"2023 南农各学院考研复试大纲汇总",
+desc:"2023 年南京农业大学各学院考研复试大纲/参考书汇总索引：61 条，按 20 个学院整理，含土地综合管理、土壤学、食品微生物学、动物学、植物学等专业复试科目。原文为标题索引，需按标题进一步查找各专业大纲全文。",
+detail:"2023 年南京农业大学各学院考研复试大纲/参考书汇总索引：61 条，按 20 个学院整理，含土地综合管理、土壤学、食品微生物学、动物学、植物学等专业复试科目。原文为标题索引，需按标题进一步查找各专业大纲全文。",
+tags:["其他"],
+files:[{name:"考研复试_2023南农各学院复试大纲汇总_匿名.docx", meta:"Word · 0.01MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e8%80%83%e7%a0%94%e5%a4%8d%e8%af%95_2023%e5%8d%97%e5%86%9c%e5%90%84%e5%ad%a6%e9%99%a2%e5%a4%8d%e8%af%95%e5%a4%a7%e7%ba%b2%e6%b1%87%e6%80%bb_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
 id:"79",
 categoryId:24,
 channel:"军事理论",
@@ -3675,12 +3730,28 @@ pos = idx + needle.length;
 }
 return out + esc(text.slice(pos));
 }
+function chatImgHtml(content){
+var idx = String(content || "").indexOf("\n[img]");
+if(idx < 0) return "";
+var url = String(content).slice(idx + 6).trim();
+/* 只认本页压缩生成的 base64 图片地址，其他内容一律不渲染，防止伪造地址注入属性 */
+if(url.length > 1600000) return "";
+if(!/^data:image\/(?:jpeg|jpg|png|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(url)) return "";
+return '<img class="chat-img" src="' + esc(url) + '" loading="lazy" alt="聊天图片">';
+}
 function boardMsgHtml(row, cls, kw){
+var content = row.content || "";
+var isAdmin = cls === "chat-msg" && content.indexOf("[admin]") === 0;
+if(isAdmin) content = content.slice(7).replace(/^\n/, "");
+var imgIdx = content.indexOf("\n[img]");
+var text = imgIdx < 0? content: content.slice(0, imgIdx);
+var img = chatImgHtml(content);
 return '<div class="'+cls+'"><div class="msg-head">'
 + '<span class="msg-name">'+highlightHtml(row.nick || "匿名", kw)+'</span>'
++ (isAdmin? '<span class="admin-badge">管理员</span>': '')
 + (row.created_at
 ? '<span class="msg-date">'+esc(formatMsgTime(row.created_at))+'</span>': '')
-+ '</div><p>'+highlightHtml(row.content || "", kw)+'</p></div>';
++ '</div>' + (text? '<p>'+highlightHtml(text, kw)+'</p>': '') + img + '</div>';
 }
 function boardStatus(el, msg, ok){
 el.textContent = msg;
@@ -3788,8 +3859,21 @@ return seen;
 }
 function loadChat(){
 if(chatSearchMode) return Promise.resolve();
+/* 已加载过时只增量拉最新时间点之后的消息，避免每 20 秒把带图片的
+最近 50 条整包重拉一遍（图片是 base64 存正文，全量重拉又慢又费流量） */
+var refreshUrl = null;
+if(chatItems && chatItems.length){
+var latestTs = "";
+chatItems.forEach(function(r){
+if(r.created_at && r.created_at > latestTs) latestTs = r.created_at;
+});
+if(latestTs){
+refreshUrl = SUPABASE_CHAT_URL + "?select=*&created_at=gte."
++ encodeURIComponent(latestTs) + "&order=created_at.asc&limit=50";
+}
+}
 return fetchWithTimeout(
-SUPABASE_CHAT_URL + "?select=*&order=created_at.desc&limit=50",
+refreshUrl || (SUPABASE_CHAT_URL + "?select=*&order=created_at.desc&limit=50"),
 {headers: supabaseHeaders()})
 .then(function(res){
 if(!res.ok) throw new Error("chat load failed: " + res.status);
@@ -3797,7 +3881,7 @@ return res.json();
 })
 .then(function(rows){
 rows = Array.isArray(rows)? rows: [];
-var asc = rows.slice().reverse();
+var asc = refreshUrl? rows.slice(): rows.slice().reverse();
 chatLoadFailed = false;
 if(!chatItems){
 chatItems = asc;
@@ -3927,6 +4011,69 @@ chatScrollBottom();
 chatListEl().addEventListener("scroll", function(){
 if(chatNearBottom()) document.getElementById("chatNewMsg").hidden = true;
 }, {passive: true});
+var chatImageData = "";
+function chatCompressImage(file){
+return new Promise(function(resolve, reject){
+var reader = new FileReader();
+reader.onload = function(){
+var img = new Image();
+img.onload = function(){
+var maxSide = 1000;
+var w = img.width, h = img.height;
+if(Math.max(w, h) > maxSide){
+var scale = maxSide / Math.max(w, h);
+w = Math.round(w * scale); h = Math.round(h * scale);
+}
+var canvas = document.createElement("canvas");
+function encode(ew, eh, quality){
+canvas.width = ew; canvas.height = eh;
+canvas.getContext("2d").drawImage(img, 0, 0, ew, eh);
+return canvas.toDataURL("image/jpeg", quality);
+}
+/* 图片以 base64 存进消息正文，太大会让整表拉取变慢甚至发送失败：
+先按 1000px/0.75 压，还超过约 480KB 就逐级降质、缩小，直到够小 */
+var dataUrl = encode(w, h, 0.75);
+if(dataUrl.length > 480000) dataUrl = encode(w, h, 0.55);
+if(dataUrl.length > 480000 && Math.max(w, h) > 700){
+w = Math.round(w * 0.7); h = Math.round(h * 0.7);
+dataUrl = encode(w, h, 0.55);
+}
+if(dataUrl.length > 480000) dataUrl = encode(w, h, 0.4);
+resolve(dataUrl);
+};
+img.onerror = reject;
+img.src = reader.result;
+};
+reader.onerror = reject;
+reader.readAsDataURL(file);
+});
+}
+document.getElementById("chatImage").addEventListener("change", function(){
+var file = this.files && this.files[0];
+var status = document.getElementById("chatStatus");
+if(!file) return;
+if(file.size > 10 * 1024 * 1024){
+boardStatus(status, "图片不能超过 10MB", false);
+this.value = "";
+return;
+}
+chatCompressImage(file).then(function(dataUrl){
+chatImageData = dataUrl;
+var preview = document.getElementById("chatImagePreview");
+preview.src = dataUrl;
+preview.hidden = false;
+document.getElementById("chatImageRemove").hidden = false;
+status.hidden = true;
+}).catch(function(){
+boardStatus(status, "图片读取失败，换一张试试", false);
+});
+});
+document.getElementById("chatImageRemove").addEventListener("click", function(){
+chatImageData = "";
+document.getElementById("chatImage").value = "";
+document.getElementById("chatImagePreview").hidden = true;
+this.hidden = true;
+});
 document.getElementById("chatForm").addEventListener("submit", function(ev){
 ev.preventDefault();
 var nickInput = document.getElementById("chatNick");
@@ -3934,8 +4081,8 @@ var contentInput = document.getElementById("chatContent");
 var status = document.getElementById("chatStatus");
 var submitBtn = document.getElementById("chatSubmit");
 var content = contentInput.value.trim();
-if(!content){
-boardStatus(status, "请填写聊天内容", false);
+if(!content && !chatImageData){
+boardStatus(status, "请填写聊天内容或选择图片", false);
 contentInput.focus();
 return;
 }
@@ -3948,6 +4095,13 @@ var nick = nickInput.value.trim() || "匿名";
 submitBtn.disabled = true;
 submitBtn.textContent = "发送中…";
 status.hidden = true;
+sendChat(nick, content);
+});
+function sendChat(nick, content){
+var contentInput = document.getElementById("chatContent");
+var status = document.getElementById("chatStatus");
+var submitBtn = document.getElementById("chatSubmit");
+if(chatImageData) content = content + "\n[img]" + chatImageData;
 fetchWithTimeout(SUPABASE_CHAT_URL, {
 method: "POST",
 headers: supabaseHeaders({
@@ -3981,6 +4135,10 @@ chatItems = chatItems.concat([created]);
 renderChat();
 chatScrollBottom();
 contentInput.value = "";
+chatImageData = "";
+document.getElementById("chatImage").value = "";
+document.getElementById("chatImagePreview").hidden = true;
+document.getElementById("chatImageRemove").hidden = true;
 boardStatus(status, "已发送。", true);
 })
 .catch(function(){
@@ -3990,7 +4148,7 @@ boardStatus(status, "发送失败，请稍后再试", false);
 submitBtn.disabled = false;
 submitBtn.textContent = "发送";
 });
-});
+}
 setInterval(loadChat, 20000);
 
 /* 提意见区：时间倒序，新意见在顶部 */
@@ -4021,7 +4179,7 @@ return opinionHtml(row);}).join("");
 }
 function loadOpinions(){
 return fetchWithTimeout(
-SUPABASE_OPINIONS_URL + "?select=*&order=created_at.desc",
+SUPABASE_OPINIONS_URL + "?select=*&order=created_at.desc&limit=100",
 {headers: supabaseHeaders()})
 .then(function(res){
 if(!res.ok) throw new Error("opinions load failed: " + res.status);
@@ -4035,6 +4193,33 @@ renderOpinions();
 if(!opinionItems) renderOpinions();
 });
 }
+var opinionImageData = "";
+document.getElementById("opinionImage").addEventListener("change", function(){
+var file = this.files && this.files[0];
+var status = document.getElementById("opinionStatus");
+if(!file) return;
+if(file.size > 10 * 1024 * 1024){
+boardStatus(status, "图片不能超过 10MB", false);
+this.value = "";
+return;
+}
+chatCompressImage(file).then(function(dataUrl){
+opinionImageData = dataUrl;
+var preview = document.getElementById("opinionImagePreview");
+preview.src = dataUrl;
+preview.hidden = false;
+document.getElementById("opinionImageRemove").hidden = false;
+status.hidden = true;
+}).catch(function(){
+boardStatus(status, "图片读取失败，换一张试试", false);
+});
+});
+document.getElementById("opinionImageRemove").addEventListener("click", function(){
+opinionImageData = "";
+document.getElementById("opinionImage").value = "";
+document.getElementById("opinionImagePreview").hidden = true;
+this.hidden = true;
+});
 document.getElementById("opinionForm").addEventListener("submit", function(ev){
 ev.preventDefault();
 var nickInput = document.getElementById("opinionNick");
@@ -4042,8 +4227,8 @@ var contentInput = document.getElementById("opinionContent");
 var status = document.getElementById("opinionStatus");
 var submitBtn = document.getElementById("opinionSubmit");
 var content = contentInput.value.trim();
-if(!content){
-boardStatus(status, "请填写意见内容", false);
+if(!content && !opinionImageData){
+boardStatus(status, "请填写意见内容或选择图片", false);
 contentInput.focus();
 return;
 }
@@ -4056,6 +4241,7 @@ var nick = nickInput.value.trim() || "匿名";
 submitBtn.disabled = true;
 submitBtn.textContent = "提交中…";
 status.hidden = true;
+if(opinionImageData) content = content + "\n[img]" + opinionImageData;
 fetchWithTimeout(SUPABASE_OPINIONS_URL, {
 method: "POST",
 headers: supabaseHeaders({
@@ -4075,6 +4261,10 @@ var created = (Array.isArray(rows) && rows[0])
 opinionItems = [created].concat(opinionItems || []);
 renderOpinions();
 contentInput.value = "";
+opinionImageData = "";
+document.getElementById("opinionImage").value = "";
+document.getElementById("opinionImagePreview").hidden = true;
+document.getElementById("opinionImageRemove").hidden = true;
 boardStatus(status, "意见已提交，已显示在上方。", true);
 })
 .catch(function(){
