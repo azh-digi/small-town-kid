@@ -38,6 +38,7 @@
 --circuit:#be123c; --circuit-bg:#ffe4e6; --socialsci:#4c1d95; --socialsci-bg:#ede9fe;
 --zoology:#0e7490; --zoology-bg:#cffafe;
 --grad:#7c3aed; --grad-bg:#ede9fe;
+--inorg:#111113; --inorg-bg:#eaecf0;
 --other:#54606b; --other-bg:#e8ecef; --pin:#9a5b00; --pin-bg:#fdf0d5;
 --avatar-bg:#f2f2ef; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(30,36,33,.07),0 4px 14px rgba(30,36,33,.05);
@@ -66,6 +67,7 @@
 --circuit:#fda4af; --circuit-bg:#3d1a28; --socialsci:#c4b5fd; --socialsci-bg:#2a1e4a;
 --zoology:#67e8f9; --zoology-bg:#17333d;
 --grad:#c4b5fd; --grad-bg:#2e2445;
+--inorg:#6fc3dd; --inorg-bg:#17333d;
 --other:#a7b4bf; --other-bg:#2a3238; --pin:#e6b95c; --pin-bg:#38300f;
 --avatar-bg:#e8e8e4; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);}
@@ -147,19 +149,30 @@ display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
 padding:16px;text-align:center;color:var(--muted);font-size:14.5px}
 
 /* ---- 总站榜单 ---- */
-.board-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.board-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;
-box-shadow:var(--shadow);padding:12px 14px;text-align:left;min-height:132px;
-display:flex;flex-direction:column;gap:3px;width:100%}
-button.board-card:hover{border-color:var(--accent)}
-.board-card .blabel{color:var(--muted);font-size:13px;font-weight:700;
-display:flex;align-items:center;gap:6px}
-.board-card .blabel svg{color:var(--accent);flex:none}
-.board-card .bvalue{font-size:20px;font-weight:800;line-height:1.25;color:var(--accent)}
-.board-card .bvalue.stars-value{color:var(--pin);font-size:17px;letter-spacing:.5px}
-.board-card .btitle{font-weight:700;font-size:14.5px;line-height:1.4;word-break:break-word}
-.board-card .bmeta{color:var(--muted);font-size:12.5px}
-.board-card .bempty{color:var(--muted);font-size:14px}
+.board-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.board-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+box-shadow:var(--shadow);padding:14px 14px 8px;display:flex;flex-direction:column}
+.board-panel .blabel{color:var(--ink);font-size:15px;font-weight:800;
+display:flex;align-items:center;gap:7px}
+.board-panel .blabel svg{color:var(--accent);flex:none}
+.board-panel .bsub{color:var(--muted);font-size:12.5px;margin-top:2px}
+.board-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
+.board-list li{border-top:1px solid var(--line)}
+.board-list li:first-child{border-top:0}
+.board-row{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;
+background:none;border:0;padding:9px 2px;min-height:44px;cursor:pointer;color:inherit}
+.board-row:hover .btitle{color:var(--accent)}
+.board-row .rank{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+font-size:13px;font-weight:800;background:var(--surface-2);color:var(--muted);
+border:1px solid var(--line);margin-top:1px;line-height:1}
+.board-row .rank.r1{background:var(--pin-bg);color:var(--pin);border-color:var(--pin)}
+.board-row .rank.r2,.board-row .rank.r3{background:var(--surface-2);color:var(--ink)}
+.board-row .bmain{flex:1;min-width:0}
+.board-row .btitle{display:block;font-weight:600;font-size:14.5px;line-height:1.4;word-break:break-word}
+.board-row .bmeta{display:block;color:var(--muted);font-size:12.5px;margin-top:1px;line-height:1.4;word-break:break-word}
+.board-row .bvalue{flex:none;font-weight:800;font-size:14px;color:var(--accent);white-space:nowrap;margin-top:2px}
+.board-row .bvalue.stars-value{color:var(--pin);font-size:13px;letter-spacing:.3px}
+.board-panel .bempty{color:var(--muted);font-size:14px;padding:12px 2px 10px}
 .board-note{color:var(--muted);font-size:13px;margin:8px 2px 0}
 
 /* ---- 工具栏 ---- */
@@ -244,6 +257,7 @@ box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
 .b-socialsci{background:var(--socialsci-bg);color:var(--socialsci)}
 .b-zoology{background:var(--zoology-bg);color:var(--zoology)}
 .b-grad{background:var(--grad-bg);color:var(--grad)}
+.b-inorg{background:var(--inorg-bg);color:var(--inorg)}
 .b-other{background:var(--other-bg);color:var(--other)}
 .material-card h3{margin:10px 0 6px;font-size:18px;line-height:1.4}
 .titlebtn{background:none;border:0;padding:2px 0;text-align:left;font:inherit;font-weight:700;cursor:pointer}
@@ -472,7 +486,7 @@ opacity:1;pointer-events:auto}
 padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
 .subject-grid{grid-template-columns:repeat(2,1fr)}
-.board-grid{grid-template-columns:repeat(2,1fr)}
+.board-grid{grid-template-columns:1fr}
 .announce-toggle{display:inline-block;background:none;border:0;color:var(--accent);
 font-weight:700;padding:6px 0;min-height:36px;font-size:14px}
 .announce.collapsed p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -550,9 +564,9 @@ h1{font-size:24px}
 说明：（选填，一句话就行；想申请精华提一句）</div></div>
 </section>
 
-<h2 class="home-h">总站榜单</h2>
+<h2 class="home-h">总站榜单 · 前十名</h2>
 <div class="board-grid" id="boardGrid" aria-live="polite"></div>
-<p class="board-note">点击量按打开资料详情计，下载量按点开或下载文件计，两项从榜单上线后开始累计；评价量与星级按现有评价统计。同一会话重复点同一份资料只计一次。</p>
+<p class="board-note">每榜最多列前 10 名，点任意一条就能打开对应资料。点击量按打开资料详情计，下载量按点开或下载文件计，两项从榜单上线后开始累计；评价量与星级按现有评价统计。同一会话重复点同一份资料只计一次。</p>
 
 <h2 class="home-h">按科目查阅</h2>
 <div class="subject-grid" id="subjectGrid"></div>
@@ -796,7 +810,8 @@ var CHANNELS = [
 {id:37, name:"电路", color:"#e11d48", cls:"b-circuit"},
 {id:38, name:"社科类", color:"#4c1d95", cls:"b-socialsci"},
 {id:39, name:"普通动物学", color:"#0e7490", cls:"b-zoology"},
-{id:40, name:"考研复试", color:"#7c3aed", cls:"b-grad"}
+{id:40, name:"考研复试", color:"#7c3aed", cls:"b-grad"},
+{id:41, name:"无机化学", color:"#111113", cls:"b-inorg"}
 ];
 var TYPES = ["全部类型","真题","复习提纲","重点笔记","专题资料","其他"];
 var ALIASES = {
@@ -835,7 +850,8 @@ var ALIASES = {
 "电路":["电路理论"],
 "社科类":["社科", "社会科学", "社会科学方法论"],
 "普通动物学":["动物学", "动物"],
-"考研复试":["考研", "复试"]
+"考研复试":["考研", "复试"],
+"无机化学":["无机"]
 };
 
 /* 资料数据（由管理台同步，getpublishedcontent version 172）：每条含 channel 主科目、
@@ -2761,7 +2777,7 @@ el.className = "rrating" + (sum.n? "": " none");
 });
 renderLeaderboard();
 }
-/* ---- 总站榜单：最高点击量 / 最高下载量 / 最高评价量 / 最高星级 ----
+/* ---- 总站榜单 · 前十名：点击量 / 下载量 / 评价量 / 星级 各取前 10 ----
 点击与下载没有现成的统计表，借用评价表存统计行：page_id = stat-click-<资料id> /
 stat-download-<资料id>，昵称「系统统计」，不进任何资料的评价列表（评价按
 page_id = post-<资料id> 精确查询）。同一会话对同一份资料只计一次。 */
@@ -2842,18 +2858,15 @@ download:statCount("download", p.id),
 reviews:sum.n, avg:sum.avg, pending:sum.pending};
 });
 var reviewsPending = entries.some(function(e){ return e.pending;});
-function topBy(score, tieScore){
-var best = null, ties = 0;
-entries.forEach(function(e){
-if(score(e) <= 0) return;
-if(!best || score(e) > score(best)
-|| (score(e) === score(best) && tieScore(e) > tieScore(best))){
-best = e; ties = 1;
-} else if(score(e) === score(best) && tieScore(e) === tieScore(best)){
-ties++;
-}
-});
-return best? {entry:best, ties:ties}: null;
+function top10(score, tieScore){
+return entries.filter(function(e){ return score(e) > 0;})
+.slice().sort(function(a, b){
+var d = score(b) - score(a);
+if(d) return d;
+d = tieScore(b) - tieScore(a);
+if(d) return d;
+return String(a.p.title || "").localeCompare(String(b.p.title || ""), "zh-Hans-CN");
+}).slice(0, 10);
 }
 function statEmpty(kind){
 if(statState === "loading") return "统计加载中…";
@@ -2866,21 +2879,25 @@ function reviewEmpty(){
 return reviewsPending? "评价加载中…": "暂无评价";
 }
 var cards = [
-{kind:"click", label:"最高点击量",
-top: topBy(function(e){ return e.click;}, function(e){ return e.download;}),
+{kind:"click", label:"点击量前十",
+sub:"打开详情次数最多",
+list: top10(function(e){ return e.click;}, function(e){ return e.download;}),
 value: function(e){ return e.click + " 次";},
 empty: statEmpty("click")},
-{kind:"download", label:"最高下载量",
-top: topBy(function(e){ return e.download;}, function(e){ return e.click;}),
+{kind:"download", label:"下载量前十",
+sub:"点开 / 下载文件次数最多",
+list: top10(function(e){ return e.download;}, function(e){ return e.click;}),
 value: function(e){ return e.download + " 次";},
 empty: statEmpty("download")},
-{kind:"reviews", label:"最高评价量",
-top: topBy(function(e){ return e.reviews;},
+{kind:"reviews", label:"评价量前十",
+sub:"收到评价条数最多",
+list: top10(function(e){ return e.reviews;},
 function(e){ return e.avg === null? 0: e.avg;}),
-value: function(e){ return e.reviews + " 条评价";},
+value: function(e){ return e.reviews + " 条";},
 empty: reviewEmpty()},
-{kind:"stars", label:"最高星级",
-top: topBy(function(e){ return e.avg === null? 0: e.avg;},
+{kind:"stars", label:"星级前十",
+sub:"平均星级最高，同星看评价数",
+list: top10(function(e){ return e.avg === null? 0: e.avg;},
 function(e){ return e.reviews;}),
 value: function(e){ return starString(e.avg) + " " + e.avg.toFixed(1);},
 valueCls: " stars-value",
@@ -2888,25 +2905,32 @@ empty: reviewEmpty()}
 ];
 grid.innerHTML = cards.map(function(card){
 var head = '<span class="blabel">' + boardIcon(card.kind)
-+ esc(card.label) + '</span>';
-if(!card.top){
-return '<div class="board-card">' + head
++ esc(card.label) + '</span>'
++ '<span class="bsub">' + esc(card.sub) + '</span>';
+if(!card.list.length){
+return '<div class="board-panel">' + head
 + '<span class="bempty">' + esc(card.empty) + '</span></div>';
 }
-var e = card.top.entry, p = e.p;
+var rows = card.list.map(function(e, idx){
+var p = e.p;
 var meta = (postChannels(p)[0] || "") + " · " + postType(p);
 if(card.kind === "stars") meta += " · " + e.reviews + " 条评价";
 if(card.kind === "reviews" && e.avg !== null)
 meta += " · 平均 " + e.avg.toFixed(1) + " 星";
-if(card.top.ties > 1) meta += " · 并列 " + card.top.ties + " 份";
-return '<button type="button" class="board-card" data-board-post="'
-+ esc(p.id) + '" aria-label="' + esc(card.label) + "：" + esc(p.title)
-+ "，" + esc(card.value(e)) + '">'
-+ head
+if(card.kind === "click" && e.download) meta += " · 下载 " + e.download + " 次";
+if(card.kind === "download" && e.click) meta += " · 点击 " + e.click + " 次";
+var rank = idx + 1;
+return '<li><button type="button" class="board-row" data-board-post="'
++ esc(p.id) + '" aria-label="第 ' + rank + " 名：" + esc(p.title)
++ "，" + esc(card.label) + " " + esc(card.value(e)) + '">'
++ '<span class="rank' + (rank <= 3? " r" + rank: "") + '" aria-hidden="true">' + rank + '</span>'
++ '<span class="bmain"><span class="btitle">' + esc(p.title) + '</span>'
++ '<span class="bmeta">' + esc(meta) + '</span></span>'
 + '<span class="bvalue' + (card.valueCls || "") + '">'
-+ esc(card.value(e)) + '</span>'
-+ '<span class="btitle">' + esc(p.title) + '</span>'
-+ '<span class="bmeta">' + esc(meta) + '</span></button>';
++ esc(card.value(e)) + '</span></button></li>';
+}).join("");
+return '<div class="board-panel">' + head
++ '<ol class="board-list">' + rows + '</ol></div>';
 }).join("");
 Array.prototype.forEach.call(
 grid.querySelectorAll("[data-board-post]"), function(btn){
