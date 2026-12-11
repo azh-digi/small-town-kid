@@ -46,6 +46,8 @@
 --database:#0e7490; --database-bg:#cffafe;
 --python:#175cd3; --python-bg:#e0ebff;
 --appstat:#b54708; --appstat-bg:#fdf0e3;
+--cadastral:#7c3aed; --cadastral-bg:#ede9fe;
+--landscape:#059669; --landscape-bg:#d1fae5;
 --other:#54606b; --other-bg:#e8ecef; --pin:#9a5b00; --pin-bg:#fdf0d5;
 --avatar-bg:#f2f2ef; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(30,36,33,.07),0 4px 14px rgba(30,36,33,.05);
@@ -283,6 +285,8 @@ box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
 .b-database{background:var(--database-bg);color:var(--database)}
 .b-python{background:var(--python-bg);color:var(--python)}
 .b-appstat{background:var(--appstat-bg);color:var(--appstat)}
+.b-cadastral{background:var(--cadastral-bg);color:var(--cadastral)}
+.b-landscape{background:var(--landscape-bg);color:var(--landscape)}
 .b-other{background:var(--other-bg);color:var(--other)}
 .material-card h3{margin:10px 0 6px;font-size:18px;line-height:1.4}
 .titlebtn{background:none;border:0;padding:2px 0;text-align:left;font:inherit;font-weight:700;cursor:pointer}
@@ -861,7 +865,9 @@ var CHANNELS = [
 {id:45, name:"生物统计学", color:"#1d4ed8", cls:"b-biostat"},
 {id:46, name:"数据库系统", color:"#0e7490", cls:"b-database"},
 {id:47, name:"Python程序设计", color:"#175cd3", cls:"b-python"},
-{id:48, name:"应用统计学", color:"#b54708", cls:"b-appstat"}
+{id:48, name:"应用统计学", color:"#b54708", cls:"b-appstat"},
+{id:49, name:"地籍管理", color:"#7c3aed", cls:"b-cadastral"},
+{id:50, name:"景观生态学", color:"#059669", cls:"b-landscape"}
 ];
 var TYPES = ["全部类型","真题","复习提纲","重点笔记","专题资料","课件","题库","互动刷题","其他"];
 var ALIASES = {
@@ -909,12 +915,223 @@ var ALIASES = {
 "数据库系统":["数据库", "数据库系统概论"]
 };
 
-/* 资料数据（由管理台同步，getpublishedcontent version 211）：每条含 channel 主科目、
+/* 资料数据（由管理台同步，getpublishedcontent version 230）：每条含 channel 主科目、
 secondaryChannel 副科目（选填）、type 类型、version 版本号、updatedAt 更新时间、
 updateNote 最新更新说明（选填）、yearTerm 年份学期（选填）、chapter 章节专题（选填）、
 source 来源（选填）、verifyStatus 核实状态（选填）、files:[{name,meta,link}]（link 为文件链接，
 PDF/图片预览、其他下载）。 */
 var POSTS = [{
+id:"124",
+categoryId:49,
+channel:"地籍管理",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T04:52:28.758Z",
+publishedAt:"2026-12-11T04:52:28.758Z",
+updatedAt:"2026-12-11T04:52:28.758Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"地籍管理复习",
+desc:"地籍管理复习资料。",
+detail:"地籍管理复习资料。",
+tags:["复习提纲"],
+files:[{name:"地籍管理_地籍管理复习_匿名.pdf", meta:"PDF · 4.43MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E5%9C%B0%E7%B1%8D%E7%AE%A1%E7%90%86_%E5%9C%B0%E7%B1%8D%E7%AE%A1%E7%90%86%E5%A4%8D%E4%B9%A0_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+}
+,
+{
+id:"123",
+categoryId:50,
+channel:"景观生态学",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T04:52:28.553Z",
+publishedAt:"2026-12-11T04:52:28.553Z",
+updatedAt:"2026-12-11T04:52:28.553Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"景观生态学主要内容梳理2025",
+desc:"景观生态学主要内容梳理（2025）。",
+detail:"景观生态学主要内容梳理（2025）。",
+tags:["复习提纲"],
+files:[{name:"景观生态学_景观生态学主要内容梳理2025_匿名.pdf", meta:"PDF · 2.62MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E6%99%AF%E8%A7%82%E7%94%9F%E6%80%81%E5%AD%A6_%E6%99%AF%E8%A7%82%E7%94%9F%E6%80%81%E5%AD%A6%E4%B8%BB%E8%A6%81%E5%86%85%E5%AE%B9%E6%A2%B3%E7%90%862025_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+}
+,
+{
+id:"122",
+categoryId:5,
+channel:"土地经济学",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T04:52:28.258Z",
+publishedAt:"2026-12-11T04:52:28.258Z",
+updatedAt:"2026-12-11T04:52:28.258Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2021-2022",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"土地经济学真题",
+desc:"土地经济学真题 2 份：2021-2022 学年第二学期试卷，及含答案的试题卷。",
+detail:"土地经济学真题 2 份：2021-2022 学年第二学期试卷，及含答案的试题卷。",
+tags:["真题"],
+files:[{name:"土地经济学_土地经济学真题_匿名.zip", meta:"压缩包 · 0.47MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E5%9C%9F%E5%9C%B0%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E5%9C%9F%E5%9C%B0%E7%BB%8F%E6%B5%8E%E5%AD%A6%E7%9C%9F%E9%A2%98_%E5%8C%BF%E5%90%8D.zip"}],
+reviews:[]
+}
+,
+{
+id:"121",
+categoryId:23,
+channel:"创新创业",
+type:"题库",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T04:52:28.135Z",
+publishedAt:"2026-12-11T04:52:28.135Z",
+updatedAt:"2026-12-11T04:52:28.135Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"大学生创业基础题库",
+desc:"大学生创业基础题库。",
+detail:"大学生创业基础题库。",
+tags:["其他"],
+files:[{name:"创新创业_大学生创业基础题库_匿名.docx", meta:"DOCX · 0.04MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E5%88%9B%E6%96%B0%E5%88%9B%E4%B8%9A_%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E4%B8%9A%E5%9F%BA%E7%A1%80%E9%A2%98%E5%BA%93_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+}
+,
+{
+id:"120",
+categoryId:4,
+channel:"测量学",
+type:"重点笔记",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T04:52:27.978Z",
+publishedAt:"2026-12-11T04:52:27.978Z",
+updatedAt:"2026-12-11T04:52:27.978Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"测量学各章重点",
+desc:"测量学各章重点。",
+detail:"测量学各章重点。",
+tags:["重点笔记"],
+files:[{name:"测量学_测量学各章重点_匿名.pdf", meta:"PDF · 5.42MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E6%B5%8B%E9%87%8F%E5%AD%A6_%E6%B5%8B%E9%87%8F%E5%AD%A6%E5%90%84%E7%AB%A0%E9%87%8D%E7%82%B9_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+}
+,
+{
+id:"119",
+categoryId:31,
+channel:"线性代数",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T04:52:17.758Z",
+publishedAt:"2026-12-11T04:52:17.758Z",
+updatedAt:"2026-12-11T04:52:17.758Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2012-2018",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"线性代数历年试卷（2012-2018）",
+desc:"线性代数历年试卷 2012–2018，共 9 份（含试卷、答案、公式必记与复习必做 33 题）。",
+detail:"线性代数历年试卷 2012–2018，共 9 份（含试卷、答案、公式必记与复习必做 33 题）。",
+tags:["真题"],
+files:[{name:"线性代数_2012-2018历年试卷_匿名.zip", meta:"压缩包 · 3.01MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0_2012-2018%E5%8E%86%E5%B9%B4%E8%AF%95%E5%8D%B7_%E5%8C%BF%E5%90%8D.zip"}],
+reviews:[]
+}
+,
+{
+id:"118",
+categoryId:35,
+channel:"高等数学",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T04:52:17.675Z",
+publishedAt:"2026-12-11T04:52:17.675Z",
+updatedAt:"2026-12-11T04:52:17.675Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2011-2020",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"高等数学历年试题（2011-2020）",
+desc:"高等数学历年试题 2011–2020，共 21 份试卷。",
+detail:"高等数学历年试题 2011–2020，共 21 份试卷。",
+tags:["真题"],
+files:[{name:"高等数学_2011-2020历年试题_匿名.zip", meta:"压缩包 · 3.31MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6_2011-2020%E5%8E%86%E5%B9%B4%E8%AF%95%E9%A2%98_%E5%8C%BF%E5%90%8D.zip"}],
+reviews:[]
+}
+,
+{
+id:"117",
+categoryId:7,
+channel:"ArcGIS",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T04:52:17.587Z",
+publishedAt:"2026-12-11T04:52:17.587Z",
+updatedAt:"2026-12-11T04:52:17.587Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"地理信息系统问答复习",
+desc:"地理信息系统问答复习，31 份问答文档，涵盖空间数据、地图投影、数据库、空间分析等。",
+detail:"地理信息系统问答复习，31 份问答文档，涵盖空间数据、地图投影、数据库、空间分析等。",
+tags:["复习提纲"],
+files:[{name:"ArcGIS_地理信息系统问答复习_匿名.zip", meta:"压缩包 · 0.32MB",
+link:"https://azh-digi.github.io/small-town-kid/files/ArcGIS_%E5%9C%B0%E7%90%86%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E9%97%AE%E7%AD%94%E5%A4%8D%E4%B9%A0_%E5%8C%BF%E5%90%8D.zip"}],
+reviews:[]
+}
+,
+{
 id:"116",
 categoryId:48,
 channel:"应用统计学",
@@ -4112,7 +4329,7 @@ return '<div class="empty">'+icon+'<h3>还没有收藏的资料</h3>'
 if(state.view==="files"){
 var filesTitle = state.channel==="全部"? "文件库还是空的": "「"+state.channel+"」还没有文件";
 var filesInvite = state.channel==="全部"
-? "投稿的课程资料、提纲和笔记审核收录后，文件会按四十五个科目汇总到这里，方便一次找齐。"
+? "投稿的课程资料、提纲和笔记审核收录后，文件会按四十七个科目汇总到这里，方便一次找齐。"
 : "这个科目的资料审核收录后，文件会汇总到这里。你手里有的话，发到 digiasen0514@163.com，审核后就收录到这个科目。";
 return '<div class="empty">'+icon+'<h3>'+esc(filesTitle)+'</h3>'
 + '<p>'+filesInvite+'</p>'
