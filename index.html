@@ -46,7 +46,7 @@
 --database:#0e7490; --database-bg:#cffafe;
 --python:#175cd3; --python-bg:#e0ebff;
 --appstat:#b54708; --appstat-bg:#fdf0e3;
---cadastral:#7c3aed; --cadastral-bg:#ede9fe;
+--cadastre:#7c3aed; --cadastre-bg:#ede9fe;
 --landscape:#059669; --landscape-bg:#d1fae5;
 --other:#54606b; --other-bg:#e8ecef; --pin:#9a5b00; --pin-bg:#fdf0d5;
 --avatar-bg:#f2f2ef; --avatar-ink:#111111;
@@ -84,6 +84,8 @@
 --database:#67e8f9; --database-bg:#17333d;
 --python:#7db1ec; --python-bg:#1d2f47;
 --appstat:#f5b27a; --appstat-bg:#3a2a16;
+--cadastre:#c4b5fd; --cadastre-bg:#2e2445;
+--landscape:#6ee7b7; --landscape-bg:#17332a;
 --other:#a7b4bf; --other-bg:#2a3238; --pin:#e6b95c; --pin-bg:#38300f;
 --avatar-bg:#e8e8e4; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);}
@@ -285,7 +287,7 @@ box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
 .b-database{background:var(--database-bg);color:var(--database)}
 .b-python{background:var(--python-bg);color:var(--python)}
 .b-appstat{background:var(--appstat-bg);color:var(--appstat)}
-.b-cadastral{background:var(--cadastral-bg);color:var(--cadastral)}
+.b-cadastre{background:var(--cadastre-bg);color:var(--cadastre)}
 .b-landscape{background:var(--landscape-bg);color:var(--landscape)}
 .b-other{background:var(--other-bg);color:var(--other)}
 .material-card h3{margin:10px 0 6px;font-size:18px;line-height:1.4}
@@ -866,8 +868,8 @@ var CHANNELS = [
 {id:46, name:"数据库系统", color:"#0e7490", cls:"b-database"},
 {id:47, name:"Python程序设计", color:"#175cd3", cls:"b-python"},
 {id:48, name:"应用统计学", color:"#b54708", cls:"b-appstat"},
-{id:49, name:"地籍管理", color:"#7c3aed", cls:"b-cadastral"},
-{id:50, name:"景观生态学", color:"#059669", cls:"b-landscape"}
+{id:49, name:"地籍管理", color:"var(--cadastre)", cls:"b-cadastre"},
+{id:50, name:"景观生态学", color:"var(--landscape)", cls:"b-landscape"}
 ];
 var TYPES = ["全部类型","真题","复习提纲","重点笔记","专题资料","课件","题库","互动刷题","其他"];
 var ALIASES = {
@@ -912,7 +914,9 @@ var ALIASES = {
 "生物化学":["生化"],
 "微生物学":["微生物"],
 "生物统计学":["生统", "生物统计", "试验统计方法", "试验统计"],
-"数据库系统":["数据库", "数据库系统概论"]
+"数据库系统":["数据库", "数据库系统概论"],
+"地籍管理":["地籍"],
+"景观生态学":["景观生态", "景观"]
 };
 
 /* 资料数据（由管理台同步，getpublishedcontent version 230）：每条含 channel 主科目、
@@ -921,15 +925,40 @@ updateNote 最新更新说明（选填）、yearTerm 年份学期（选填）、
 source 来源（选填）、verifyStatus 核实状态（选填）、files:[{name,meta,link}]（link 为文件链接，
 PDF/图片预览、其他下载）。 */
 var POSTS = [{
+id:"125",
+categoryId:24,
+channel:"军事理论",
+type:"复习提纲",
+sharer:"wzs",
+isAnonymous:false,
+time:"2026-12-11T17:04:00.000Z",
+publishedAt:"2026-12-11T17:04:00.000Z",
+updatedAt:"2026-12-11T17:04:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"军事理论结课考试复习材料（V2026）",
+desc:"军事理论结课考试复习材料（V2026），共9页。投稿人申请精华。",
+detail:"军事理论结课考试复习材料（V2026），共9页。投稿人申请精华。",
+tags:["复习提纲"],
+files:[{name:"军事理论_结课考试复习材料V2026_wzs.pdf", meta:"PDF · 0.43MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%86%9b%e4%ba%8b%e7%90%86%e8%ae%ba_%e7%bb%93%e8%af%be%e8%80%83%e8%af%95%e5%a4%8d%e4%b9%a0%e6%9d%90%e6%96%99V2026_wzs.pdf"}],
+reviews:[]
+},
+{
 id:"124",
 categoryId:49,
 channel:"地籍管理",
 type:"复习提纲",
 sharer:"匿名",
 isAnonymous:true,
-time:"2026-12-11T04:52:28.758Z",
-publishedAt:"2026-12-11T04:52:28.758Z",
-updatedAt:"2026-12-11T04:52:28.758Z",
+time:"2026-12-11T02:03:00.000Z",
+publishedAt:"2026-12-11T02:03:00.000Z",
+updatedAt:"2026-12-11T02:03:00.000Z",
 version:1,
 updateNote:"",
 chapter:"",
@@ -942,10 +971,9 @@ desc:"地籍管理复习资料。",
 detail:"地籍管理复习资料。",
 tags:["复习提纲"],
 files:[{name:"地籍管理_地籍管理复习_匿名.pdf", meta:"PDF · 4.43MB",
-link:"https://azh-digi.github.io/small-town-kid/files/%E5%9C%B0%E7%B1%8D%E7%AE%A1%E7%90%86_%E5%9C%B0%E7%B1%8D%E7%AE%A1%E7%90%86%E5%A4%8D%E4%B9%A0_%E5%8C%BF%E5%90%8D.pdf"}],
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%9c%b0%e7%b1%8d%e7%ae%a1%e7%90%86_%e5%9c%b0%e7%b1%8d%e7%ae%a1%e7%90%86%e5%a4%8d%e4%b9%a0_%e5%8c%bf%e5%90%8d.pdf"}],
 reviews:[]
-}
-,
+},
 {
 id:"123",
 categoryId:50,
@@ -953,9 +981,9 @@ channel:"景观生态学",
 type:"复习提纲",
 sharer:"匿名",
 isAnonymous:true,
-time:"2026-12-11T04:52:28.553Z",
-publishedAt:"2026-12-11T04:52:28.553Z",
-updatedAt:"2026-12-11T04:52:28.553Z",
+time:"2026-12-11T02:02:00.000Z",
+publishedAt:"2026-12-11T02:02:00.000Z",
+updatedAt:"2026-12-11T02:02:00.000Z",
 version:1,
 updateNote:"",
 chapter:"",
@@ -968,10 +996,9 @@ desc:"景观生态学主要内容梳理（2025）。",
 detail:"景观生态学主要内容梳理（2025）。",
 tags:["复习提纲"],
 files:[{name:"景观生态学_景观生态学主要内容梳理2025_匿名.pdf", meta:"PDF · 2.62MB",
-link:"https://azh-digi.github.io/small-town-kid/files/%E6%99%AF%E8%A7%82%E7%94%9F%E6%80%81%E5%AD%A6_%E6%99%AF%E8%A7%82%E7%94%9F%E6%80%81%E5%AD%A6%E4%B8%BB%E8%A6%81%E5%86%85%E5%AE%B9%E6%A2%B3%E7%90%862025_%E5%8C%BF%E5%90%8D.pdf"}],
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%99%af%e8%a7%82%e7%94%9f%e6%80%81%e5%ad%a6_%e6%99%af%e8%a7%82%e7%94%9f%e6%80%81%e5%ad%a6%e4%b8%bb%e8%a6%81%e5%86%85%e5%ae%b9%e6%a2%b3%e7%90%862025_%e5%8c%bf%e5%90%8d.pdf"}],
 reviews:[]
-}
-,
+},
 {
 id:"122",
 categoryId:5,
@@ -979,9 +1006,9 @@ channel:"土地经济学",
 type:"真题",
 sharer:"匿名",
 isAnonymous:true,
-time:"2026-12-11T04:52:28.258Z",
-publishedAt:"2026-12-11T04:52:28.258Z",
-updatedAt:"2026-12-11T04:52:28.258Z",
+time:"2026-12-11T02:01:00.000Z",
+publishedAt:"2026-12-11T02:01:00.000Z",
+updatedAt:"2026-12-11T02:01:00.000Z",
 version:1,
 updateNote:"",
 chapter:"",
@@ -995,10 +1022,9 @@ desc:"土地经济学真题 2 份：2021-2022 学年第二学期试卷，及含�
 detail:"土地经济学真题 2 份：2021-2022 学年第二学期试卷，及含答案的试题卷。",
 tags:["真题"],
 files:[{name:"土地经济学_土地经济学真题_匿名.zip", meta:"压缩包 · 0.47MB",
-link:"https://azh-digi.github.io/small-town-kid/files/%E5%9C%9F%E5%9C%B0%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E5%9C%9F%E5%9C%B0%E7%BB%8F%E6%B5%8E%E5%AD%A6%E7%9C%9F%E9%A2%98_%E5%8C%BF%E5%90%8D.zip"}],
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%9c%9f%e5%9c%b0%e7%bb%8f%e6%b5%8e%e5%ad%a6_%e5%9c%9f%e5%9c%b0%e7%bb%8f%e6%b5%8e%e5%ad%a6%e7%9c%9f%e9%a2%98_%e5%8c%bf%e5%90%8d.zip"}],
 reviews:[]
-}
-,
+},
 {
 id:"121",
 categoryId:23,
@@ -1006,9 +1032,9 @@ channel:"创新创业",
 type:"题库",
 sharer:"匿名",
 isAnonymous:true,
-time:"2026-12-11T04:52:28.135Z",
-publishedAt:"2026-12-11T04:52:28.135Z",
-updatedAt:"2026-12-11T04:52:28.135Z",
+time:"2026-12-11T02:00:00.000Z",
+publishedAt:"2026-12-11T02:00:00.000Z",
+updatedAt:"2026-12-11T02:00:00.000Z",
 version:1,
 updateNote:"",
 chapter:"",
@@ -1021,10 +1047,9 @@ desc:"大学生创业基础题库。",
 detail:"大学生创业基础题库。",
 tags:["其他"],
 files:[{name:"创新创业_大学生创业基础题库_匿名.docx", meta:"DOCX · 0.04MB",
-link:"https://azh-digi.github.io/small-town-kid/files/%E5%88%9B%E6%96%B0%E5%88%9B%E4%B8%9A_%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%88%9B%E4%B8%9A%E5%9F%BA%E7%A1%80%E9%A2%98%E5%BA%93_%E5%8C%BF%E5%90%8D.docx"}],
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%88%9b%e6%96%b0%e5%88%9b%e4%b8%9a_%e5%a4%a7%e5%ad%a6%e7%94%9f%e5%88%9b%e4%b8%9a%e5%9f%ba%e7%a1%80%e9%a2%98%e5%ba%93_%e5%8c%bf%e5%90%8d.docx"}],
 reviews:[]
-}
-,
+},
 {
 id:"120",
 categoryId:4,
@@ -1032,9 +1057,9 @@ channel:"测量学",
 type:"重点笔记",
 sharer:"匿名",
 isAnonymous:true,
-time:"2026-12-11T04:52:27.978Z",
-publishedAt:"2026-12-11T04:52:27.978Z",
-updatedAt:"2026-12-11T04:52:27.978Z",
+time:"2026-12-11T01:59:00.000Z",
+publishedAt:"2026-12-11T01:59:00.000Z",
+updatedAt:"2026-12-11T01:59:00.000Z",
 version:1,
 updateNote:"",
 chapter:"",
@@ -1047,10 +1072,9 @@ desc:"测量学各章重点。",
 detail:"测量学各章重点。",
 tags:["重点笔记"],
 files:[{name:"测量学_测量学各章重点_匿名.pdf", meta:"PDF · 5.42MB",
-link:"https://azh-digi.github.io/small-town-kid/files/%E6%B5%8B%E9%87%8F%E5%AD%A6_%E6%B5%8B%E9%87%8F%E5%AD%A6%E5%90%84%E7%AB%A0%E9%87%8D%E7%82%B9_%E5%8C%BF%E5%90%8D.pdf"}],
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%b5%8b%e9%87%8f%e5%ad%a6_%e6%b5%8b%e9%87%8f%e5%ad%a6%e5%90%84%e7%ab%a0%e9%87%8d%e7%82%b9_%e5%8c%bf%e5%90%8d.pdf"}],
 reviews:[]
-}
-,
+},
 {
 id:"119",
 categoryId:31,
@@ -1058,9 +1082,9 @@ channel:"线性代数",
 type:"真题",
 sharer:"匿名",
 isAnonymous:true,
-time:"2026-12-11T04:52:17.758Z",
-publishedAt:"2026-12-11T04:52:17.758Z",
-updatedAt:"2026-12-11T04:52:17.758Z",
+time:"2026-12-11T01:58:00.000Z",
+publishedAt:"2026-12-11T01:58:00.000Z",
+updatedAt:"2026-12-11T01:58:00.000Z",
 version:1,
 updateNote:"",
 chapter:"",
@@ -1074,10 +1098,9 @@ desc:"线性代数历年试卷 2012–2018，共 9 份（含试卷、答案、�
 detail:"线性代数历年试卷 2012–2018，共 9 份（含试卷、答案、公式必记与复习必做 33 题）。",
 tags:["真题"],
 files:[{name:"线性代数_2012-2018历年试卷_匿名.zip", meta:"压缩包 · 3.01MB",
-link:"https://azh-digi.github.io/small-town-kid/files/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0_2012-2018%E5%8E%86%E5%B9%B4%E8%AF%95%E5%8D%B7_%E5%8C%BF%E5%90%8D.zip"}],
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%ba%bf%e6%80%a7%e4%bb%a3%e6%95%b0_2012-2018%e5%8e%86%e5%b9%b4%e8%af%95%e5%8d%b7_%e5%8c%bf%e5%90%8d.zip"}],
 reviews:[]
-}
-,
+},
 {
 id:"118",
 categoryId:35,
@@ -1085,9 +1108,9 @@ channel:"高等数学",
 type:"真题",
 sharer:"匿名",
 isAnonymous:true,
-time:"2026-12-11T04:52:17.675Z",
-publishedAt:"2026-12-11T04:52:17.675Z",
-updatedAt:"2026-12-11T04:52:17.675Z",
+time:"2026-12-11T01:57:00.000Z",
+publishedAt:"2026-12-11T01:57:00.000Z",
+updatedAt:"2026-12-11T01:57:00.000Z",
 version:1,
 updateNote:"",
 chapter:"",
@@ -1101,10 +1124,9 @@ desc:"高等数学历年试题 2011–2020，共 21 份试卷。",
 detail:"高等数学历年试题 2011–2020，共 21 份试卷。",
 tags:["真题"],
 files:[{name:"高等数学_2011-2020历年试题_匿名.zip", meta:"压缩包 · 3.31MB",
-link:"https://azh-digi.github.io/small-town-kid/files/%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6_2011-2020%E5%8E%86%E5%B9%B4%E8%AF%95%E9%A2%98_%E5%8C%BF%E5%90%8D.zip"}],
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%ab%98%e7%ad%89%e6%95%b0%e5%ad%a6_2011-2020%e5%8e%86%e5%b9%b4%e8%af%95%e9%a2%98_%e5%8c%bf%e5%90%8d.zip"}],
 reviews:[]
-}
-,
+},
 {
 id:"117",
 categoryId:7,
@@ -1112,9 +1134,9 @@ channel:"ArcGIS",
 type:"复习提纲",
 sharer:"匿名",
 isAnonymous:true,
-time:"2026-12-11T04:52:17.587Z",
-publishedAt:"2026-12-11T04:52:17.587Z",
-updatedAt:"2026-12-11T04:52:17.587Z",
+time:"2026-12-11T01:56:00.000Z",
+publishedAt:"2026-12-11T01:56:00.000Z",
+updatedAt:"2026-12-11T01:56:00.000Z",
 version:1,
 updateNote:"",
 chapter:"",
@@ -1127,10 +1149,9 @@ desc:"地理信息系统问答复习，31 份问答文档，涵盖空间数据�
 detail:"地理信息系统问答复习，31 份问答文档，涵盖空间数据、地图投影、数据库、空间分析等。",
 tags:["复习提纲"],
 files:[{name:"ArcGIS_地理信息系统问答复习_匿名.zip", meta:"压缩包 · 0.32MB",
-link:"https://azh-digi.github.io/small-town-kid/files/ArcGIS_%E5%9C%B0%E7%90%86%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E9%97%AE%E7%AD%94%E5%A4%8D%E4%B9%A0_%E5%8C%BF%E5%90%8D.zip"}],
+link:"https://azh-digi.github.io/small-town-kid/files/ArcGIS_%e5%9c%b0%e7%90%86%e4%bf%a1%e6%81%af%e7%b3%bb%e7%bb%9f%e9%97%ae%e7%ad%94%e5%a4%8d%e4%b9%a0_%e5%8c%bf%e5%90%8d.zip"}],
 reviews:[]
-}
-,
+},
 {
 id:"116",
 categoryId:48,
