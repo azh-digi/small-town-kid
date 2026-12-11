@@ -43,6 +43,7 @@
 --biochem:#a21caf; --biochem-bg:#fae8ff;
 --microbio:#15803d; --microbio-bg:#dcfce7;
 --biostat:#1d4ed8; --biostat-bg:#dbeafe;
+--database:#0e7490; --database-bg:#cffafe;
 --other:#54606b; --other-bg:#e8ecef; --pin:#9a5b00; --pin-bg:#fdf0d5;
 --avatar-bg:#f2f2ef; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(30,36,33,.07),0 4px 14px rgba(30,36,33,.05);
@@ -76,6 +77,7 @@
 --biochem:#f0abfc; --biochem-bg:#38123d;
 --microbio:#86efac; --microbio-bg:#1d3326;
 --biostat:#93c5fd; --biostat-bg:#1d2f47;
+--database:#67e8f9; --database-bg:#17333d;
 --other:#a7b4bf; --other-bg:#2a3238; --pin:#e6b95c; --pin-bg:#38300f;
 --avatar-bg:#e8e8e4; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);}
@@ -270,6 +272,7 @@ box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
 .b-biochem{background:var(--biochem-bg);color:var(--biochem)}
 .b-microbio{background:var(--microbio-bg);color:var(--microbio)}
 .b-biostat{background:var(--biostat-bg);color:var(--biostat)}
+.b-database{background:var(--database-bg);color:var(--database)}
 .b-other{background:var(--other-bg);color:var(--other)}
 .material-card h3{margin:10px 0 6px;font-size:18px;line-height:1.4}
 .titlebtn{background:none;border:0;padding:2px 0;text-align:left;font:inherit;font-weight:700;cursor:pointer}
@@ -845,7 +848,8 @@ var CHANNELS = [
 {id:42, name:"社会学", color:"#0f766e", cls:"b-sociology"},
 {id:43, name:"生物化学", color:"#a21caf", cls:"b-biochem"},
 {id:44, name:"微生物学", color:"#15803d", cls:"b-microbio"},
-{id:45, name:"生物统计学", color:"#1d4ed8", cls:"b-biostat"}
+{id:45, name:"生物统计学", color:"#1d4ed8", cls:"b-biostat"},
+{id:46, name:"数据库系统", color:"#0e7490", cls:"b-database"}
 ];
 var TYPES = ["全部类型","真题","复习提纲","重点笔记","专题资料","课件","题库","互动刷题","其他"];
 var ALIASES = {
@@ -889,15 +893,318 @@ var ALIASES = {
 "社会学":["社会"],
 "生物化学":["生化"],
 "微生物学":["微生物"],
-"生物统计学":["生统", "生物统计", "试验统计方法", "试验统计"]
+"生物统计学":["生统", "生物统计", "试验统计方法", "试验统计"],
+"数据库系统":["数据库", "数据库系统概论"]
 };
 
-/* 资料数据（由管理台同步，getpublishedcontent version 185）：每条含 channel 主科目、
+/* 资料数据（由管理台同步，getpublishedcontent version 200）：每条含 channel 主科目、
 secondaryChannel 副科目（选填）、type 类型、version 版本号、updatedAt 更新时间、
 updateNote 最新更新说明（选填）、yearTerm 年份学期（选填）、chapter 章节专题（选填）、
 source 来源（选填）、verifyStatus 核实状态（选填）、files:[{name,meta,link}]（link 为文件链接，
 PDF/图片预览、其他下载）。 */
 var POSTS = [{
+id:"108",
+categoryId:46,
+channel:"数据库系统",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:47:00.000Z",
+publishedAt:"2026-12-11T01:47:00.000Z",
+updatedAt:"2026-12-11T01:47:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2013-2018",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"历年试卷图片版",
+desc:"历年试卷照片PNG 16张（已按01–16编号），图片原样保留保证清晰。",
+detail:"历年试卷照片PNG 16张（已按01–16编号），图片原样保留保证清晰。",
+tags:["真题"],
+files:[{name:"数据库系统_历年试卷图片版_匿名.zip", meta:"压缩包 · 17.64MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e5%8e%86%e5%b9%b4%e8%af%95%e5%8d%b7%e5%9b%be%e7%89%87%e7%89%88_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"107",
+categoryId:46,
+channel:"数据库系统",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:46:00.000Z",
+publishedAt:"2026-12-11T01:46:00.000Z",
+updatedAt:"2026-12-11T01:46:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2013-2018",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"历年试卷真题卷与考前练习",
+desc:"真题卷doc 9份（2013A、2014A、2015下DA、16-17A、2018上A、9上试卷+答案、原理A1、试卷A）+ 考前练习卷PNG 29张（已按01–29编号）。",
+detail:"真题卷doc 9份（2013A、2014A、2015下DA、16-17A、2018上A、9上试卷+答案、原理A1、试卷A）+ 考前练习卷PNG 29张（已按01–29编号）。",
+tags:["真题"],
+files:[{name:"数据库系统_历年试卷真题卷与考前练习_匿名.zip", meta:"压缩包 · 11.72MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e5%8e%86%e5%b9%b4%e8%af%95%e5%8d%b7%e7%9c%9f%e9%a2%98%e5%8d%b7%e4%b8%8e%e8%80%83%e5%89%8d%e7%bb%83%e4%b9%a0_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"106",
+categoryId:46,
+channel:"数据库系统",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:45:00.000Z",
+publishedAt:"2026-12-11T01:45:00.000Z",
+updatedAt:"2026-12-11T01:45:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"复习题库",
+desc:"复习题库1/2/3、关系、习题-SQL、设计ER图、概论复习题、课堂练习、速成课资料4个PDF，共15个文件。",
+detail:"复习题库1/2/3、关系、习题-SQL、设计ER图、概论复习题、课堂练习、速成课资料4个PDF，共15个文件。",
+tags:["复习提纲"],
+files:[{name:"数据库系统_复习题库_匿名.zip", meta:"压缩包 · 3.68MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e5%a4%8d%e4%b9%a0%e9%a2%98%e5%ba%93_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"105",
+categoryId:46,
+channel:"数据库系统",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:44:00.000Z",
+publishedAt:"2026-12-11T01:44:00.000Z",
+updatedAt:"2026-12-11T01:44:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"复习资料合集",
+desc:"复习资料.pdf（61页）、2020题目.pdf、数据库黄.pdf、知识点（yt）.pdf、打印.docx、期末复习整理.pdf、github资料6个文件。",
+detail:"复习资料.pdf（61页）、2020题目.pdf、数据库黄.pdf、知识点（yt）.pdf、打印.docx、期末复习整理.pdf、github资料6个文件。",
+tags:["复习提纲"],
+files:[{name:"数据库系统_复习资料合集_匿名.zip", meta:"压缩包 · 10.30MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e5%a4%8d%e4%b9%a0%e8%b5%84%e6%96%99%e5%90%88%e9%9b%86_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"104",
+categoryId:46,
+channel:"数据库系统",
+type:"课件",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:43:00.000Z",
+publishedAt:"2026-12-11T01:43:00.000Z",
+updatedAt:"2026-12-11T01:43:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"课件王珊概论第1-6章",
+desc:"王珊《数据库系统概论》配套课件PPTX 8个（chapter1–6）。",
+detail:"王珊《数据库系统概论》配套课件PPTX 8个（chapter1–6）。",
+tags:["其他"],
+files:[{name:"数据库系统_课件王珊概论第1-6章_匿名.zip", meta:"压缩包 · 18.64MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e8%af%be%e4%bb%b6%e7%8e%8b%e7%8f%8a%e6%a6%82%e8%ae%ba%e7%ac%ac1-6%e7%ab%a0_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"103",
+categoryId:46,
+channel:"数据库系统",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:42:00.000Z",
+publishedAt:"2026-12-11T01:42:00.000Z",
+updatedAt:"2026-12-11T01:42:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"教材SQL Server实用教程与源代码",
+desc:"SQL Server数据库实用教程（赵明渊）PDF 292页 + 例题源代码11个txt + 使用说明。",
+detail:"SQL Server数据库实用教程（赵明渊）PDF 292页 + 例题源代码11个txt + 使用说明。",
+tags:["其他"],
+files:[{name:"数据库系统_教材SQL Server实用教程与源代码_匿名.zip", meta:"压缩包 · 11.54MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e6%95%99%e6%9d%90SQL%20Server%e5%ae%9e%e7%94%a8%e6%95%99%e7%a8%8b%e4%b8%8e%e6%ba%90%e4%bb%a3%e7%a0%81_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"102",
+categoryId:46,
+channel:"数据库系统",
+type:"课件",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:41:00.000Z",
+publishedAt:"2026-12-11T01:41:00.000Z",
+updatedAt:"2026-12-11T01:41:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"课件SQL Server教程第1-10章",
+desc:"SQL Server数据库实用教程配套课件PPT 10个（第1–10章）。",
+detail:"SQL Server数据库实用教程配套课件PPT 10个（第1–10章）。",
+tags:["其他"],
+files:[{name:"数据库系统_课件SQL Server教程第1-10章_匿名.zip", meta:"压缩包 · 10.17MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e8%af%be%e4%bb%b6SQL%20Server%e6%95%99%e7%a8%8b%e7%ac%ac1-10%e7%ab%a0_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"101",
+categoryId:46,
+channel:"数据库系统",
+type:"课件",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:40:00.000Z",
+publishedAt:"2026-12-11T01:40:00.000Z",
+updatedAt:"2026-12-11T01:40:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"课件王珊概论第7-11章",
+desc:"王珊《数据库系统概论》配套课件PPTX 5个（chapter7–11）。",
+detail:"王珊《数据库系统概论》配套课件PPTX 5个（chapter7–11）。",
+tags:["其他"],
+files:[{name:"数据库系统_课件王珊概论第7-11章_匿名.zip", meta:"压缩包 · 7.56MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e8%af%be%e4%bb%b6%e7%8e%8b%e7%8f%8a%e6%a6%82%e8%ae%ba%e7%ac%ac7-11%e7%ab%a0_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"100",
+categoryId:46,
+channel:"数据库系统",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:39:00.000Z",
+publishedAt:"2026-12-11T01:39:00.000Z",
+updatedAt:"2026-12-11T01:39:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"教材习题解析与实验指导第5版",
+desc:"数据库系统概论习题解析与实验指导第5版（王珊），292页，压缩后9.3MB。",
+detail:"数据库系统概论习题解析与实验指导第5版（王珊），292页，压缩后9.3MB。",
+tags:["其他"],
+files:[{name:"数据库系统_教材习题解析与实验指导第5版_匿名.pdf", meta:"PDF · 9.29MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e6%95%99%e6%9d%90%e4%b9%a0%e9%a2%98%e8%a7%a3%e6%9e%90%e4%b8%8e%e5%ae%9e%e9%aa%8c%e6%8c%87%e5%af%bc%e7%ac%ac5%e7%89%88_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},
+{
+id:"99",
+categoryId:46,
+channel:"数据库系统",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:38:00.000Z",
+publishedAt:"2026-12-11T01:38:00.000Z",
+updatedAt:"2026-12-11T01:38:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"教材王珊第5版（上·第1-6章）",
+desc:"数据库系统概论第5版（王珊）第1–6章，第1–217页。",
+detail:"数据库系统概论第5版（王珊）第1–6章，第1–217页。",
+tags:["其他"],
+files:[{name:"数据库系统_教材王珊第5版（上·第1-6章）_匿名.pdf", meta:"PDF · 14.60MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e6%95%99%e6%9d%90%e7%8e%8b%e7%8f%8a%e7%ac%ac5%e7%89%88%ef%bc%88%e4%b8%8a%c2%b7%e7%ac%ac1-6%e7%ab%a0%ef%bc%89_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},
+{
+id:"98",
+categoryId:46,
+channel:"数据库系统",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:37:00.000Z",
+publishedAt:"2026-12-11T01:37:00.000Z",
+updatedAt:"2026-12-11T01:37:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"教材王珊第5版（下·第7章-附录）",
+desc:"数据库系统概论第5版（王珊）第7章–附录，第218–435页。",
+detail:"数据库系统概论第5版（王珊）第7章–附录，第218–435页。",
+tags:["其他"],
+files:[{name:"数据库系统_教材王珊第5版（下·第7章-附录）_匿名.pdf", meta:"PDF · 21.35MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e6%95%99%e6%9d%90%e7%8e%8b%e7%8f%8a%e7%ac%ac5%e7%89%88%ef%bc%88%e4%b8%8b%c2%b7%e7%ac%ac7%e7%ab%a0-%e9%99%84%e5%bd%95%ef%bc%89_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},
+{
+id:"97",
+categoryId:46,
+channel:"数据库系统",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:36:00.000Z",
+publishedAt:"2026-12-11T01:36:00.000Z",
+updatedAt:"2026-12-11T01:36:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"教材王珊第6版",
+desc:"数据库系统概论第6版（王珊）扫描版，252页，压缩后23.3MB。",
+detail:"数据库系统概论第6版（王珊）扫描版，252页，压缩后23.3MB。",
+tags:["其他"],
+files:[{name:"数据库系统_教材王珊第6版_匿名.pdf", meta:"PDF · 23.28MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e6%95%99%e6%9d%90%e7%8e%8b%e7%8f%8a%e7%ac%ac6%e7%89%88_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},
+{
 id:"96",
 categoryId:45,
 channel:"生物统计学",
@@ -3705,7 +4012,7 @@ return '<div class="empty">'+icon+'<h3>还没有收藏的资料</h3>'
 if(state.view==="files"){
 var filesTitle = state.channel==="全部"? "文件库还是空的": "「"+state.channel+"」还没有文件";
 var filesInvite = state.channel==="全部"
-? "投稿的课程资料、提纲和笔记审核收录后，文件会按四十二个科目汇总到这里，方便一次找齐。"
+? "投稿的课程资料、提纲和笔记审核收录后，文件会按四十三个科目汇总到这里，方便一次找齐。"
 : "这个科目的资料审核收录后，文件会汇总到这里。你手里有的话，发到 digiasen0514@163.com，审核后就收录到这个科目。";
 return '<div class="empty">'+icon+'<h3>'+esc(filesTitle)+'</h3>'
 + '<p>'+filesInvite+'</p>'
