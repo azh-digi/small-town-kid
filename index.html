@@ -45,6 +45,7 @@
 --biostat:#1d4ed8; --biostat-bg:#dbeafe;
 --database:#0e7490; --database-bg:#cffafe;
 --python:#175cd3; --python-bg:#e0ebff;
+--appstat:#b54708; --appstat-bg:#fdf0e3;
 --other:#54606b; --other-bg:#e8ecef; --pin:#9a5b00; --pin-bg:#fdf0d5;
 --avatar-bg:#f2f2ef; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(30,36,33,.07),0 4px 14px rgba(30,36,33,.05);
@@ -80,6 +81,7 @@
 --biostat:#93c5fd; --biostat-bg:#1d2f47;
 --database:#67e8f9; --database-bg:#17333d;
 --python:#7db1ec; --python-bg:#1d2f47;
+--appstat:#f5b27a; --appstat-bg:#3a2a16;
 --other:#a7b4bf; --other-bg:#2a3238; --pin:#e6b95c; --pin-bg:#38300f;
 --avatar-bg:#e8e8e4; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);}
@@ -280,6 +282,7 @@ box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
 .b-biostat{background:var(--biostat-bg);color:var(--biostat)}
 .b-database{background:var(--database-bg);color:var(--database)}
 .b-python{background:var(--python-bg);color:var(--python)}
+.b-appstat{background:var(--appstat-bg);color:var(--appstat)}
 .b-other{background:var(--other-bg);color:var(--other)}
 .material-card h3{margin:10px 0 6px;font-size:18px;line-height:1.4}
 .titlebtn{background:none;border:0;padding:2px 0;text-align:left;font:inherit;font-weight:700;cursor:pointer}
@@ -857,7 +860,8 @@ var CHANNELS = [
 {id:44, name:"微生物学", color:"#15803d", cls:"b-microbio"},
 {id:45, name:"生物统计学", color:"#1d4ed8", cls:"b-biostat"},
 {id:46, name:"数据库系统", color:"#0e7490", cls:"b-database"},
-{id:47, name:"Python程序设计", color:"#175cd3", cls:"b-python"}
+{id:47, name:"Python程序设计", color:"#175cd3", cls:"b-python"},
+{id:48, name:"应用统计学", color:"#b54708", cls:"b-appstat"}
 ];
 var TYPES = ["全部类型","真题","复习提纲","重点笔记","专题资料","课件","题库","互动刷题","其他"];
 var ALIASES = {
@@ -905,12 +909,163 @@ var ALIASES = {
 "数据库系统":["数据库", "数据库系统概论"]
 };
 
-/* 资料数据（由管理台同步，getpublishedcontent version 202）：每条含 channel 主科目、
+/* 资料数据（由管理台同步，getpublishedcontent version 209）：每条含 channel 主科目、
 secondaryChannel 副科目（选填）、type 类型、version 版本号、updatedAt 更新时间、
 updateNote 最新更新说明（选填）、yearTerm 年份学期（选填）、chapter 章节专题（选填）、
 source 来源（选填）、verifyStatus 核实状态（选填）、files:[{name,meta,link}]（link 为文件链接，
 PDF/图片预览、其他下载）。 */
 var POSTS = [{
+id:"114",
+categoryId:9,
+channel:"管理学",
+type:"题库",
+sharer:"Perffeecrrt",
+isAnonymous:false,
+time:"2026-12-11T01:53:00.000Z",
+publishedAt:"2026-12-11T01:53:00.000Z",
+updatedAt:"2026-12-11T01:53:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"管理学题库",
+desc:"管理学题库，选择题与简答题，32页，含答案。",
+detail:"管理学题库，选择题与简答题，32页，含答案。",
+tags:["其他"],
+files:[{name:"管理学_管理学题库_Perffeecrrt.doc", meta:"DOC · 0.19MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%ae%a1%e7%90%86%e5%ad%a6_%e7%ae%a1%e7%90%86%e5%ad%a6%e9%a2%98%e5%ba%93_Perffeecrrt.doc"}],
+reviews:[]
+},
+{
+id:"113",
+categoryId:32,
+channel:"体育理论",
+type:"题库",
+sharer:"校园集市 哦谢谢",
+isAnonymous:false,
+time:"2026-12-11T01:52:00.000Z",
+publishedAt:"2026-12-11T01:52:00.000Z",
+updatedAt:"2026-12-11T01:52:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"健美操题库",
+desc:"健美操题库共191题（选择92·判断99），含答案，22页。水印署名：校园集市 哦谢谢 出品。",
+detail:"健美操题库共191题（选择92·判断99），含答案，22页。水印署名：校园集市 哦谢谢 出品。",
+tags:["其他"],
+files:[{name:"体育理论_健美操题库_校园集市 哦谢谢.pdf", meta:"PDF · 0.30MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e4%bd%93%e8%82%b2%e7%90%86%e8%ae%ba_%e5%81%a5%e7%be%8e%e6%93%8d%e9%a2%98%e5%ba%93_%e6%a0%a1%e5%9b%ad%e9%9b%86%e5%b8%82%20%e5%93%a6%e8%b0%a2%e8%b0%a2.pdf"}],
+reviews:[]
+},
+{
+id:"112",
+categoryId:47,
+channel:"Python程序设计",
+type:"题库",
+sharer:"Perffeecrrt",
+isAnonymous:false,
+time:"2026-12-11T01:51:00.000Z",
+publishedAt:"2026-12-11T01:51:00.000Z",
+updatedAt:"2026-12-11T01:51:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"Python选择题测验2025",
+desc:"Python选择题测验，6页，含单选题与程序填空题。",
+detail:"Python选择题测验，6页，含单选题与程序填空题。",
+tags:["其他"],
+files:[{name:"Python程序设计_Python选择题测验2025_Perffeecrrt.pdf", meta:"PDF · 7.06MB",
+link:"https://azh-digi.github.io/small-town-kid/files/Python%e7%a8%8b%e5%ba%8f%e8%ae%be%e8%ae%a1_Python%e9%80%89%e6%8b%a9%e9%a2%98%e6%b5%8b%e9%aa%8c2025_Perffeecrrt.pdf"}],
+reviews:[]
+},
+{
+id:"111",
+categoryId:47,
+channel:"Python程序设计",
+type:"题库",
+sharer:"Perffeecrrt",
+isAnonymous:false,
+time:"2026-12-11T01:50:00.000Z",
+publishedAt:"2026-12-11T01:50:00.000Z",
+updatedAt:"2026-12-11T01:50:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"Python选择题库",
+desc:"Python选择题库，含学生答案与正确答案。",
+detail:"Python选择题库，含学生答案与正确答案。",
+tags:["其他"],
+files:[{name:"Python程序设计_Python选择题库_Perffeecrrt.docx", meta:"DOCX · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/Python%e7%a8%8b%e5%ba%8f%e8%ae%be%e8%ae%a1_Python%e9%80%89%e6%8b%a9%e9%a2%98%e5%ba%93_Perffeecrrt.docx"}],
+reviews:[]
+},
+{
+id:"110",
+categoryId:47,
+channel:"Python程序设计",
+type:"题库",
+sharer:"Perffeecrrt",
+isAnonymous:false,
+time:"2026-12-11T01:49:00.000Z",
+publishedAt:"2026-12-11T01:49:00.000Z",
+updatedAt:"2026-12-11T01:49:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"Python程序设计习题与参考答案",
+desc:"《Python程序设计》习题与参考答案，按章节编排，含详细解答。",
+detail:"《Python程序设计》习题与参考答案，按章节编排，含详细解答。",
+tags:["其他"],
+files:[{name:"Python程序设计_Python程序设计习题与参考答案_Perffeecrrt.doc", meta:"DOC · 0.16MB",
+link:"https://azh-digi.github.io/small-town-kid/files/Python%e7%a8%8b%e5%ba%8f%e8%ae%be%e8%ae%a1_Python%e7%a8%8b%e5%ba%8f%e8%ae%be%e8%ae%a1%e4%b9%a0%e9%a2%98%e4%b8%8e%e5%8f%82%e8%80%83%e7%ad%94%e6%a1%88_Perffeecrrt.doc"}],
+reviews:[]
+},
+{
+id:"109",
+categoryId:47,
+channel:"Python程序设计",
+type:"真题",
+sharer:"Perffeecrrt",
+isAnonymous:false,
+time:"2026-12-11T01:48:00.000Z",
+publishedAt:"2026-12-11T01:48:00.000Z",
+updatedAt:"2026-12-11T01:48:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2022-2023",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"Python程序设计I期末试卷答案及评分标准（2022-2023）",
+desc:"南京农业大学《Python 程序设计I》考试答案及评分标准，2022-2023学年1学期，A卷，课程号COST1119，35页。",
+detail:"南京农业大学《Python 程序设计I》考试答案及评分标准，2022-2023学年1学期，A卷，课程号COST1119，35页。",
+tags:["真题"],
+files:[{name:"Python程序设计_Python程序设计I期末试卷答案及评分标准2022-2023_Perffeecrrt.pdf", meta:"PDF · 14.08MB",
+link:"https://azh-digi.github.io/small-town-kid/files/Python%e7%a8%8b%e5%ba%8f%e8%ae%be%e8%ae%a1_Python%e7%a8%8b%e5%ba%8f%e8%ae%be%e8%ae%a1I%e6%9c%9f%e6%9c%ab%e8%af%95%e5%8d%b7%e7%ad%94%e6%a1%88%e5%8f%8a%e8%af%84%e5%88%86%e6%a0%87%e5%87%862022-2023_Perffeecrrt.pdf"}],
+reviews:[]
+},
+{
 id:"108",
 categoryId:46,
 channel:"数据库系统",
