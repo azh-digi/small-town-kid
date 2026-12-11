@@ -44,6 +44,7 @@
 --microbio:#15803d; --microbio-bg:#dcfce7;
 --biostat:#1d4ed8; --biostat-bg:#dbeafe;
 --database:#0e7490; --database-bg:#cffafe;
+--python:#175cd3; --python-bg:#e0ebff;
 --other:#54606b; --other-bg:#e8ecef; --pin:#9a5b00; --pin-bg:#fdf0d5;
 --avatar-bg:#f2f2ef; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(30,36,33,.07),0 4px 14px rgba(30,36,33,.05);
@@ -78,6 +79,7 @@
 --microbio:#86efac; --microbio-bg:#1d3326;
 --biostat:#93c5fd; --biostat-bg:#1d2f47;
 --database:#67e8f9; --database-bg:#17333d;
+--python:#7db1ec; --python-bg:#1d2f47;
 --other:#a7b4bf; --other-bg:#2a3238; --pin:#e6b95c; --pin-bg:#38300f;
 --avatar-bg:#e8e8e4; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);}
@@ -188,6 +190,10 @@ border:1px solid var(--line);margin-top:1px;line-height:1}
 /* ---- 工具栏 ---- */
 .toolbar{position:sticky;top:0;z-index:6;background:var(--bg);padding:10px 0 8px;
 border-bottom:1px solid var(--line);margin-top:6px}
+/* 电脑版筛选栏不吸顶，随页面一起滚走（手机端保持吸顶现状） */
+@media (min-width:641px){
+.toolbar{position:static}
+}
 .search{display:flex;align-items:center;gap:8px;background:var(--surface);
 border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:46px}
 .search svg{flex:none;color:var(--muted)}
@@ -273,6 +279,7 @@ box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
 .b-microbio{background:var(--microbio-bg);color:var(--microbio)}
 .b-biostat{background:var(--biostat-bg);color:var(--biostat)}
 .b-database{background:var(--database-bg);color:var(--database)}
+.b-python{background:var(--python-bg);color:var(--python)}
 .b-other{background:var(--other-bg);color:var(--other)}
 .material-card h3{margin:10px 0 6px;font-size:18px;line-height:1.4}
 .titlebtn{background:none;border:0;padding:2px 0;text-align:left;font:inherit;font-weight:700;cursor:pointer}
@@ -849,7 +856,8 @@ var CHANNELS = [
 {id:43, name:"生物化学", color:"#a21caf", cls:"b-biochem"},
 {id:44, name:"微生物学", color:"#15803d", cls:"b-microbio"},
 {id:45, name:"生物统计学", color:"#1d4ed8", cls:"b-biostat"},
-{id:46, name:"数据库系统", color:"#0e7490", cls:"b-database"}
+{id:46, name:"数据库系统", color:"#0e7490", cls:"b-database"},
+{id:47, name:"Python程序设计", color:"#175cd3", cls:"b-python"}
 ];
 var TYPES = ["全部类型","真题","复习提纲","重点笔记","专题资料","课件","题库","互动刷题","其他"];
 var ALIASES = {
@@ -897,7 +905,7 @@ var ALIASES = {
 "数据库系统":["数据库", "数据库系统概论"]
 };
 
-/* 资料数据（由管理台同步，getpublishedcontent version 201）：每条含 channel 主科目、
+/* 资料数据（由管理台同步，getpublishedcontent version 202）：每条含 channel 主科目、
 secondaryChannel 副科目（选填）、type 类型、version 版本号、updatedAt 更新时间、
 updateNote 最新更新说明（选填）、yearTerm 年份学期（选填）、chapter 章节专题（选填）、
 source 来源（选填）、verifyStatus 核实状态（选填）、files:[{name,meta,link}]（link 为文件链接，
