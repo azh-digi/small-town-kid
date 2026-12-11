@@ -1,0 +1,5253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#111113">
+<link rel="manifest" href="/small-town-kid/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/small-town-kid/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="小镇南农">
+<link rel="icon" href="data:,">
+<title>小镇南农｜南京农业大学知识资料百科</title>
+<style>
+:root{
+--bg:#e8eae7; --surface:#ffffff; --surface-2:#f4f5f3; --ink:#1e2421; --muted:#5f6a63;
+--line:#d9ddd8; --accent:#12805c; --accent-ink:#ffffff; --accent-bg:#e2f1ea;
+--land:#067647; --land-bg:#dcfae6; --marx:#d92d20; --marx-bg:#fee4e2;
+--prob:#175cd3; --prob-bg:#e0ebff; --survey:#b54708; --survey-bg:#fffaeb;
+--landecon:#0e7490; --landecon-bg:#e0f2f7; --mao:#be123c; --mao-bg:#ffe4e6;
+--arcgis:#111113; --arcgis-bg:#eaecf0; --carto:#854d0e; --carto-bg:#fef0c7;
+--mgmt:#7c3aed; --mgmt-bg:#f0e8fd; --nannong:#15803d; --nannong-bg:#dcfce7;
+--econ:#b45309; --econ-bg:#fef3c7;
+--politics:#6941c6; --politics-bg:#ebe9fe; --morality:#c01048; --morality-bg:#ffe4ec;
+--history:#9a3412; --history-bg:#fdeadd;
+--botany:#65a30d; --botany-bg:#ecfccb;
+--reform:#b91c1c; --reform-bg:#fee2e2; --socdev:#7f1d1d; --socdev-bg:#fecaca;
+--safety:#dc2626; --safety-bg:#fee2e2; --newchina:#991b1b; --newchina-bg:#fee2e2;
+--westphil:#7c3aed; --westphil-bg:#ede9fe; --innovation:#c2410c; --innovation-bg:#ffedd5;
+--military:#166534; --military-bg:#dcfce7; --knowledge:#5b21b6; --knowledge-bg:#ede9fe;
+--logic:#6d28d9; --logic-bg:#ede9fe; --physics:#2563eb; --physics-bg:#dbeafe;
+--clang:#0e7490; --clang-bg:#cffafe; --horticulture:#15803d; --horticulture-bg:#dcfce7;
+--linear:#0f766e; --linear-bg:#ccfbf1; --sports:#4d7c0f; --sports-bg:#ecfccb;
+--drawing:#be185d; --drawing-bg:#fce7f3; --analog:#a16207; --analog-bg:#fef9c3;
+--advmath:#0369a1; --advmath-bg:#e0f2fe; --autocad:#9333ea; --autocad-bg:#f3e8ff;
+--circuit:#be123c; --circuit-bg:#ffe4e6; --socialsci:#4c1d95; --socialsci-bg:#ede9fe;
+--zoology:#0e7490; --zoology-bg:#cffafe;
+--grad:#7c3aed; --grad-bg:#ede9fe;
+--inorg:#111113; --inorg-bg:#eaecf0;
+--sociology:#0f766e; --sociology-bg:#ccfbf1;
+--biochem:#a21caf; --biochem-bg:#fae8ff;
+--microbio:#15803d; --microbio-bg:#dcfce7;
+--biostat:#1d4ed8; --biostat-bg:#dbeafe;
+--database:#0e7490; --database-bg:#cffafe;
+--python:#175cd3; --python-bg:#e0ebff;
+--appstat:#b54708; --appstat-bg:#fdf0e3;
+--other:#54606b; --other-bg:#e8ecef; --pin:#9a5b00; --pin-bg:#fdf0d5;
+--avatar-bg:#f2f2ef; --avatar-ink:#111111;
+--shadow:0 1px 2px rgba(30,36,33,.07),0 4px 14px rgba(30,36,33,.05);
+}
+@media (prefers-color-scheme: dark){
+:root{ --bg:#141716; --surface:#1f2422; --surface-2:#262c2a; --ink:#e9edea; --muted:#a3afa7;
+--line:#333b37; --accent:#3cb98a; --accent-ink:#0d1f17; --accent-bg:#1d3329;
+--land:#5cc98a; --land-bg:#1d3326; --marx:#eda3ad; --marx-bg:#3d2126;
+--prob:#7db1ec; --prob-bg:#1d2f47; --survey:#5fc9ba; --survey-bg:#17332f;
+--landecon:#b9cc6e; --landecon-bg:#2e3319; --mao:#e88a84; --mao-bg:#3a2221;
+--arcgis:#6fc3dd; --arcgis-bg:#17333d; --carto:#e0a3c6; --carto-bg:#38222f;
+--mgmt:#c9aef7; --mgmt-bg:#2e2445; --nannong:#6fce8f; --nannong-bg:#1d3326;
+--econ:#f0b26b; --econ-bg:#3a2a12;
+--politics:#b7a6f9; --politics-bg:#2b2450; --morality:#fda4c0; --morality-bg:#3d1a28;
+--history:#f0a868; --history-bg:#3a2412;
+--botany:#bef264; --botany-bg:#2a3312;
+--reform:#fca5a5; --reform-bg:#3d1a1a; --socdev:#fca5a5; --socdev-bg:#331414;
+--safety:#fca5a5; --safety-bg:#3d1a1a; --newchina:#fca5a5; --newchina-bg:#381717;
+--westphil:#c4b5fd; --westphil-bg:#2e2445; --innovation:#fdba74; --innovation-bg:#3a2415;
+--military:#86efac; --military-bg:#17301f; --knowledge:#c4b5fd; --knowledge-bg:#2a1e4a;
+--logic:#c4b5fd; --logic-bg:#2e2445; --physics:#93c5fd; --physics-bg:#1d2f47;
+--clang:#67e8f9; --clang-bg:#17333d; --horticulture:#86efac; --horticulture-bg:#1d3326;
+--linear:#5eead4; --linear-bg:#17332f; --sports:#bef264; --sports-bg:#2a3312;
+--drawing:#f9a8d4; --drawing-bg:#38222f; --analog:#fde047; --analog-bg:#38300f;
+--advmath:#7dd3fc; --advmath-bg:#17333d; --autocad:#d8b4fe; --autocad-bg:#2e2445;
+--circuit:#fda4af; --circuit-bg:#3d1a28; --socialsci:#c4b5fd; --socialsci-bg:#2a1e4a;
+--zoology:#67e8f9; --zoology-bg:#17333d;
+--grad:#c4b5fd; --grad-bg:#2e2445;
+--inorg:#6fc3dd; --inorg-bg:#17333d;
+--sociology:#5eead4; --sociology-bg:#17332f;
+--biochem:#f0abfc; --biochem-bg:#38123d;
+--microbio:#86efac; --microbio-bg:#1d3326;
+--biostat:#93c5fd; --biostat-bg:#1d2f47;
+--database:#67e8f9; --database-bg:#17333d;
+--python:#7db1ec; --python-bg:#1d2f47;
+--appstat:#f5b27a; --appstat-bg:#3a2a16;
+--other:#a7b4bf; --other-bg:#2a3238; --pin:#e6b95c; --pin-bg:#38300f;
+--avatar-bg:#e8e8e4; --avatar-ink:#111111;
+--shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:0 14px 48px}
+mark{background:var(--pin-bg);color:inherit;border-radius:3px;padding:0 1px}
+
+/* ---- 站点头 ---- */
+.sitehead{background:var(--surface);border:1px solid var(--line);border-radius:0 0 18px 18px;
+box-shadow:var(--shadow);padding:22px 18px 16px;margin:0 -2px}
+.headrow{display:flex;align-items:center;gap:14px}
+.siteavatar{flex:none;width:56px;height:56px;border-radius:50%;background:var(--avatar-bg);
+border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:27px;margin:0;line-height:1.2;letter-spacing:.01em}
+.tagline{color:var(--muted);font-size:14px;margin:4px 0 0}
+.announce{display:flex;gap:10px;align-items:flex-start;background:var(--accent-bg);
+border-radius:12px;padding:11px 13px;margin-top:16px;font-size:14.5px}
+.announce svg{flex:none;margin-top:2px;color:var(--accent)}
+.announce b{color:var(--accent);white-space:nowrap}
+.announce p{margin:0}
+.announce-toggle{display:none}
+.eval-banner{background:var(--accent-bg);color:var(--ink);border:1px solid var(--line);
+border-radius:12px;padding:11px 13px;margin:12px 0 0;font-size:14.5px;font-weight:700}
+.installbar{display:flex;align-items:center;gap:10px;background:var(--surface);
+border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+padding:11px 13px;margin-top:12px;font-size:14.5px}
+.installbar svg{flex:none;color:var(--accent)}
+.installbar p{flex:1;min-width:0;margin:0}
+.installbar b{color:var(--accent)}
+.install-btn{flex:none;background:var(--accent);color:var(--accent-ink);border:0;
+border-radius:999px;min-height:40px;padding:7px 18px;font-weight:700}
+.install-close{flex:none;border:1px solid var(--line);background:var(--surface-2);
+border-radius:999px;width:40px;height:40px;font-size:15px;line-height:1;color:var(--muted)}
+
+/* ---- 首页概览 / 科目入口 / 最近更新 ---- */
+.overview{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+box-shadow:var(--shadow);padding:14px 16px;margin-top:14px;
+display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.overview .stats{flex:1 1 260px;min-width:0;font-size:15px}
+.overview .stats b{font-size:17px}
+.overview .stats .sub{color:var(--muted);font-size:13.5px}
+.overview .actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:var(--accent-ink);text-decoration:none;
+font-weight:700;border-radius:999px;padding:11px 22px;display:inline-flex;align-items:center;
+justify-content:center;min-height:46px;border:0}
+.btn-ghost{background:var(--surface-2);color:var(--accent);text-decoration:none;
+font-weight:700;border:1px solid var(--line);border-radius:999px;padding:11px 20px;
+display:inline-flex;align-items:center;justify-content:center;min-height:46px}
+.home-h{font-size:17px;margin:20px 2px 10px}
+.subject-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.subject-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+box-shadow:var(--shadow);padding:12px 14px;text-align:left;min-height:112px;
+display:flex;flex-direction:column;gap:2px}
+.subject-card:hover{border-color:var(--accent)}
+.subject-card .sname{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px}
+.subject-card .scount{color:var(--muted);font-size:13px}
+.subject-card .srating{color:var(--pin);font-weight:700;font-size:13px;letter-spacing:.5px}
+.subject-card .srating.none{color:var(--muted);font-weight:400}
+.subject-card .sdate{color:var(--muted);font-size:12.5px}
+.recent-list{display:flex;flex-direction:column;gap:8px}
+.recent-row{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+box-shadow:var(--shadow);padding:10px 14px;min-height:52px;width:100%;text-align:left;
+display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.recent-row:hover{border-color:var(--accent)}
+.recent-row .rtitle{font-weight:700;flex:1 1 220px;min-width:0;word-break:break-word}
+.recent-row .rrating{color:var(--pin);font-weight:700;font-size:13px;letter-spacing:.5px;white-space:nowrap}
+.recent-row .rrating.none{color:var(--muted);font-weight:400}
+.recent-row .rmeta{color:var(--muted);font-size:13px;white-space:nowrap}
+.recent-empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;
+padding:16px;text-align:center;color:var(--muted);font-size:14.5px}
+
+/* ---- 总站榜单 ---- */
+.board-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.board-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+box-shadow:var(--shadow);padding:14px 14px 8px;display:flex;flex-direction:column}
+.board-panel .blabel{color:var(--ink);font-size:15px;font-weight:800;
+display:flex;align-items:center;gap:7px}
+.board-panel .blabel svg{color:var(--accent);flex:none}
+.board-panel .bsub{color:var(--muted);font-size:12.5px;margin-top:2px}
+.board-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
+.board-list li{border-top:1px solid var(--line)}
+.board-list li:first-child{border-top:0}
+.board-row{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;
+background:none;border:0;padding:9px 2px;min-height:44px;cursor:pointer;color:inherit}
+.board-row:hover .btitle{color:var(--accent)}
+.board-row .rank{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+font-size:13px;font-weight:800;background:var(--surface-2);color:var(--muted);
+border:1px solid var(--line);margin-top:1px;line-height:1}
+.board-row .rank.r1{background:var(--pin-bg);color:var(--pin);border-color:var(--pin)}
+.board-row .rank.r2,.board-row .rank.r3{background:var(--surface-2);color:var(--ink)}
+.board-row .bmain{flex:1;min-width:0}
+.board-row .btitle{display:block;font-weight:600;font-size:14.5px;line-height:1.4;word-break:break-word}
+.board-row .bmeta{display:block;color:var(--muted);font-size:12.5px;margin-top:1px;line-height:1.4;word-break:break-word}
+.board-row .bvalue{flex:none;font-weight:800;font-size:14px;color:var(--accent);white-space:nowrap;margin-top:2px}
+.board-row .bvalue.stars-value{color:var(--pin);font-size:13px;letter-spacing:.3px}
+.board-panel .bempty{color:var(--muted);font-size:14px;padding:12px 2px 10px}
+.board-note{color:var(--muted);font-size:13px;margin:8px 2px 0}
+
+/* ---- 工具栏 ---- */
+.toolbar{position:sticky;top:0;z-index:6;background:var(--bg);padding:10px 0 8px;
+border-bottom:1px solid var(--line);margin-top:6px}
+/* 电脑版筛选栏不吸顶，随页面一起滚走（手机端保持吸顶现状） */
+@media (min-width:641px){
+.toolbar{position:static}
+}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);
+border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:46px}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;background:none;outline:none;min-height:44px}
+.viewtabs{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--line);
+border-radius:999px;padding:4px;margin-top:8px}
+.viewtabs button{flex:1;border:0;background:none;border-radius:999px;min-height:40px;
+font-size:15px;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:4px 6px}
+.viewtabs button[aria-pressed="true"]{background:var(--surface);color:var(--ink);
+font-weight:700;box-shadow:var(--shadow)}
+.favcount{background:var(--pin-bg);color:var(--pin);border-radius:999px;
+font-size:12px;font-weight:800;padding:0 7px;line-height:20px}
+.filterrow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.filterlabel{flex:none;font-size:13px;color:var(--muted);width:32px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;
+padding:6px 14px;min-height:38px;font-size:14.5px;display:inline-flex;gap:7px;align-items:center;flex:none}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.filterrow select{flex:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+min-height:38px;padding:6px 10px;font-size:14px;max-width:118px}
+#typeChips{flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#typeChips::-webkit-scrollbar{display:none}
+.resultrow{display:flex;align-items:center;gap:10px;margin:10px 4px}
+.resultrow .resultline{flex:1;margin:0}
+.clearbtn{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;
+min-height:38px;padding:6px 16px;font-size:14px;color:var(--accent);font-weight:700}
+.clearbtn:disabled{color:var(--muted);font-weight:400;cursor:default;opacity:.6}
+.resultline{color:var(--muted);font-size:13.5px;margin:12px 4px}
+
+/* ---- 资料卡片 ---- */
+.material-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
+.card-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.byline{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:12.5px;padding:2px 9px;border-radius:999px;font-weight:700}
+.b-pin{background:var(--pin-bg);color:var(--pin)}
+.b-example{background:var(--other-bg);color:var(--other)}
+.b-type{background:var(--surface-2);color:var(--muted);border:1px solid var(--line);padding:1px 8px}
+.b-verify{background:var(--pin-bg);color:var(--pin)}
+.b-verified{background:var(--accent-bg);color:var(--accent)}
+.b-land{background:var(--land-bg);color:var(--land)}
+.b-marx{background:var(--marx-bg);color:var(--marx)}
+.b-prob{background:var(--prob-bg);color:var(--prob)}
+.b-survey{background:var(--survey-bg);color:var(--survey)}
+.b-landecon{background:var(--landecon-bg);color:var(--landecon)}
+.b-mao{background:var(--mao-bg);color:var(--mao)}
+.b-arcgis{background:var(--arcgis-bg);color:var(--arcgis)}
+.b-carto{background:var(--carto-bg);color:var(--carto)}
+.b-mgmt{background:var(--mgmt-bg);color:var(--mgmt)}
+.b-nannong{background:var(--nannong-bg);color:var(--nannong)}
+.b-econ{background:var(--econ-bg);color:var(--econ)}
+.b-politics{background:var(--politics-bg);color:var(--politics)}
+.b-morality{background:var(--morality-bg);color:var(--morality)}
+.b-history{background:var(--history-bg);color:var(--history)}
+.b-botany{background:var(--botany-bg);color:var(--botany)}
+.b-reform{background:var(--reform-bg);color:var(--reform)}
+.b-socdev{background:var(--socdev-bg);color:var(--socdev)}
+.b-safety{background:var(--safety-bg);color:var(--safety)}
+.b-newchina{background:var(--newchina-bg);color:var(--newchina)}
+.b-westphil{background:var(--westphil-bg);color:var(--westphil)}
+.b-innovation{background:var(--innovation-bg);color:var(--innovation)}
+.b-military{background:var(--military-bg);color:var(--military)}
+.b-knowledge{background:var(--knowledge-bg);color:var(--knowledge)}
+.b-logic{background:var(--logic-bg);color:var(--logic)}
+.b-physics{background:var(--physics-bg);color:var(--physics)}
+.b-clang{background:var(--clang-bg);color:var(--clang)}
+.b-horticulture{background:var(--horticulture-bg);color:var(--horticulture)}
+.b-linear{background:var(--linear-bg);color:var(--linear)}
+.b-sports{background:var(--sports-bg);color:var(--sports)}
+.b-drawing{background:var(--drawing-bg);color:var(--drawing)}
+.b-analog{background:var(--analog-bg);color:var(--analog)}
+.b-advmath{background:var(--advmath-bg);color:var(--advmath)}
+.b-autocad{background:var(--autocad-bg);color:var(--autocad)}
+.b-circuit{background:var(--circuit-bg);color:var(--circuit)}
+.b-socialsci{background:var(--socialsci-bg);color:var(--socialsci)}
+.b-zoology{background:var(--zoology-bg);color:var(--zoology)}
+.b-grad{background:var(--grad-bg);color:var(--grad)}
+.b-inorg{background:var(--inorg-bg);color:var(--inorg)}
+.b-sociology{background:var(--sociology-bg);color:var(--sociology)}
+.b-biochem{background:var(--biochem-bg);color:var(--biochem)}
+.b-microbio{background:var(--microbio-bg);color:var(--microbio)}
+.b-biostat{background:var(--biostat-bg);color:var(--biostat)}
+.b-database{background:var(--database-bg);color:var(--database)}
+.b-python{background:var(--python-bg);color:var(--python)}
+.b-appstat{background:var(--appstat-bg);color:var(--appstat)}
+.b-other{background:var(--other-bg);color:var(--other)}
+.material-card h3{margin:10px 0 6px;font-size:18px;line-height:1.4}
+.titlebtn{background:none;border:0;padding:2px 0;text-align:left;font:inherit;font-weight:700;cursor:pointer}
+.titlebtn:hover{color:var(--accent)}
+.material-card .desc{margin:0;color:var(--muted);font-size:14.5px}
+.meta-line{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:13.5px;margin-top:9px}
+.rating{color:var(--pin);font-weight:700;letter-spacing:.5px}
+.rating.none{color:var(--muted);font-weight:400}
+.rstars,.rcount{white-space:nowrap}
+.filechip{display:flex;align-items:center;gap:10px;background:var(--surface-2);
+border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;
+text-decoration:none;color:inherit}
+a.filechip:hover{border-color:var(--accent)}
+.fileicon{flex:none;width:36px;height:36px;border-radius:9px;background:var(--mao-bg);
+color:var(--mao);display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.02em}
+.filechip .fmain{flex:1;min-width:0}
+.filechip .fname{font-weight:600;font-size:14.5px;word-break:break-all}
+.filechip .fmeta{color:var(--muted);font-size:13px}
+.fileact{flex:none;font-weight:700;font-size:13.5px;color:var(--accent);
+background:var(--accent-bg);border-radius:999px;padding:5px 14px;white-space:nowrap}
+.fileact.pending{color:var(--pin);background:var(--pin-bg)}
+.filechip.prominent{padding:14px 16px;margin-top:16px}
+.filechip.prominent .fileact{padding:10px 22px;font-size:15px}
+.filechip.has-backup{flex-wrap:wrap}
+.file-actions{display:flex;flex-wrap:nowrap;gap:8px;justify-content:flex-end;flex:none}
+a.fileact{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px}
+a.fileact:hover{opacity:.85}
+.fileact.backup{background:var(--surface);border:1px solid var(--line);color:var(--accent)}
+.fileact.backup:hover{border-color:var(--accent);opacity:1}
+@media (max-width:640px){
+.file-actions{flex:1 1 100%;flex-wrap:wrap}
+}
+.card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;
+border-top:1px solid var(--line);padding-top:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-right:auto}
+.tag{font-size:13px;color:var(--accent);background:var(--accent-bg);border:0;
+border-radius:999px;padding:7px 12px;min-height:36px}
+span.tag{display:inline-flex;align-items:center}
+.actbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;
+min-height:40px;padding:6px 15px;font-size:13.5px;color:var(--muted);
+display:inline-flex;align-items:center;gap:6px}
+.actbtn[aria-pressed="true"]{color:var(--pin);border-color:var(--pin);background:var(--pin-bg);font-weight:700}
+.file-row .from{color:var(--muted);font-size:13.5px;margin:8px 0 0}
+
+/* ---- 空状态 / 说明卡 ---- */
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:16px;
+padding:34px 22px;text-align:center;color:var(--muted);margin-bottom:18px}
+.empty .bigicon{width:52px;height:52px;border-radius:16px;background:var(--surface-2);
+display:grid;place-items:center;margin:0 auto 12px;color:var(--muted)}
+.empty h3{color:var(--ink);margin:0 0 8px;font-size:18px}
+.empty p{margin:0 auto;max-width:32em;font-size:14.5px}
+.empty .cta{display:inline-block;margin-top:16px;background:var(--accent);color:var(--accent-ink);
+text-decoration:none;font-weight:700;border-radius:999px;padding:11px 22px;min-height:46px}
+.empty .cta-ghost{display:inline-block;margin:16px 0 0 8px;background:var(--surface-2);
+color:var(--accent);border:1px solid var(--line);text-decoration:none;font-weight:700;
+border-radius:999px;padding:11px 22px;min-height:46px}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+box-shadow:var(--shadow);padding:20px;margin-top:22px;scroll-margin-top:230px}
+section.card h2{margin:0 0 12px;font-size:19px;display:flex;align-items:center;gap:9px}
+section.card h2 svg{color:var(--accent);flex:none}
+section.card ol,section.card ul{margin:0;padding-left:22px}
+section.card li{margin:7px 0}
+section.card h3{margin:18px 0 8px;font-size:16px}
+section.card .note{color:var(--muted);margin:12px 0 0;font-size:14.5px}
+section.card .manage{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+.checklist{list-style:none;padding:0!important;margin:0}
+.checklist li{display:flex;gap:10px;align-items:flex-start;margin:9px 0}
+.checklist .tick{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent-bg);
+color:var(--accent);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 12px}
+.flow .step{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+padding:8px 16px;font-weight:700;font-size:14.5px}
+.flow .arrow{color:var(--muted)}
+.template{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+padding:13px 15px;margin-top:14px;font-size:14.5px;white-space:pre-wrap;word-break:break-all}
+.copyrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.copybtn{background:var(--surface-2);color:var(--accent);border:1px solid var(--line);
+border-radius:999px;min-height:46px;padding:10px 20px;font-weight:700}
+.copystatus{color:var(--muted);font-size:14px}
+.addr{word-break:break-all}
+.copyaddrbtn{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;
+min-height:36px;padding:5px 14px;font-size:13.5px;font-weight:700;color:var(--accent);
+margin-left:8px;vertical-align:1px}
+footer{color:var(--muted);font-size:13px;margin-top:26px;text-align:center}
+
+/* ---- 投稿条 ---- */
+.submitbar{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+box-shadow:var(--shadow);padding:14px 16px;margin-top:22px}
+.submitbar-in{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.submitbar .hint{flex:1 1 220px;color:var(--muted);font-size:14px;min-width:0}
+
+/* ---- 详情弹窗与评价 ---- */
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--surface);
+color:var(--ink);padding:0;width:min(620px,calc(100vw - 28px));
+max-height:calc(100dvh - 44px)}
+dialog::backdrop{background:rgba(12,16,14,.5)}
+.dlg{padding:22px;overflow:auto;max-height:calc(100dvh - 44px)}
+.dlg h2{margin:10px 0 8px;font-size:20px;line-height:1.4}
+.dlg .detail{white-space:pre-wrap;margin:14px 0}
+.updatenote{background:var(--accent-bg);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:14.5px}
+.updatenote p{margin:4px 0 0}
+.kv{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;
+display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:14.5px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;word-break:break-all}
+.closebtn{float:right;border:1px solid var(--line);background:var(--surface-2);
+border-radius:999px;width:44px;height:44px;font-size:16px;line-height:1}
+.reviews{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.reviews h3{margin:0 0 12px;font-size:17px}
+.review{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+padding:12px 14px;margin-bottom:10px}
+.review-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.review-head .rname{font-weight:700;word-break:break-word}
+.review-date{color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
+.stars{color:var(--pin);letter-spacing:2px;font-size:14px}
+.review p{margin:6px 0 0;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.review-empty{color:var(--muted);font-size:14.5px;margin:0 0 4px}
+.review-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.reviewbtn{background:var(--accent);color:var(--accent-ink);text-decoration:none;border:0;
+font-weight:700;border-radius:999px;padding:11px 22px;min-height:46px;
+display:inline-flex;align-items:center;justify-content:center}
+.reviewbtn:disabled{opacity:.6;cursor:default}
+.review-form{display:grid;gap:13px;margin-top:16px;background:var(--surface-2);
+border:1px solid var(--line);border-radius:14px;padding:16px}
+.review-form h4{margin:0;font-size:16px}
+.review-field{display:grid;gap:6px}
+.review-field>label,.review-label{font-weight:700;font-size:14.5px}
+.review-field .hint{color:var(--muted);font-weight:400;font-size:13px}
+.review-form input[type="text"],.review-form textarea{width:100%;background:var(--surface);
+border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+.review-form textarea{min-height:96px;resize:vertical;line-height:1.55}
+.star-pick{display:flex;gap:4px;flex-wrap:wrap}
+.star-opt{position:relative;display:grid;place-items:center;width:44px;height:44px;
+border:1px solid var(--line);border-radius:10px;background:var(--surface);
+color:var(--muted);font-size:24px;line-height:1;cursor:pointer}
+.star-opt.on{color:var(--pin);border-color:var(--pin);background:var(--pin-bg)}
+.star-opt input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.star-opt input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.review-status{margin:0;border-radius:10px;padding:11px 13px;font-size:14.5px}
+.review-status.ok{background:var(--accent-bg);color:var(--ink)}
+.review-status.err{background:var(--marx-bg);color:var(--ink)}
+.review-fallback{margin:0;font-size:14.5px}
+.review-fallback a{color:var(--accent);font-weight:700}
+[hidden]{display:none!important}
+.fixbtn{background:var(--surface-2);color:var(--accent);border:1px solid var(--line);
+text-decoration:none;font-weight:700;border-radius:999px;padding:11px 22px;min-height:46px;
+display:inline-flex;align-items:center}
+.review-note{color:var(--muted);font-size:13.5px;margin:10px 0 0}
+
+/* ---- 聊天区 / 提意见区 ---- */
+.board-intro{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+.chat-list{height:420px;overflow-y:auto;background:var(--surface-2);
+border:1px solid var(--line);border-radius:14px;padding:14px;
+display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;
+-webkit-overflow-scrolling:touch}
+.chat-msg{background:var(--surface);border:1px solid var(--line);
+border-radius:12px;padding:10px 13px}
+.opinion-list{display:flex;flex-direction:column;gap:10px}
+.opinion{background:var(--surface-2);border:1px solid var(--line);
+border-radius:12px;padding:12px 14px}
+.msg-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.msg-name{font-weight:700;word-break:break-word}
+.msg-date{color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
+.chat-msg p,.opinion p{margin:5px 0 0;font-size:14.5px;
+white-space:pre-wrap;word-break:break-word}
+.chat-img{max-width:100%;border-radius:10px;margin-top:8px;display:block}
+.chat-img-btn{display:inline-block;background:var(--surface-2);color:var(--accent);
+border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px;
+font-weight:700;cursor:pointer}
+.chat-img-preview{max-width:180px;border-radius:10px;margin-top:8px;display:block}
+.chat-img-remove{background:none;border:0;color:var(--muted);font-size:13px;
+padding:6px 0;cursor:pointer;text-decoration:underline}
+.admin-badge,.official-badge{background:var(--accent);color:var(--accent-ink);font-size:12px;
+font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.chat-msg.is-official{background:var(--accent-bg);border-color:var(--accent)}
+.bot-intro{display:flex;gap:12px;align-items:flex-start;background:var(--accent-bg);
+border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.bot-avatar{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent);
+color:var(--accent-ink);display:grid;place-items:center}
+.bot-intro-main{flex:1;min-width:0}
+.bot-intro-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14.5px}
+.bot-intro-head .bot-name{font-weight:800}
+.bot-intro p{margin:4px 0 0;font-size:14px;color:var(--ink)}
+.bot-intro .bot-note{color:var(--muted);font-size:13px}
+.chat-admin-row{display:flex;align-items:center;gap:8px;margin-top:4px}
+.chat-admin-row input[type="password"]{flex:1;min-width:0}
+.board-empty{color:var(--muted);font-size:14.5px;margin:0;text-align:center;padding:10px 0}
+.opinion-list .board-empty{border:1px dashed var(--line);border-radius:12px;padding:16px}
+.board-form{margin-top:14px}
+.chat-form textarea{min-height:60px}
+.chat-search{display:flex;gap:8px;margin-bottom:10px}
+.chat-search input{flex:1;min-width:0;background:var(--surface);
+border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:46px}
+.chat-search button{flex:none;background:var(--surface-2);color:var(--accent);
+border:1px solid var(--line);border-radius:999px;padding:10px 20px;
+min-height:46px;font-weight:700}
+.chat-wrap{position:relative}
+.chat-messages{display:flex;flex-direction:column;gap:10px;flex:none}
+.chat-top-btn{align-self:center;flex:none;background:var(--surface);color:var(--accent);
+border:1px solid var(--line);border-radius:999px;min-height:40px;
+padding:7px 18px;font-size:14px;font-weight:700}
+.chat-top-btn:disabled{color:var(--muted);font-weight:400;cursor:default;opacity:.75}
+.chat-search-head{align-self:center;flex:none;color:var(--muted);
+font-size:13.5px;margin:0;text-align:center}
+.chat-new-msg{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:2;
+background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;
+padding:8px 18px;min-height:40px;font-weight:700;box-shadow:var(--shadow)}
+.opinion-reply{background:var(--accent-bg);border-radius:10px;
+padding:10px 12px;margin-top:10px}
+.reply-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.reply-label{font-weight:700;color:var(--accent);font-size:14px}
+.opinion-reply p{margin:4px 0 0}
+.submit-panel{background:var(--surface);border:1px solid var(--line);
+border-radius:16px;box-shadow:var(--shadow);padding:16px 18px;margin-top:14px}
+.submit-panel-head{display:flex;align-items:center;gap:10px}
+.submit-panel-head h3{margin:0;font-size:17px;flex:1;min-width:0}
+.submit-panel-close{flex:none;border:1px solid var(--line);background:var(--surface-2);
+border-radius:999px;width:44px;height:44px;font-size:16px;line-height:1}
+.submit-panel-hint{color:var(--muted);margin:10px 0 0;font-size:14.5px}
+.submit-panel-addr{margin:10px 0 0}
+.submit-panel-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.submit-panel-actions>*{flex:1 1 140px}
+.submit-panel .copystatus{display:block;margin-top:10px;min-height:22px}
+.submit-template{margin-top:12px}
+
+/* ---- 回到顶部 ---- */
+.backtop{position:fixed;right:16px;bottom:22px;z-index:8;width:48px;height:48px;
+border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--bg);
+box-shadow:var(--shadow);display:grid;place-items:center;
+opacity:1;pointer-events:auto}
+.backtop.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.backtop{transition:none}}
+
+@media (max-width:640px){
+.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.subject-grid{grid-template-columns:repeat(2,1fr)}
+.board-grid{grid-template-columns:1fr}
+.announce-toggle{display:inline-block;background:none;border:0;color:var(--accent);
+font-weight:700;padding:6px 0;min-height:36px;font-size:14px}
+.announce.collapsed p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+section.card{scroll-margin-top:240px}
+.chat-list{height:60vh}
+}
+@media (max-width:480px){
+h1{font-size:24px}
+.siteavatar{width:50px;height:50px}
+.byline{margin-left:0}
+.viewtabs button{font-size:14px}
+.overview .actions{flex:1}
+.overview .actions a{flex:1}
+.submitbar .btn-primary{flex:1}
+.recent-row .rmeta{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="sitehead">
+<div class="headrow">
+<div class="siteavatar" aria-hidden="true">
+<svg width="40" height="40" viewBox="0 0 48 48" fill="var(--avatar-ink)"><circle cx="24" cy="17" r="9"/><path d="M6 44c1.8-9.4 8.8-14 18-14s16.2 4.6 18 14z"/></svg>
+</div>
+<div>
+<h1>小镇南农</h1>
+<p class="tagline">南京农业大学 · 知识资料百科</p>
+</div>
+</div>
+<div class="announce" id="announce">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+<div>
+<p><b>公告</b>　希望同学们多给资料打分评价，没用的资料我们将定期清理下架。小镇南农：课程资料、复习提纲、重点笔记、专题资料与校园实用信息，都收录在这里。支持匿名投稿：分享人写『匿名』即可，不显示姓名。投稿发到 <span class="addr">digiasen0514@163.com</span>，审核后上架。</p>
+<button type="button" class="announce-toggle" id="announceToggle" aria-expanded="true">收起公告</button>
+</div>
+</div>
+</header>
+
+<div class="installbar" id="installBar" hidden>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+<p><b>装到手机桌面</b>　点浏览器菜单「添加到主屏幕」，就能像 App 一样打开百科。</p>
+<button type="button" class="install-btn" id="installBtn" hidden>安装</button>
+<button type="button" class="install-close" id="installClose" aria-label="关闭安装提示">✕</button>
+</div>
+
+<div class="overview">
+<div class="stats" id="overviewStats"></div>
+<div class="actions">
+<a class="btn-primary oneclick-mail" href="mailto:digiasen0514@163.com" aria-expanded="false" aria-controls="submitPanel">一键投稿</a>
+<a class="btn-ghost" href="#tougao">投稿说明</a>
+<a class="btn-ghost" href="#liaotian">聊天区</a>
+<a class="btn-ghost" href="#yijian">提意见</a>
+</div>
+</div>
+
+<section class="submit-panel" id="submitPanel" hidden aria-labelledby="submitPanelTitle">
+<div class="submit-panel-head">
+<h3 id="submitPanelTitle">投稿：把文件发过来就行</h3>
+<button type="button" class="submit-panel-close" id="submitPanelClose" aria-label="关闭投稿面板">✕</button>
+</div>
+<p class="submit-panel-hint">不用套格式：标题带上「资料投稿」和科目名，附上文件发送就可以。想署名就在正文写名字，不写默认匿名；下面的示例只是参考，可用可不用。</p>
+<p class="submit-panel-addr">投稿邮箱 <b class="addr" id="submitAddrText">digiasen0514@163.com</b></p>
+<div class="submit-panel-actions">
+<button type="button" class="copybtn" id="copySubjectBtn">复制标题示例</button>
+<button type="button" class="copybtn" id="copyBodyBtn">复制正文示例</button>
+<button type="button" class="copybtn" id="copyPanelAddrBtn">复制邮箱</button>
+<a class="btn-primary" href="mailto:digiasen0514@163.com">打开邮件 App</a>
+</div>
+<p class="copystatus" id="submitPanelStatus" aria-live="polite"></p>
+<div class="template submit-template"><div>标题示例：<span id="submitSubjectText">资料投稿｜（科目）｜（资料名）</span></div><div>正文示例（可写可不写）：</div><div id="submitBodyText">科目：
+资料名：
+分享人：（可不写，不写默认匿名）
+说明：（选填，一句话就行；想申请精华提一句）</div></div>
+</section>
+
+<h2 class="home-h">总站榜单 · 前十名</h2>
+<div class="board-grid" id="boardGrid" aria-live="polite"></div>
+<p class="board-note">每榜最多列前 10 名，点任意一条就能打开对应资料。点击量按打开资料详情计，下载量按点开或下载文件计，两项从榜单上线后开始累计；评价量与星级按现有评价统计。同一会话重复点同一份资料只计一次。</p>
+
+<h2 class="home-h">按科目查阅</h2>
+<div class="subject-grid" id="subjectGrid"></div>
+
+<h2 class="home-h">最近收录</h2>
+<div class="recent-list" id="recentList"></div>
+
+<div class="toolbar" id="toolbar">
+<label class="search">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="搜索资料：科目 / 资料名 / 分享人 / 标签" aria-label="搜索资料">
+</label>
+<div class="viewtabs" role="group" aria-label="视图切换">
+<button type="button" data-view="feed" aria-pressed="true">资料动态</button>
+<button type="button" data-view="essence" aria-pressed="false">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>精华
+</button>
+<button type="button" data-view="files" aria-pressed="false">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>文件
+</button>
+<button type="button" data-view="favorites" aria-pressed="false">我的收藏<span class="favcount" id="favCount">0</span></button>
+</div>
+<div class="filterrow">
+<span class="filterlabel" aria-hidden="true">科目</span>
+<div class="chips" id="chips" role="group" aria-label="按科目筛选"></div>
+</div>
+<div class="filterrow">
+<span class="filterlabel" aria-hidden="true">类型</span>
+<div class="chips" id="typeChips" role="group" aria-label="按资料类型筛选"></div>
+<select id="sortSel" aria-label="排序方式">
+<option value="essence">精华优先</option>
+<option value="latest">最新上架</option>
+<option value="rating">评分最高</option>
+</select>
+</div>
+</div>
+
+<div class="resultrow">
+<p class="resultline" id="resultline" aria-live="polite"></p>
+<button type="button" class="clearbtn" id="clearBtn" disabled>清除筛选</button>
+</div>
+<main id="feed"></main>
+<div class="submitbar">
+<div class="submitbar-in">
+<span class="hint">有课程资料、复习提纲、重点笔记或校园实用信息？把文件发到 <span class="addr">digiasen0514@163.com</span> 就行，不用套格式、不用改文件名，支持匿名。</span>
+<a class="btn-primary oneclick-mail" href="mailto:digiasen0514@163.com" aria-expanded="false" aria-controls="submitPanel">一键投稿</a>
+</div>
+</div>
+
+<section class="card" id="tougao">
+<h2>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg>
+如何投稿资料
+</h2>
+<p class="note" style="margin-top:0">投稿邮箱 <b class="addr">digiasen0514@163.com</b>。<button type="button" class="copyaddrbtn" id="copyAddrBtn">复制邮箱</button><span class="copystatus" id="copyAddrStatus" aria-live="polite"></span></p>
+<p><b>不用套格式，把文件发过来就行。</b>整理、分类、改文件名这些事由管理员来做，你只管发。</p>
+<ul class="checklist">
+<li><span class="tick">✓</span><span><b>标题</b>带上「资料投稿」和科目名，方便找到你的邮件就行，例：资料投稿｜概率论 期末真题。后面怎么写都随意。</span></li>
+<li><span class="tick">✓</span><span><b>文件</b>直接附在邮件里，原文件名不用改。多份资料可以一次发：一封邮件带多个附件、或分开发，都行。PDF、图片、Word、PPT、压缩包都收；文件太大发不出去时，压缩一下再发。</span></li>
+<li><span class="tick">✓</span><span><b>正文</b>可写可不写。想署名就写名字，不写默认匿名；知道年份、来源的顺手写一句，不知道也不影响上架。</span></li>
+</ul>
+<p class="note">百科里还没有的科目也欢迎投，审核时会新开分类收录。</p>
+<h3>想照着写？参考一下（可用可不用）</h3>
+<div class="template" id="template">标题：资料投稿｜（科目）｜（资料名）
+科目：
+资料名：
+分享人：（可不写，不写默认匿名）
+说明：（选填，一句话就行；想申请精华提一句）</div>
+<div class="copyrow">
+<a class="btn-primary oneclick-mail" href="mailto:digiasen0514@163.com" aria-expanded="false" aria-controls="submitPanel">一键投稿</a>
+<button type="button" class="copybtn" id="copyBtn">复制示例</button>
+<span class="copystatus" id="copyStatus" aria-live="polite"></span>
+</div>
+<h3>上架说明</h3>
+<ul>
+<li>管理员 asen 每天早上统一看投稿，整理好后收录到对应科目；格式没写全不会退回。</li>
+<li>只有文件打不开、看不清，或与南农学习、校园生活无关，或站里已有重复的，才可能不上架。</li>
+<li>想申请精华：在标题或正文里提一句「申请精华」就行，理由可写可不写。精华由管理员审核时评定，评上的在首页置顶展示，并带精华标识。</li>
+</ul>
+<p class="note manage">管理说明：资料的增删改、审核和置顶由管理员 asen 统一处理，有问题联系 asen。</p>
+</section>
+
+<section class="card" id="shiyong">
+<h2>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+使用说明
+</h2>
+<h3>审核流程</h3>
+<div class="flow" aria-label="投稿到上架的流程">
+<span class="step">投稿到邮箱</span><span class="arrow">→</span>
+<span class="step">asen 审核</span><span class="arrow">→</span>
+<span class="step">收录到对应科目</span>
+</div>
+<ul>
+<li>收录前会看文件能不能打开、是否清晰、百科里是否已有重复资料；信息没写全的，管理员会帮忙补齐整理，不会因为格式退回。</li>
+<li>文件打不开或看不清的可能没法上架，换个清晰版本再发即可。</li>
+<li>评价直接在页面填写并显示，支持匿名；不当评价管理员可删除。发现资料有错，用详情里的「纠错」入口发邮件。</li>
+</ul>
+<h3>权限说明</h3>
+<ul>
+<li><b>管理员 asen</b> 拥有最高权限：增删改资料、审核投稿、置顶精华、维护科目与公告。</li>
+<li><b>南农师生</b>可以浏览、搜索、下载、投稿、评价；投稿和评价都支持匿名。</li>
+<li>聊天区和提意见区在页面下方，都支持匿名，也都可以发图片（最多 1 张，发送前自动压缩）；不当言论管理员可删除。想补充或纠正资料，走投稿邮箱。</li>
+</ul>
+<h3>使用约定</h3>
+<ul>
+<li>发与南京农业大学课程学习、校园生活相关的资料：课程资料、真题、复习提纲、重点笔记、专题资料与校园实用信息。</li>
+<li>投稿不用改文件名、不用套格式，把文件发到投稿邮箱就行。</li>
+<li>真题如果知道年份和来源，可以顺手写一句；不知道也没关系。</li>
+<li>评价只谈资料本身：好不好用、适合什么时候看。</li>
+<li>不发广告和无关链接。</li>
+</ul>
+<h3>装到桌面</h3>
+<ul>
+<li><b>iPhone：</b>用 Safari 打开链接 → 点「分享」→「添加到主屏幕」。</li>
+<li><b>安卓：</b>用浏览器打开链接 → 打开浏览器菜单 →「安装应用」或「添加到主屏幕」。</li>
+<li>装好后桌面会出现小镇南农图标，点开全屏使用；看过的资料可离线打开。</li>
+</ul>
+</section>
+
+<section class="card" id="liaotian">
+<h2>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+聊天区
+</h2>
+<p class="board-intro">聊天区：随便聊聊，支持匿名，也可以发图片（点下方「选择图片」，最多 1 张）；可往上翻看历史，也可查找历史消息。不当言论管理员可删除。</p>
+<div class="bot-intro">
+<div class="bot-avatar" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
+<div class="bot-intro-main">
+<div class="bot-intro-head"><span class="bot-name">小镇播报</span><span class="official-badge">官方</span></div>
+<p>聊天区官方机器人，会在这里分享南京天气和时政要闻，帮大家留意天气变化和身边大事。</p>
+<p class="bot-note">认准名字旁的「官方」徽章：徽章没法靠改昵称冒出来，别人用同样的昵称发言也不会有这个徽章，别认错啦。</p>
+</div>
+</div>
+<form class="chat-search" id="chatSearchForm">
+<input type="search" id="chatSearchInput" placeholder="查找历史消息：输入昵称或关键词" aria-label="查找历史消息" maxlength="50">
+<button type="submit">查找</button>
+</form>
+<div class="chat-wrap">
+<div class="chat-list" id="chatList" aria-live="polite">
+<button type="button" class="chat-top-btn" id="chatLoadEarlier" hidden>加载更早消息</button>
+<button type="button" class="chat-top-btn" id="chatReturnAll" hidden>返回全部消息</button>
+<p class="chat-search-head" id="chatSearchHead" hidden></p>
+<div class="chat-messages" id="chatMessages"><p class="board-empty">聊天加载中…</p></div>
+</div>
+<button type="button" class="chat-new-msg" id="chatNewMsg" hidden>有新消息 ↓</button>
+</div>
+<form class="review-form board-form chat-form" id="chatForm">
+<div class="review-field">
+<label for="chatNick">昵称 <span class="hint">（选填，留空为匿名）</span></label>
+<input type="text" id="chatNick" name="昵称" placeholder="留空即匿名" autocomplete="name" maxlength="30">
+</div>
+<div class="review-field">
+<label for="chatContent">内容 <span class="hint">（文字或图片至少发一个；文字最多 300 字）</span></label>
+<textarea id="chatContent" name="内容" maxlength="300" placeholder="随便聊聊"></textarea>
+</div>
+<div class="review-field">
+<label>图片 <span class="hint">（选填，最多 1 张，发送前自动压缩）</span></label>
+<div><label class="chat-img-btn" for="chatImage">选择图片</label>
+<input type="file" class="sr-only" id="chatImage" accept="image/*"></div>
+<img class="chat-img-preview" id="chatImagePreview" hidden alt="图片预览">
+<button type="button" class="chat-img-remove" id="chatImageRemove" hidden>移除图片</button>
+</div>
+<p class="review-status ok" id="chatStatus" role="status" hidden></p>
+<div><button type="submit" class="reviewbtn" id="chatSubmit">发送</button></div>
+</form>
+</section>
+
+<section class="card" id="yijian">
+<h2>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+提意见
+</h2>
+<p class="board-intro">对百科有什么想法、想要什么资料、哪里不好用，都可以写在这里，支持匿名，也可以附一张图片（比如页面截图），方便说明问题。意见和管理员回复都会公开显示。</p>
+<div class="opinion-list" id="opinionList" aria-live="polite">
+<p class="board-empty">意见加载中…</p>
+</div>
+<form class="review-form board-form" id="opinionForm">
+<div class="review-field">
+<label for="opinionNick">昵称 <span class="hint">（选填，留空为匿名）</span></label>
+<input type="text" id="opinionNick" name="昵称" placeholder="留空即匿名" autocomplete="name" maxlength="30">
+</div>
+<div class="review-field">
+<label for="opinionContent">意见 <span class="hint">（文字或图片至少发一个；文字最多 500 字）</span></label>
+<textarea id="opinionContent" name="意见" maxlength="500" placeholder="想要什么资料、哪里不好用，都可以写"></textarea>
+</div>
+<div class="review-field">
+<label>图片 <span class="hint">（选填，最多 1 张，发送前自动压缩）</span></label>
+<div><label class="chat-img-btn" for="opinionImage">选择图片</label>
+<input type="file" class="sr-only" id="opinionImage" accept="image/*"></div>
+<img class="chat-img-preview" id="opinionImagePreview" hidden alt="图片预览">
+<button type="button" class="chat-img-remove" id="opinionImageRemove" hidden>移除图片</button>
+</div>
+<p class="review-status ok" id="opinionStatus" role="status" hidden></p>
+<div><button type="submit" class="reviewbtn" id="opinionSubmit">提交意见</button></div>
+</form>
+</section>
+
+<footer>小镇南农 · 南京农业大学知识资料百科</footer>
+</div>
+
+<button type="button" class="backtop" id="backTop" aria-label="回到顶部">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+<div class="dlg">
+<button type="button" class="closebtn" id="dlgClose" aria-label="关闭详情">✕</button>
+<div id="dlgBody"></div>
+</div>
+</dialog>
+
+<script>
+var CHANNELS = [
+{name:"全部", color:"var(--muted)", cls:""},
+{id:1, name:"土地资源学", color:"var(--land)", cls:"b-land"},
+{id:2, name:"马克思主义基本原理", color:"var(--marx)", cls:"b-marx"},
+{id:3, name:"概率论与数理统计", color:"var(--prob)", cls:"b-prob"},
+{id:4, name:"测量学", color:"var(--survey)", cls:"b-survey"},
+{id:5, name:"土地经济学", color:"var(--landecon)", cls:"b-landecon"},
+{id:6, name:"毛概", color:"var(--mao)", cls:"b-mao"},
+{id:7, name:"ArcGIS", color:"var(--arcgis)", cls:"b-arcgis"},
+{id:8, name:"地图学", color:"var(--carto)", cls:"b-carto"},
+{id:9, name:"管理学", color:"var(--mgmt)", cls:"b-mgmt"},
+{id:10, name:"南农有关信息", color:"var(--nannong)", cls:"b-nannong"},
+{id:12, name:"经济学", color:"#b45309", cls:"b-econ"},
+{id:13, name:"政治学基础", color:"#6941c6", cls:"b-politics"},
+{id:14, name:"思想道德与法治", color:"#c01048", cls:"b-morality"},
+{id:15, name:"中国近现代史纲要", color:"#9a3412", cls:"b-history"},
+{id:17, name:"植物学1", color:"#65a30d", cls:"b-botany"},
+{id:18, name:"改革开放史", color:"#b91c1c", cls:"b-reform"},
+{id:19, name:"社会主义发展史", color:"#7f1d1d", cls:"b-socdev"},
+{id:20, name:"安全教育", color:"#dc2626", cls:"b-safety"},
+{id:21, name:"新中国史", color:"#991b1b", cls:"b-newchina"},
+{id:22, name:"西方哲学智慧", color:"#7c3aed", cls:"b-westphil"},
+{id:23, name:"创新创业", color:"#ea580c", cls:"b-innovation"},
+{id:24, name:"军事理论", color:"#166534", cls:"b-military"},
+{id:26, name:"知识论", color:"#5b21b6", cls:"b-knowledge"},
+{id:27, name:"逻辑学导论", color:"#6d28d9", cls:"b-logic"},
+{id:28, name:"大学物理", color:"#2563eb", cls:"b-physics"},
+{id:29, name:"C语言程序设计", color:"#0891b2", cls:"b-clang"},
+{id:30, name:"园艺学", color:"#16a34a", cls:"b-horticulture"},
+{id:31, name:"线性代数", color:"#0d9488", cls:"b-linear"},
+{id:32, name:"体育理论", color:"#65a30d", cls:"b-sports"},
+{id:33, name:"工程制图", color:"#db2777", cls:"b-drawing"},
+{id:34, name:"模拟电子技术", color:"#ca8a04", cls:"b-analog"},
+{id:35, name:"高等数学", color:"#0284c7", cls:"b-advmath"},
+{id:36, name:"AutoCAD", color:"#9333ea", cls:"b-autocad"},
+{id:37, name:"电路", color:"#e11d48", cls:"b-circuit"},
+{id:38, name:"社科类", color:"#4c1d95", cls:"b-socialsci"},
+{id:39, name:"普通动物学", color:"#0e7490", cls:"b-zoology"},
+{id:40, name:"考研复试", color:"#7c3aed", cls:"b-grad"},
+{id:41, name:"无机化学", color:"#111113", cls:"b-inorg"},
+{id:42, name:"社会学", color:"#0f766e", cls:"b-sociology"},
+{id:43, name:"生物化学", color:"#a21caf", cls:"b-biochem"},
+{id:44, name:"微生物学", color:"#15803d", cls:"b-microbio"},
+{id:45, name:"生物统计学", color:"#1d4ed8", cls:"b-biostat"},
+{id:46, name:"数据库系统", color:"#0e7490", cls:"b-database"},
+{id:47, name:"Python程序设计", color:"#175cd3", cls:"b-python"},
+{id:48, name:"应用统计学", color:"#b54708", cls:"b-appstat"}
+];
+var TYPES = ["全部类型","真题","复习提纲","重点笔记","专题资料","课件","题库","互动刷题","其他"];
+var ALIASES = {
+"马克思主义基本原理":["马原"],
+"概率论与数理统计":["概统", "概率论"],
+"测量学":["测量"],
+"土地经济学":["土经"],
+"土地资源学":["土资", "土地"],
+"地图学":["地图"],
+"ArcGIS":["GIS", "地理信息系统", "地信", "地理信息"],
+"管理学":["管理"],
+"南农有关信息":["南农", "南京农业大学"],
+"经济学":["经济", "经济学原理", "西方经济学"],
+"政治学基础":["政治学", "政治"],
+"思想道德与法治":["思修", "思想道德", "道德与法治"],
+"中国近现代史纲要":["近现代史", "史纲", "中国近现代史"],
+"植物学1":["植物学", "植物"],
+"改革开放史":["改革开放", "改革史"],
+"社会主义发展史":["社发史", "社会主义"],
+"安全教育":["安全", "大学生安全教育"],
+"新中国史":["新中国"],
+"西方哲学智慧":["西方哲学", "哲学智慧", "西哲"],
+"创新创业":["大创", "创新", "创业"],
+"军事理论":["军理", "军事"],
+"知识论":["知识论导论"],
+"逻辑学导论":["逻辑学", "逻辑"],
+"大学物理":["大物", "物理学", "物理"],
+"C语言程序设计":["C语言", "C程序设计", "程序设计"],
+"园艺学":["园艺"],
+"线性代数":["线代"],
+"体育理论":["体育", "篮球", "篮球课"],
+"工程制图":["工图", "机械制图"],
+"模拟电子技术":["模电", "模拟电子"],
+"高等数学":["高数"],
+"AutoCAD":["CAD", "cad", "机械AutoCAD"],
+"电路":["电路理论"],
+"社科类":["社科", "社会科学", "社会科学方法论"],
+"普通动物学":["动物学", "动物"],
+"考研复试":["考研", "复试"],
+"无机化学":["无机"],
+"社会学":["社会"],
+"生物化学":["生化"],
+"微生物学":["微生物"],
+"生物统计学":["生统", "生物统计", "试验统计方法", "试验统计"],
+"数据库系统":["数据库", "数据库系统概论"]
+};
+
+/* 资料数据（由管理台同步，getpublishedcontent version 211）：每条含 channel 主科目、
+secondaryChannel 副科目（选填）、type 类型、version 版本号、updatedAt 更新时间、
+updateNote 最新更新说明（选填）、yearTerm 年份学期（选填）、chapter 章节专题（选填）、
+source 来源（选填）、verifyStatus 核实状态（选填）、files:[{name,meta,link}]（link 为文件链接，
+PDF/图片预览、其他下载）。 */
+var POSTS = [{
+id:"116",
+categoryId:48,
+channel:"应用统计学",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:55:00.000Z",
+publishedAt:"2026-12-11T01:55:00.000Z",
+updatedAt:"2026-12-11T01:55:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2014-2018",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"历年试题合集2014-2018",
+desc:"应用统计学历年试题合集2014-2018，112页：2017-2018(1)期中+期末A卷、2016-2017(1)(2)、2015-2016(2)A卷、2014-2015(2)A/B卷及参考答案与评分标准、应用统计期末复习2018-1、统计学章节习题与模拟试卷。",
+detail:"应用统计学历年试题合集2014-2018，112页：2017-2018(1)期中+期末A卷、2016-2017(1)(2)、2015-2016(2)A卷、2014-2015(2)A/B卷及参考答案与评分标准、应用统计期末复习2018-1、统计学章节习题与模拟试卷。",
+tags:["真题"],
+files:[{name:"应用统计学_历年试题合集2014-2018_匿名.pdf", meta:"PDF · 8.98MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%ba%94%e7%94%a8%e7%bb%9f%e8%ae%a1%e5%ad%a6_%e5%8e%86%e5%b9%b4%e8%af%95%e9%a2%98%e5%90%88%e9%9b%862014-2018_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},
+{
+id:"115",
+categoryId:48,
+channel:"应用统计学",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:54:00.000Z",
+publishedAt:"2026-12-11T01:54:00.000Z",
+updatedAt:"2026-12-11T01:54:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2014-2020",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"历年试题合集2014-2020",
+desc:"应用统计学历年试题合集2014-2020，52页：2019-2020(1)期末A卷、2018-2019(1)期末A卷、2017-2018(1)期末A卷、统计学2016-2017(2)B卷、2015-2016(2)A卷、2016年参考答案、2014-2015(2)A卷、应用统计期末复习2018-1。",
+detail:"应用统计学历年试题合集2014-2020，52页：2019-2020(1)期末A卷、2018-2019(1)期末A卷、2017-2018(1)期末A卷、统计学2016-2017(2)B卷、2015-2016(2)A卷、2016年参考答案、2014-2015(2)A卷、应用统计期末复习2018-1。",
+tags:["真题"],
+files:[{name:"应用统计学_历年试题合集2014-2020_匿名.pdf", meta:"PDF · 11.42MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%ba%94%e7%94%a8%e7%bb%9f%e8%ae%a1%e5%ad%a6_%e5%8e%86%e5%b9%b4%e8%af%95%e9%a2%98%e5%90%88%e9%9b%862014-2020_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},
+{
+id:"114",
+categoryId:9,
+channel:"管理学",
+type:"题库",
+sharer:"Perffeecrrt",
+isAnonymous:false,
+time:"2026-12-11T01:53:00.000Z",
+publishedAt:"2026-12-11T01:53:00.000Z",
+updatedAt:"2026-12-11T01:53:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"管理学题库",
+desc:"管理学题库，选择题与简答题，32页，含答案。",
+detail:"管理学题库，选择题与简答题，32页，含答案。",
+tags:["其他"],
+files:[{name:"管理学_管理学题库_Perffeecrrt.doc", meta:"DOC · 0.19MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%ae%a1%e7%90%86%e5%ad%a6_%e7%ae%a1%e7%90%86%e5%ad%a6%e9%a2%98%e5%ba%93_Perffeecrrt.doc"}],
+reviews:[]
+},
+{
+id:"113",
+categoryId:32,
+channel:"体育理论",
+type:"题库",
+sharer:"校园集市 哦谢谢",
+isAnonymous:false,
+time:"2026-12-11T01:52:00.000Z",
+publishedAt:"2026-12-11T01:52:00.000Z",
+updatedAt:"2026-12-11T01:52:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"健美操题库",
+desc:"健美操题库共191题（选择92·判断99），含答案，22页。水印署名：校园集市 哦谢谢 出品。",
+detail:"健美操题库共191题（选择92·判断99），含答案，22页。水印署名：校园集市 哦谢谢 出品。",
+tags:["其他"],
+files:[{name:"体育理论_健美操题库_校园集市 哦谢谢.pdf", meta:"PDF · 0.30MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e4%bd%93%e8%82%b2%e7%90%86%e8%ae%ba_%e5%81%a5%e7%be%8e%e6%93%8d%e9%a2%98%e5%ba%93_%e6%a0%a1%e5%9b%ad%e9%9b%86%e5%b8%82%20%e5%93%a6%e8%b0%a2%e8%b0%a2.pdf"}],
+reviews:[]
+},
+{
+id:"112",
+categoryId:47,
+channel:"Python程序设计",
+type:"题库",
+sharer:"Perffeecrrt",
+isAnonymous:false,
+time:"2026-12-11T01:51:00.000Z",
+publishedAt:"2026-12-11T01:51:00.000Z",
+updatedAt:"2026-12-11T01:51:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"Python选择题测验2025",
+desc:"Python选择题测验，6页，含单选题与程序填空题。",
+detail:"Python选择题测验，6页，含单选题与程序填空题。",
+tags:["其他"],
+files:[{name:"Python程序设计_Python选择题测验2025_Perffeecrrt.pdf", meta:"PDF · 7.06MB",
+link:"https://azh-digi.github.io/small-town-kid/files/Python%e7%a8%8b%e5%ba%8f%e8%ae%be%e8%ae%a1_Python%e9%80%89%e6%8b%a9%e9%a2%98%e6%b5%8b%e9%aa%8c2025_Perffeecrrt.pdf"}],
+reviews:[]
+},
+{
+id:"111",
+categoryId:47,
+channel:"Python程序设计",
+type:"题库",
+sharer:"Perffeecrrt",
+isAnonymous:false,
+time:"2026-12-11T01:50:00.000Z",
+publishedAt:"2026-12-11T01:50:00.000Z",
+updatedAt:"2026-12-11T01:50:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"Python选择题库",
+desc:"Python选择题库，含学生答案与正确答案。",
+detail:"Python选择题库，含学生答案与正确答案。",
+tags:["其他"],
+files:[{name:"Python程序设计_Python选择题库_Perffeecrrt.docx", meta:"DOCX · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/Python%e7%a8%8b%e5%ba%8f%e8%ae%be%e8%ae%a1_Python%e9%80%89%e6%8b%a9%e9%a2%98%e5%ba%93_Perffeecrrt.docx"}],
+reviews:[]
+},
+{
+id:"110",
+categoryId:47,
+channel:"Python程序设计",
+type:"题库",
+sharer:"Perffeecrrt",
+isAnonymous:false,
+time:"2026-12-11T01:49:00.000Z",
+publishedAt:"2026-12-11T01:49:00.000Z",
+updatedAt:"2026-12-11T01:49:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"Python程序设计习题与参考答案",
+desc:"《Python程序设计》习题与参考答案，按章节编排，含详细解答。",
+detail:"《Python程序设计》习题与参考答案，按章节编排，含详细解答。",
+tags:["其他"],
+files:[{name:"Python程序设计_Python程序设计习题与参考答案_Perffeecrrt.doc", meta:"DOC · 0.16MB",
+link:"https://azh-digi.github.io/small-town-kid/files/Python%e7%a8%8b%e5%ba%8f%e8%ae%be%e8%ae%a1_Python%e7%a8%8b%e5%ba%8f%e8%ae%be%e8%ae%a1%e4%b9%a0%e9%a2%98%e4%b8%8e%e5%8f%82%e8%80%83%e7%ad%94%e6%a1%88_Perffeecrrt.doc"}],
+reviews:[]
+},
+{
+id:"109",
+categoryId:47,
+channel:"Python程序设计",
+type:"真题",
+sharer:"Perffeecrrt",
+isAnonymous:false,
+time:"2026-12-11T01:48:00.000Z",
+publishedAt:"2026-12-11T01:48:00.000Z",
+updatedAt:"2026-12-11T01:48:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2022-2023",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"Python程序设计I期末试卷答案及评分标准（2022-2023）",
+desc:"南京农业大学《Python 程序设计I》考试答案及评分标准，2022-2023学年1学期，A卷，课程号COST1119，35页。",
+detail:"南京农业大学《Python 程序设计I》考试答案及评分标准，2022-2023学年1学期，A卷，课程号COST1119，35页。",
+tags:["真题"],
+files:[{name:"Python程序设计_Python程序设计I期末试卷答案及评分标准2022-2023_Perffeecrrt.pdf", meta:"PDF · 14.08MB",
+link:"https://azh-digi.github.io/small-town-kid/files/Python%e7%a8%8b%e5%ba%8f%e8%ae%be%e8%ae%a1_Python%e7%a8%8b%e5%ba%8f%e8%ae%be%e8%ae%a1I%e6%9c%9f%e6%9c%ab%e8%af%95%e5%8d%b7%e7%ad%94%e6%a1%88%e5%8f%8a%e8%af%84%e5%88%86%e6%a0%87%e5%87%862022-2023_Perffeecrrt.pdf"}],
+reviews:[]
+},
+{
+id:"108",
+categoryId:46,
+channel:"数据库系统",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:47:00.000Z",
+publishedAt:"2026-12-11T01:47:00.000Z",
+updatedAt:"2026-12-11T01:47:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2013-2018",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"历年试卷图片版",
+desc:"历年试卷照片PNG 16张（已按01–16编号），图片原样保留保证清晰。",
+detail:"历年试卷照片PNG 16张（已按01–16编号），图片原样保留保证清晰。",
+tags:["真题"],
+files:[{name:"数据库系统_历年试卷图片版_匿名.zip", meta:"压缩包 · 17.64MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e5%8e%86%e5%b9%b4%e8%af%95%e5%8d%b7%e5%9b%be%e7%89%87%e7%89%88_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"107",
+categoryId:46,
+channel:"数据库系统",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:46:00.000Z",
+publishedAt:"2026-12-11T01:46:00.000Z",
+updatedAt:"2026-12-11T01:46:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2013-2018",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"历年试卷真题卷与考前练习",
+desc:"真题卷doc 9份（2013A、2014A、2015下DA、16-17A、2018上A、9上试卷+答案、原理A1、试卷A）+ 考前练习卷PNG 29张（已按01–29编号）。",
+detail:"真题卷doc 9份（2013A、2014A、2015下DA、16-17A、2018上A、9上试卷+答案、原理A1、试卷A）+ 考前练习卷PNG 29张（已按01–29编号）。",
+tags:["真题"],
+files:[{name:"数据库系统_历年试卷真题卷与考前练习_匿名.zip", meta:"压缩包 · 11.72MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e5%8e%86%e5%b9%b4%e8%af%95%e5%8d%b7%e7%9c%9f%e9%a2%98%e5%8d%b7%e4%b8%8e%e8%80%83%e5%89%8d%e7%bb%83%e4%b9%a0_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"106",
+categoryId:46,
+channel:"数据库系统",
+type:"复习提纲",
+sharer:"TianJian",
+isAnonymous:false,
+time:"2026-12-11T01:45:00.000Z",
+publishedAt:"2026-12-11T01:45:00.000Z",
+updatedAt:"2026-12-11T01:45:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"复习题库",
+desc:"复习题库1/2/3、关系、习题-SQL、设计ER图、概论复习题、课堂练习、速成课资料4个PDF，共15个文件。",
+detail:"复习题库1/2/3、关系、习题-SQL、设计ER图、概论复习题、课堂练习、速成课资料4个PDF，共15个文件。",
+tags:["复习提纲"],
+files:[{name:"数据库系统_复习题库_TianJian.zip", meta:"压缩包 · 3.68MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e5%a4%8d%e4%b9%a0%e9%a2%98%e5%ba%93_TianJian.zip"}],
+reviews:[]
+},
+{
+id:"105",
+categoryId:46,
+channel:"数据库系统",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:44:00.000Z",
+publishedAt:"2026-12-11T01:44:00.000Z",
+updatedAt:"2026-12-11T01:44:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"复习资料合集",
+desc:"复习资料.pdf（61页）、2020题目.pdf、数据库黄.pdf、知识点（yt）.pdf、打印.docx、期末复习整理.pdf、github资料6个文件。",
+detail:"复习资料.pdf（61页）、2020题目.pdf、数据库黄.pdf、知识点（yt）.pdf、打印.docx、期末复习整理.pdf、github资料6个文件。",
+tags:["复习提纲"],
+files:[{name:"数据库系统_复习资料合集_匿名.zip", meta:"压缩包 · 10.30MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e5%a4%8d%e4%b9%a0%e8%b5%84%e6%96%99%e5%90%88%e9%9b%86_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"104",
+categoryId:46,
+channel:"数据库系统",
+type:"课件",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:43:00.000Z",
+publishedAt:"2026-12-11T01:43:00.000Z",
+updatedAt:"2026-12-11T01:43:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"课件王珊概论第1-6章",
+desc:"王珊《数据库系统概论》配套课件PPTX 8个（chapter1–6）。",
+detail:"王珊《数据库系统概论》配套课件PPTX 8个（chapter1–6）。",
+tags:["其他"],
+files:[{name:"数据库系统_课件王珊概论第1-6章_匿名.zip", meta:"压缩包 · 18.64MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e8%af%be%e4%bb%b6%e7%8e%8b%e7%8f%8a%e6%a6%82%e8%ae%ba%e7%ac%ac1-6%e7%ab%a0_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"103",
+categoryId:46,
+channel:"数据库系统",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:42:00.000Z",
+publishedAt:"2026-12-11T01:42:00.000Z",
+updatedAt:"2026-12-11T01:42:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"教材SQL Server实用教程与源代码",
+desc:"SQL Server数据库实用教程（赵明渊）PDF 292页 + 例题源代码11个txt + 使用说明。",
+detail:"SQL Server数据库实用教程（赵明渊）PDF 292页 + 例题源代码11个txt + 使用说明。",
+tags:["其他"],
+files:[{name:"数据库系统_教材SQL Server实用教程与源代码_匿名.zip", meta:"压缩包 · 11.54MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e6%95%99%e6%9d%90SQL%20Server%e5%ae%9e%e7%94%a8%e6%95%99%e7%a8%8b%e4%b8%8e%e6%ba%90%e4%bb%a3%e7%a0%81_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"102",
+categoryId:46,
+channel:"数据库系统",
+type:"课件",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:41:00.000Z",
+publishedAt:"2026-12-11T01:41:00.000Z",
+updatedAt:"2026-12-11T01:41:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"课件SQL Server教程第1-10章",
+desc:"SQL Server数据库实用教程配套课件PPT 10个（第1–10章）。",
+detail:"SQL Server数据库实用教程配套课件PPT 10个（第1–10章）。",
+tags:["其他"],
+files:[{name:"数据库系统_课件SQL Server教程第1-10章_匿名.zip", meta:"压缩包 · 10.17MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e8%af%be%e4%bb%b6SQL%20Server%e6%95%99%e7%a8%8b%e7%ac%ac1-10%e7%ab%a0_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"101",
+categoryId:46,
+channel:"数据库系统",
+type:"课件",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:40:00.000Z",
+publishedAt:"2026-12-11T01:40:00.000Z",
+updatedAt:"2026-12-11T01:40:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"课件王珊概论第7-11章",
+desc:"王珊《数据库系统概论》配套课件PPTX 5个（chapter7–11）。",
+detail:"王珊《数据库系统概论》配套课件PPTX 5个（chapter7–11）。",
+tags:["其他"],
+files:[{name:"数据库系统_课件王珊概论第7-11章_匿名.zip", meta:"压缩包 · 7.56MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e8%af%be%e4%bb%b6%e7%8e%8b%e7%8f%8a%e6%a6%82%e8%ae%ba%e7%ac%ac7-11%e7%ab%a0_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"100",
+categoryId:46,
+channel:"数据库系统",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:39:00.000Z",
+publishedAt:"2026-12-11T01:39:00.000Z",
+updatedAt:"2026-12-11T01:39:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"教材习题解析与实验指导第5版",
+desc:"数据库系统概论习题解析与实验指导第5版（王珊），292页，压缩后9.3MB。",
+detail:"数据库系统概论习题解析与实验指导第5版（王珊），292页，压缩后9.3MB。",
+tags:["其他"],
+files:[{name:"数据库系统_教材习题解析与实验指导第5版_匿名.pdf", meta:"PDF · 9.29MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e6%95%99%e6%9d%90%e4%b9%a0%e9%a2%98%e8%a7%a3%e6%9e%90%e4%b8%8e%e5%ae%9e%e9%aa%8c%e6%8c%87%e5%af%bc%e7%ac%ac5%e7%89%88_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},
+{
+id:"99",
+categoryId:46,
+channel:"数据库系统",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:38:00.000Z",
+publishedAt:"2026-12-11T01:38:00.000Z",
+updatedAt:"2026-12-11T01:38:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"教材王珊第5版（上·第1-6章）",
+desc:"数据库系统概论第5版（王珊）第1–6章，第1–217页。",
+detail:"数据库系统概论第5版（王珊）第1–6章，第1–217页。",
+tags:["其他"],
+files:[{name:"数据库系统_教材王珊第5版（上·第1-6章）_匿名.pdf", meta:"PDF · 14.60MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e6%95%99%e6%9d%90%e7%8e%8b%e7%8f%8a%e7%ac%ac5%e7%89%88%ef%bc%88%e4%b8%8a%c2%b7%e7%ac%ac1-6%e7%ab%a0%ef%bc%89_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},
+{
+id:"98",
+categoryId:46,
+channel:"数据库系统",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:37:00.000Z",
+publishedAt:"2026-12-11T01:37:00.000Z",
+updatedAt:"2026-12-11T01:37:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"教材王珊第5版（下·第7章-附录）",
+desc:"数据库系统概论第5版（王珊）第7章–附录，第218–435页。",
+detail:"数据库系统概论第5版（王珊）第7章–附录，第218–435页。",
+tags:["其他"],
+files:[{name:"数据库系统_教材王珊第5版（下·第7章-附录）_匿名.pdf", meta:"PDF · 21.35MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e6%95%99%e6%9d%90%e7%8e%8b%e7%8f%8a%e7%ac%ac5%e7%89%88%ef%bc%88%e4%b8%8b%c2%b7%e7%ac%ac7%e7%ab%a0-%e9%99%84%e5%bd%95%ef%bc%89_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},
+{
+id:"97",
+categoryId:46,
+channel:"数据库系统",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-11T01:36:00.000Z",
+publishedAt:"2026-12-11T01:36:00.000Z",
+updatedAt:"2026-12-11T01:36:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"教材王珊第6版",
+desc:"数据库系统概论第6版（王珊）扫描版，252页，压缩后23.3MB。",
+detail:"数据库系统概论第6版（王珊）扫描版，252页，压缩后23.3MB。",
+tags:["其他"],
+files:[{name:"数据库系统_教材王珊第6版_匿名.pdf", meta:"PDF · 23.28MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b3%bb%e7%bb%9f_%e6%95%99%e6%9d%90%e7%8e%8b%e7%8f%8a%e7%ac%ac6%e7%89%88_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},
+{
+id:"96",
+categoryId:45,
+channel:"生物统计学",
+type:"复习提纲",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T18:00:00.000Z",
+publishedAt:"2026-12-10T18:00:00.000Z",
+updatedAt:"2026-12-10T18:00:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2023 · 大二上",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"大二上生统复习2023",
+desc:"大二上生物统计学复习资料包，共 2 份：生物统计学、名词解释（ZIP 压缩包）。原文件夹名「试验统计方法复习2023」。",
+detail:"大二上生物统计学复习资料包，共 2 份：生物统计学、名词解释（ZIP 压缩包）。原文件夹名「试验统计方法复习2023」。",
+tags:["复习提纲"],
+files:[{name:"生物统计学_大二上生统复习2023_幻太子.zip", meta:"压缩包",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%94%9f%e7%89%a9%e7%bb%9f%e8%ae%a1%e5%ad%a6_%e5%a4%a7%e4%ba%8c%e4%b8%8a%e7%94%9f%e7%bb%9f%e5%a4%8d%e4%b9%a02023_%e5%b9%bb%e5%a4%aa%e5%ad%90.zip"}],
+reviews:[]
+},{
+id:"95",
+categoryId:44,
+channel:"微生物学",
+type:"复习提纲",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:59:00.000Z",
+publishedAt:"2026-12-10T17:59:00.000Z",
+updatedAt:"2026-12-10T17:59:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2023 · 大二上",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"大二上微生物复习2023",
+desc:"大二上微生物学复习资料包，共 5 份：知识点总结、讲义、试卷、试卷讲义、考点与名词解释（ZIP 压缩包）。",
+detail:"大二上微生物学复习资料包，共 5 份：知识点总结、讲义、试卷、试卷讲义、考点与名词解释（ZIP 压缩包）。",
+tags:["复习提纲"],
+files:[{name:"微生物学_大二上微生物复习2023_幻太子.zip", meta:"压缩包",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%be%ae%e7%94%9f%e7%89%a9%e5%ad%a6_%e5%a4%a7%e4%ba%8c%e4%b8%8a%e5%be%ae%e7%94%9f%e7%89%a9%e5%a4%8d%e4%b9%a02023_%e5%b9%bb%e5%a4%aa%e5%ad%90.zip"}],
+reviews:[]
+},{
+id:"94",
+categoryId:43,
+channel:"生物化学",
+type:"复习提纲",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:58:00.000Z",
+publishedAt:"2026-12-10T17:58:00.000Z",
+updatedAt:"2026-12-10T17:58:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2023 · 大二上",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"大二上生化复习2023",
+desc:"大二上生物化学复习资料包，共 6 份：基础生物化学整理、习题册、名词解释、学习指导、梳理、试卷（ZIP 压缩包）。",
+detail:"大二上生物化学复习资料包，共 6 份：基础生物化学整理、习题册、名词解释、学习指导、梳理、试卷（ZIP 压缩包）。",
+tags:["复习提纲"],
+files:[{name:"生物化学_大二上生化复习2023_幻太子.zip", meta:"压缩包",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%94%9f%e7%89%a9%e5%8c%96%e5%ad%a6_%e5%a4%a7%e4%ba%8c%e4%b8%8a%e7%94%9f%e5%8c%96%e5%a4%8d%e4%b9%a02023_%e5%b9%bb%e5%a4%aa%e5%ad%90.zip"}],
+reviews:[]
+},{
+id:"93",
+categoryId:2,
+channel:"马克思主义基本原理",
+type:"重点笔记",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:57:00.000Z",
+publishedAt:"2026-12-10T17:57:00.000Z",
+updatedAt:"2026-12-10T17:57:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2023-2024",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"马原思维导图2023-2024",
+desc:"马原思维导图 2023-2024（ZIP 压缩包）。",
+detail:"马原思维导图 2023-2024（ZIP 压缩包）。",
+tags:["重点笔记"],
+files:[{name:"马克思主义基本原理_马原思维导图2023-2024_幻太子.zip", meta:"压缩包",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%a9%ac%e5%85%8b%e6%80%9d%e4%b8%bb%e4%b9%89%e5%9f%ba%e6%9c%ac%e5%8e%9f%e7%90%86_%e9%a9%ac%e5%8e%9f%e6%80%9d%e7%bb%b4%e5%af%bc%e5%9b%be2023-2024_%e5%b9%bb%e5%a4%aa%e5%ad%90.zip"}],
+reviews:[]
+},{
+id:"92",
+categoryId:2,
+channel:"马克思主义基本原理",
+type:"真题",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:56:00.000Z",
+publishedAt:"2026-12-10T17:56:00.000Z",
+updatedAt:"2026-12-10T17:56:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2017-2023",
+source:"南京农业大学历年期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"南农马原历年期末试卷2017-2023",
+desc:"南京农业大学马原历年期末试卷 2017-2023，共 5 份（ZIP 压缩包）。",
+detail:"南京农业大学马原历年期末试卷 2017-2023，共 5 份（ZIP 压缩包）。",
+tags:["真题"],
+files:[{name:"马克思主义基本原理_南农马原历年期末试卷2017-2023_幻太子.zip", meta:"压缩包",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%a9%ac%e5%85%8b%e6%80%9d%e4%b8%bb%e4%b9%89%e5%9f%ba%e6%9c%ac%e5%8e%9f%e7%90%86_%e5%8d%97%e5%86%9c%e9%a9%ac%e5%8e%9f%e5%8e%86%e5%b9%b4%e6%9c%9f%e6%9c%ab%e8%af%95%e5%8d%b72017-2023_%e5%b9%bb%e5%a4%aa%e5%ad%90.zip"}],
+reviews:[]
+},{
+id:"91",
+categoryId:2,
+channel:"马克思主义基本原理",
+type:"专题资料",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:55:00.000Z",
+publishedAt:"2026-12-10T17:55:00.000Z",
+updatedAt:"2026-12-10T17:55:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"马原历年考试题目与习题",
+desc:"马原历年考试题目与习题合集（ZIP 压缩包）。",
+detail:"马原历年考试题目与习题合集（ZIP 压缩包）。",
+tags:["其他"],
+files:[{name:"马克思主义基本原理_马原历年考试题目与习题_幻太子.zip", meta:"压缩包",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%a9%ac%e5%85%8b%e6%80%9d%e4%b8%bb%e4%b9%89%e5%9f%ba%e6%9c%ac%e5%8e%9f%e7%90%86_%e9%a9%ac%e5%8e%9f%e5%8e%86%e5%b9%b4%e8%80%83%e8%af%95%e9%a2%98%e7%9b%ae%e4%b8%8e%e4%b9%a0%e9%a2%98_%e5%b9%bb%e5%a4%aa%e5%ad%90.zip"}],
+reviews:[]
+},{
+id:"90",
+categoryId:2,
+channel:"马克思主义基本原理",
+type:"题库",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:54:00.000Z",
+publishedAt:"2026-12-10T17:54:00.000Z",
+updatedAt:"2026-12-10T17:54:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"马原题库",
+desc:"马原题库（ZIP 压缩包）。",
+detail:"马原题库（ZIP 压缩包）。",
+tags:["其他"],
+files:[{name:"马克思主义基本原理_马原题库_幻太子.zip", meta:"压缩包",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%a9%ac%e5%85%8b%e6%80%9d%e4%b8%bb%e4%b9%89%e5%9f%ba%e6%9c%ac%e5%8e%9f%e7%90%86_%e9%a9%ac%e5%8e%9f%e9%a2%98%e5%ba%93_%e5%b9%bb%e5%a4%aa%e5%ad%90.zip"}],
+reviews:[]
+},{
+id:"89",
+categoryId:2,
+channel:"马克思主义基本原理",
+type:"复习提纲",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:53:00.000Z",
+publishedAt:"2026-12-10T17:53:00.000Z",
+updatedAt:"2026-12-10T17:53:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"腿姐26冲刺背诵手册-马原（新大纲版）",
+desc:"腿姐 26 冲刺背诵手册 · 马原（新大纲版）（PDF，69 页）。",
+detail:"腿姐 26 冲刺背诵手册 · 马原（新大纲版）（PDF，69 页）。",
+tags:["复习提纲"],
+files:[{name:"马克思主义基本原理_腿姐26冲刺背诵手册-马原_幻太子.pdf", meta:"PDF",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%a9%ac%e5%85%8b%e6%80%9d%e4%b8%bb%e4%b9%89%e5%9f%ba%e6%9c%ac%e5%8e%9f%e7%90%86_%e8%85%bf%e5%a7%9026%e5%86%b2%e5%88%ba%e8%83%8c%e8%af%b5%e6%89%8b%e5%86%8c-%e9%a9%ac%e5%8e%9f_%e5%b9%bb%e5%a4%aa%e5%ad%90.pdf"}],
+reviews:[]
+},{
+id:"88",
+categoryId:42,
+channel:"社会学",
+type:"课件",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-10T17:52:00.000Z",
+publishedAt:"2026-12-10T17:52:00.000Z",
+updatedAt:"2026-12-10T17:52:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"社会学ppt2",
+desc:"社会学课件 PPT 第二部分（PDF，86 页）。",
+detail:"社会学课件 PPT 第二部分（PDF，86 页）。",
+tags:["其他"],
+files:[{name:"社会学_社会学ppt2_匿名.pdf", meta:"PDF",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%a4%be%e4%bc%9a%e5%ad%a6_%e7%a4%be%e4%bc%9a%e5%ad%a6ppt2_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"87",
+categoryId:42,
+channel:"社会学",
+type:"课件",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-10T17:51:00.000Z",
+publishedAt:"2026-12-10T17:51:00.000Z",
+updatedAt:"2026-12-10T17:51:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"社会学ppt1",
+desc:"社会学课件 PPT 第一部分（PDF，100 页）。",
+detail:"社会学课件 PPT 第一部分（PDF，100 页）。",
+tags:["其他"],
+files:[{name:"社会学_社会学ppt1_匿名.pdf", meta:"PDF",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%a4%be%e4%bc%9a%e5%ad%a6_%e7%a4%be%e4%bc%9a%e5%ad%a6ppt1_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"86",
+categoryId:41,
+channel:"无机化学",
+type:"真题",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:50:00.000Z",
+publishedAt:"2026-12-10T17:50:00.000Z",
+updatedAt:"2026-12-10T17:50:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2018-2019",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"无机化学2018-2019期末试卷",
+desc:"无机化学 2018-2019 学年期末试卷（PDF，11 页）。",
+detail:"无机化学 2018-2019 学年期末试卷（PDF，11 页）。",
+tags:["真题"],
+files:[{name:"无机化学_无机化学2018-2019期末试卷_幻太子.pdf", meta:"PDF",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%97%a0%e6%9c%ba%e5%8c%96%e5%ad%a6_%e6%97%a0%e6%9c%ba%e5%8c%96%e5%ad%a62018-2019%e6%9c%9f%e6%9c%ab%e8%af%95%e5%8d%b7_%e5%b9%bb%e5%a4%aa%e5%ad%90.pdf"}],
+reviews:[]
+},{
+id:"85",
+categoryId:39,
+channel:"普通动物学",
+type:"互动刷题",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:49:00.000Z",
+publishedAt:"2026-12-10T17:49:00.000Z",
+updatedAt:"2026-12-10T17:49:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"动物学刷题互动题库",
+desc:"互动刷题题库，共 718 道题，题目来自 2019 真题和普通动物学。点开直接刷题：这是 HTML 互动页面，打开就能在线做题，不是下载文件。",
+detail:"互动刷题题库，共 718 道题，题目来自 2019 真题和普通动物学。点开直接刷题：这是 HTML 互动页面，打开就能在线做题，不是下载文件。",
+tags:["其他"],
+files:[{name:"普通动物学_动物学刷题互动题库_幻太子.html", meta:"HTML",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%99%ae%e9%80%9a%e5%8a%a8%e7%89%a9%e5%ad%a6_%e5%8a%a8%e7%89%a9%e5%ad%a6%e5%88%b7%e9%a2%98%e4%ba%92%e5%8a%a8%e9%a2%98%e5%ba%93_%e5%b9%bb%e5%a4%aa%e5%ad%90.html"}],
+reviews:[]
+},{
+id:"84",
+categoryId:39,
+channel:"普通动物学",
+type:"真题",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:48:00.000Z",
+publishedAt:"2026-12-10T17:48:00.000Z",
+updatedAt:"2026-12-10T17:48:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2006-2007",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"普通动物学2006-2007期末试卷",
+desc:"普通动物学 2006-2007 学年期末试卷（Word 文档）。",
+detail:"普通动物学 2006-2007 学年期末试卷（Word 文档）。",
+tags:["真题"],
+files:[{name:"普通动物学_普通动物学2006-2007期末试卷_幻太子.docx", meta:"Word",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%99%ae%e9%80%9a%e5%8a%a8%e7%89%a9%e5%ad%a6_%e6%99%ae%e9%80%9a%e5%8a%a8%e7%89%a9%e5%ad%a62006-2007%e6%9c%9f%e6%9c%ab%e8%af%95%e5%8d%b7_%e5%b9%bb%e5%a4%aa%e5%ad%90.docx"}],
+reviews:[]
+},{
+id:"83",
+categoryId:39,
+channel:"普通动物学",
+type:"复习提纲",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:47:00.000Z",
+publishedAt:"2026-12-10T17:47:00.000Z",
+updatedAt:"2026-12-10T17:47:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"动物学复习资料",
+desc:"动物学复习资料（Word 文档）。",
+detail:"动物学复习资料（Word 文档）。",
+tags:["复习提纲"],
+files:[{name:"普通动物学_动物学复习资料_幻太子.docx", meta:"Word",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%99%ae%e9%80%9a%e5%8a%a8%e7%89%a9%e5%ad%a6_%e5%8a%a8%e7%89%a9%e5%ad%a6%e5%a4%8d%e4%b9%a0%e8%b5%84%e6%96%99_%e5%b9%bb%e5%a4%aa%e5%ad%90.docx"}],
+reviews:[]
+},{
+id:"82",
+categoryId:39,
+channel:"普通动物学",
+type:"专题资料",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:46:00.000Z",
+publishedAt:"2026-12-10T17:46:00.000Z",
+updatedAt:"2026-12-10T17:46:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"幻太子",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"动物学2017习题及答案",
+desc:"动物学 2017 年习题及答案（PDF，74 页）。",
+detail:"动物学 2017 年习题及答案（PDF，74 页）。",
+tags:["其他"],
+files:[{name:"普通动物学_动物学2017习题及答案_幻太子.pdf", meta:"PDF",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%99%ae%e9%80%9a%e5%8a%a8%e7%89%a9%e5%ad%a6_%e5%8a%a8%e7%89%a9%e5%ad%a62017%e4%b9%a0%e9%a2%98%e5%8f%8a%e7%ad%94%e6%a1%88_%e5%b9%bb%e5%a4%aa%e5%ad%90.pdf"}],
+reviews:[]
+},{
+id:"81",
+categoryId:39,
+channel:"普通动物学",
+type:"真题",
+sharer:"幻太子",
+isAnonymous:false,
+time:"2026-12-10T17:45:00.000Z",
+publishedAt:"2026-12-10T17:45:00.000Z",
+updatedAt:"2026-12-10T17:45:00.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2017-2018",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"动物学2017-2018期末试卷A卷含答案",
+desc:"动物学 2017-2018 学年期末试卷 A 卷，含答案（PDF，77 页）。",
+detail:"动物学 2017-2018 学年期末试卷 A 卷，含答案（PDF，77 页）。",
+tags:["真题"],
+files:[{name:"普通动物学_动物学2017-2018期末试卷A卷含答案_幻太子.pdf", meta:"PDF",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%99%ae%e9%80%9a%e5%8a%a8%e7%89%a9%e5%ad%a6_%e5%8a%a8%e7%89%a9%e5%ad%a62017-2018%e6%9c%9f%e6%9c%ab%e8%af%95%e5%8d%b7A%e5%8d%b7%e5%90%ab%e7%ad%94%e6%a1%88_%e5%b9%bb%e5%a4%aa%e5%ad%90.pdf"}],
+reviews:[]
+},{
+id:"80",
+categoryId:40,
+channel:"考研复试",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-10T02:55:26.000Z",
+publishedAt:"2026-12-10T02:55:26.000Z",
+updatedAt:"2026-12-10T02:55:26.000Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2023",
+source:"贝语网校",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"2023 南农各学院考研复试大纲汇总",
+desc:"2023 年南京农业大学各学院考研复试大纲/参考书汇总索引：61 条，按 20 个学院整理，含土地综合管理、土壤学、食品微生物学、动物学、植物学等专业复试科目。原文为标题索引，需按标题进一步查找各专业大纲全文。",
+detail:"2023 年南京农业大学各学院考研复试大纲/参考书汇总索引：61 条，按 20 个学院整理，含土地综合管理、土壤学、食品微生物学、动物学、植物学等专业复试科目。原文为标题索引，需按标题进一步查找各专业大纲全文。",
+tags:["其他"],
+files:[{name:"考研复试_2023南农各学院复试大纲汇总_匿名.docx", meta:"Word · 0.01MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e8%80%83%e7%a0%94%e5%a4%8d%e8%af%95_2023%e5%8d%97%e5%86%9c%e5%90%84%e5%ad%a6%e9%99%a2%e5%a4%8d%e8%af%95%e5%a4%a7%e7%ba%b2%e6%b1%87%e6%80%bb_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"79",
+categoryId:24,
+channel:"军事理论",
+type:"重点笔记",
+sharer:"骨头汤",
+isAnonymous:true,
+time:"2026-12-10T02:07:35.734Z",
+publishedAt:"2026-12-10T02:07:35.734Z",
+updatedAt:"2026-12-10T02:07:35.734Z",
+version:1,
+updateNote:"asen 发来的 2502.docx，按内容分到军事理论",
+chapter:"",
+source:"骨头汤",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"国防直播课总结",
+desc:"国防直播课总结：国防类型、国防法规体系、国防战略、武装力量组成、国防动员等要点。来源：骨头汤。",
+detail:"国防直播课总结：国防类型、国防法规体系、国防战略、武装力量组成、国防动员等要点。来源：骨头汤。",
+tags:["其他"],
+files:[{name:"军事理论_国防直播课总结_骨头汤.docx", meta:"Word · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%86%9b%e4%ba%8b%e7%90%86%e8%ae%ba_%e5%9b%bd%e9%98%b2%e7%9b%b4%e6%92%ad%e8%af%be%e6%80%bb%e7%bb%93_%e9%aa%a8%e5%a4%b4%e6%b1%a4.docx"}],
+reviews:[]
+},{
+id:"78",
+categoryId:24,
+channel:"军事理论",
+type:"复习提纲",
+sharer:"骨头汤",
+isAnonymous:true,
+time:"2026-12-10T02:07:35.647Z",
+publishedAt:"2026-12-10T02:07:35.647Z",
+updatedAt:"2026-12-10T02:07:35.647Z",
+version:1,
+updateNote:"asen 发来的 2026.docx，按内容分到军事理论",
+chapter:"",
+source:"骨头汤",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"总体国家安全观复习资料",
+desc:"总体国家安全观复习资料：五大要素、十个坚持、五个统筹、四个特点，含单选、名词解释、论述、案例分析题型说明。来源：骨头汤。",
+detail:"总体国家安全观复习资料：五大要素、十个坚持、五个统筹、四个特点，含单选、名词解释、论述、案例分析题型说明。来源：骨头汤。",
+tags:["其他"],
+files:[{name:"军事理论_总体国家安全观复习资料_骨头汤.docx", meta:"Word · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%86%9b%e4%ba%8b%e7%90%86%e8%ae%ba_%e6%80%bb%e4%bd%93%e5%9b%bd%e5%ae%b6%e5%ae%89%e5%85%a8%e8%a7%82%e5%a4%8d%e4%b9%a0%e8%b5%84%e6%96%99_%e9%aa%a8%e5%a4%b4%e6%b1%a4.docx"}],
+reviews:[]
+},{
+id:"77",
+categoryId:39,
+channel:"普通动物学",
+type:"重点笔记",
+sharer:"骨头汤",
+isAnonymous:true,
+time:"2026-12-10T02:07:35.548Z",
+publishedAt:"2026-12-10T02:07:35.548Z",
+updatedAt:"2026-12-10T02:07:35.548Z",
+version:1,
+updateNote:"asen 发来的 2025.doc，按内容新开普通动物学科目",
+chapter:"",
+source:"骨头汤",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"普通动物学笔记（2025 新修）",
+desc:"普通动物学笔记（2025 新修）：五界分类、种的概念与命名、分类等级等，重点已标注。来源：骨头汤。",
+detail:"普通动物学笔记（2025 新修）：五界分类、种的概念与命名、分类等级等，重点已标注。来源：骨头汤。",
+tags:["其他"],
+files:[{name:"普通动物学_普通动物学笔记2025新修_骨头汤.docx", meta:"Word · 0.03MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%99%ae%e9%80%9a%e5%8a%a8%e7%89%a9%e5%ad%a6_%e6%99%ae%e9%80%9a%e5%8a%a8%e7%89%a9%e5%ad%a6%e7%ac%94%e8%ae%b02025%e6%96%b0%e4%bf%ae_%e9%aa%a8%e5%a4%b4%e6%b1%a4.docx"}],
+reviews:[]
+},{
+id:"68",
+categoryId:32,
+channel:"体育理论",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:29.037Z",
+publishedAt:"2026-12-09T05:54:29.037Z",
+updatedAt:"2026-12-10T02:23:16.316Z",
+version:4,
+updateNote:"并入瑜伽题库带答案，22 份合一",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"体育理论考试题库",
+desc:"体育理论考试题库合集：乒乓球、体育舞蹈（新旧两版）、健美操、定向越野、户外拓展、拳击、排球、瑜伽、瑜伽题库带答案、篮球、羽毛球（新旧两版）、舞龙、足球、跆拳道、武术、网球题库及理论考试答案、大一上理论题库，共 22 份。",
+detail:"体育理论考试题库合集：乒乓球、体育舞蹈（新旧两版）、健美操、定向越野、户外拓展、拳击、排球、瑜伽、瑜伽题库带答案、篮球、羽毛球（新旧两版）、舞龙、足球、跆拳道、武术、网球题库及理论考试答案、大一上理论题库，共 22 份。",
+tags:["其他"],
+files:[{name:"体育理论_考试题库_匿名.zip", meta:"压缩包 · 1.82MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e4%bd%93%e8%82%b2%e7%90%86%e8%ae%ba_%e8%80%83%e8%af%95%e9%a2%98%e5%ba%93_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},{
+id:"69",
+categoryId:31,
+channel:"线性代数",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:29.101Z",
+publishedAt:"2026-12-09T05:54:29.101Z",
+updatedAt:"2026-12-09T07:43:57.577Z",
+version:3,
+updateNote:"镜像文件链接已核实可打开",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"线性代数历年期末试卷",
+desc:"线性代数历年期末试卷：2021-2023年线性代数A期末考试A卷及答案。",
+detail:"线性代数历年期末试卷：2021-2023年线性代数A期末考试A卷及答案。",
+tags:["其他"],
+files:[{name:"线性代数_历年期末试卷_匿名.zip", meta:"压缩包 · 1.09MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%ba%bf%e6%80%a7%e4%bb%a3%e6%95%b0_%e5%8e%86%e5%b9%b4%e6%9c%9f%e6%9c%ab%e8%af%95%e5%8d%b7_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},{
+id:"74",
+categoryId:36,
+channel:"AutoCAD",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:29.507Z",
+publishedAt:"2026-12-09T05:54:29.507Z",
+updatedAt:"2026-12-09T07:43:55.056Z",
+version:4,
+updateNote:"下载链接大小写修正，文件已在镜像站",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"机械AutoCAD课件",
+desc:"机械AutoCAD课件PPT：任务1-10，从绘图环境设置到装配图绘制。",
+detail:"机械AutoCAD课件PPT：任务1-10，从绘图环境设置到装配图绘制。",
+tags:["其他"],
+files:[{name:"AutoCAD_机械AutoCAD课件_匿名.zip", meta:"压缩包 · 8.70MB",
+link:"https://azh-digi.github.io/small-town-kid/files/AutoCAD_%e6%9c%ba%e6%a2%b0AutoCAD%e8%af%be%e4%bb%b6_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},{
+id:"75",
+categoryId:37,
+channel:"电路",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T06:28:26.680Z",
+publishedAt:"2026-12-09T06:28:26.680Z",
+updatedAt:"2026-12-09T06:43:35.795Z",
+version:2,
+updateNote:"下载链接大小写修正，文件已在镜像站",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"电路理论合并PDF",
+desc:"电路理论合并PDF：电路理论复习资料合集。",
+detail:"电路理论合并PDF：电路理论复习资料合集。",
+tags:["其他"],
+files:[{name:"电路_电路理论合并PDF_匿名.pdf", meta:"PDF · 8.10MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%94%b5%e8%b7%af_%e7%94%b5%e8%b7%af%e7%90%86%e8%ae%ba%e5%90%88%e5%b9%b6PDF_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"66",
+categoryId:29,
+channel:"C语言程序设计",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:21.337Z",
+publishedAt:"2026-12-09T05:54:21.337Z",
+updatedAt:"2026-12-09T06:43:30.091Z",
+version:2,
+updateNote:"下载链接大小写修正，文件已在镜像站",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"C语言程序设计题库",
+desc:"C语言程序设计题库：选择题等练习题汇总（188页）。",
+detail:"C语言程序设计题库：选择题等练习题汇总（188页）。",
+tags:["其他"],
+files:[{name:"C语言程序设计_题库_匿名.pdf", meta:"PDF · 0.33MB",
+link:"https://azh-digi.github.io/small-town-kid/files/C%e8%af%ad%e8%a8%80%e7%a8%8b%e5%ba%8f%e8%ae%be%e8%ae%a1_%e9%a2%98%e5%ba%93_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"63",
+categoryId:28,
+channel:"大学物理",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:21.151Z",
+publishedAt:"2026-12-09T05:54:21.151Z",
+updatedAt:"2026-12-09T06:43:27.328Z",
+version:2,
+updateNote:"下载链接大小写修正，文件已在镜像站",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"物理学A总复习",
+desc:"物理学A总复习：选择、填空、作图等题型复习题（2022级秋季学期）。",
+detail:"物理学A总复习：选择、填空、作图等题型复习题（2022级秋季学期）。",
+tags:["其他"],
+files:[{name:"大学物理_物理学A总复习_匿名.pdf", meta:"PDF · 2.68MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%a4%a7%e5%ad%a6%e7%89%a9%e7%90%86_%e7%89%a9%e7%90%86%e5%ad%a6A%e6%80%bb%e5%a4%8d%e4%b9%a0_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"70",
+categoryId:37,
+channel:"电路",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:29.169Z",
+publishedAt:"2026-12-09T05:54:29.169Z",
+updatedAt:"2026-12-09T06:28:26.484Z",
+version:2,
+updateNote:"原电路资料包拆分去重后上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"电路历年试卷",
+desc:"电路历年试卷包：2006-2019年电路试卷及答案汇总（52份，去重整理）。",
+detail:"电路历年试卷包：2006-2019年电路试卷及答案汇总（52份，去重整理）。",
+tags:["其他"],
+files:[{name:"电路_历年试卷_匿名.zip", meta:"压缩包 · 18.39MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%94%b5%e8%b7%af_%e5%8e%86%e5%b9%b4%e8%af%95%e5%8d%b7_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},{
+id:"61",
+categoryId:38,
+channel:"社科类",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:21.013Z",
+publishedAt:"2026-12-09T05:54:21.013Z",
+updatedAt:"2026-12-09T05:55:10.322Z",
+version:2,
+updateNote:"asen 决定：单开社科类科目",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"社会科学方法论复习资料",
+desc:"社会科学方法论复习资料（南开大学版）：方法论要点梳理。",
+detail:"社会科学方法论复习资料（南开大学版）：方法论要点梳理。",
+tags:["其他"],
+files:[{name:"社会科学方法论_复习资料_匿名.pdf", meta:"PDF · 0.40MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%a4%be%e4%bc%9a%e7%a7%91%e5%ad%a6%e6%96%b9%e6%b3%95%e8%ae%ba_%e5%a4%8d%e4%b9%a0%e8%b5%84%e6%96%99_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"73",
+categoryId:35,
+channel:"高等数学",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:29.444Z",
+publishedAt:"2026-12-09T05:54:29.444Z",
+updatedAt:"2026-12-09T05:54:29.444Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"高数下资料",
+desc:"高等数学（下）课程资料包。",
+detail:"高等数学（下）课程资料包。",
+tags:["其他"],
+files:[{name:"高等数学_高数下资料_匿名.zip", meta:"压缩包 · 2.34MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%ab%98%e7%ad%89%e6%95%b0%e5%ad%a6_%e9%ab%98%e6%95%b0%e4%b8%8b%e8%b5%84%e6%96%99_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},{
+id:"72",
+categoryId:34,
+channel:"模拟电子技术",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:29.376Z",
+publishedAt:"2026-12-09T05:54:29.376Z",
+updatedAt:"2026-12-09T05:54:29.376Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"模电复习题库",
+desc:"模拟电子技术（模电）复习题库：复习题汇总（原doc转PDF）。",
+detail:"模拟电子技术（模电）复习题库：复习题汇总（原doc转PDF）。",
+tags:["其他"],
+files:[{name:"模拟电子技术_复习题库_匿名.pdf", meta:"PDF · 2.86MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%a8%a1%e6%8b%9f%e7%94%b5%e5%ad%90%e6%8a%80%e6%9c%af_%e5%a4%8d%e4%b9%a0%e9%a2%98%e5%ba%93_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"71",
+categoryId:33,
+channel:"工程制图",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:29.232Z",
+publishedAt:"2026-12-09T05:54:29.232Z",
+updatedAt:"2026-12-09T05:54:29.232Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"工图复习与习题答案",
+desc:"工程制图复习资料包：期末考试复习、机械制图选择题、零件图与装配图习题及答案。",
+detail:"工程制图复习资料包：期末考试复习、机械制图选择题、零件图与装配图习题及答案。",
+tags:["其他"],
+files:[{name:"工程制图_工图复习与习题答案_匿名.zip", meta:"压缩包 · 6.76MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%b7%a5%e7%a8%8b%e5%88%b6%e5%9b%be_%e5%b7%a5%e5%9b%be%e5%a4%8d%e4%b9%a0%e4%b8%8e%e4%b9%a0%e9%a2%98%e7%ad%94%e6%a1%88_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},{
+id:"67",
+categoryId:28,
+channel:"大学物理",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:21.393Z",
+publishedAt:"2026-12-09T05:54:21.393Z",
+updatedAt:"2026-12-09T05:54:21.393Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"大学物理往年试卷",
+desc:"大学物理往年试卷包：历年期末试卷汇总。",
+detail:"大学物理往年试卷包：历年期末试卷汇总。",
+tags:["其他"],
+files:[{name:"大学物理_往年试卷_匿名.zip", meta:"压缩包 · 2.86MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%a4%a7%e5%ad%a6%e7%89%a9%e7%90%86_%e5%be%80%e5%b9%b4%e8%af%95%e5%8d%b7_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},{
+id:"65",
+categoryId:23,
+channel:"创新创业",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:21.272Z",
+publishedAt:"2026-12-09T05:54:21.272Z",
+updatedAt:"2026-12-09T05:54:21.272Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"大创题库",
+desc:"大学生创新创业题库：创新思维、TRIZ、创业计划书、商业模式等8个章节测验，带答案。",
+detail:"大学生创新创业题库：创新思维、TRIZ、创业计划书、商业模式等8个章节测验，带答案。",
+tags:["其他"],
+files:[{name:"创新创业_大创题库_匿名.docx", meta:"Word · 0.03MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%88%9b%e6%96%b0%e5%88%9b%e4%b8%9a_%e5%a4%a7%e5%88%9b%e9%a2%98%e5%ba%93_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"64",
+categoryId:30,
+channel:"园艺学",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:21.213Z",
+publishedAt:"2026-12-09T05:54:21.213Z",
+updatedAt:"2026-12-09T05:54:21.213Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"园艺学开卷资料",
+desc:"园艺学开卷考试资料整理。",
+detail:"园艺学开卷考试资料整理。",
+tags:["其他"],
+files:[{name:"园艺学_开卷资料_匿名.docx", meta:"Word · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%9b%ad%e8%89%ba%e5%ad%a6_%e5%bc%80%e5%8d%b7%e8%b5%84%e6%96%99_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"62",
+categoryId:24,
+channel:"军事理论",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:21.095Z",
+publishedAt:"2026-12-09T05:54:21.095Z",
+updatedAt:"2026-12-09T05:54:21.095Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"军事理论复习重点",
+desc:"军事理论复习重点：中国国防等章节要点整理。",
+detail:"军事理论复习重点：中国国防等章节要点整理。",
+tags:["其他"],
+files:[{name:"军事理论_复习重点_匿名.docx", meta:"Word · 0.03MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%86%9b%e4%ba%8b%e7%90%86%e8%ae%ba_%e5%a4%8d%e4%b9%a0%e9%87%8d%e7%82%b9_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"60",
+categoryId:27,
+channel:"逻辑学导论",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:12.457Z",
+publishedAt:"2026-12-09T05:54:12.457Z",
+updatedAt:"2026-12-09T05:54:12.457Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"逻辑学导论章节测试答案",
+desc:"尔雅《逻辑学导论》章节测试答案（2026修正版）。",
+detail:"尔雅《逻辑学导论》章节测试答案（2026修正版）。",
+tags:["其他"],
+files:[{name:"逻辑学导论_章节测试答案_匿名.docx", meta:"Word · 0.10MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%80%bb%e8%be%91%e5%ad%a6%e5%af%bc%e8%ae%ba_%e7%ab%a0%e8%8a%82%e6%b5%8b%e8%af%95%e7%ad%94%e6%a1%88_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"59",
+categoryId:26,
+channel:"知识论",
+type:"重点笔记",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:12.305Z",
+publishedAt:"2026-12-09T05:54:12.305Z",
+updatedAt:"2026-12-09T05:54:12.305Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"知识论导论知识点理解版",
+desc:"知识论导论知识点（理解版）：核心概念梳理。",
+detail:"知识论导论知识点（理解版）：核心概念梳理。",
+tags:["其他"],
+files:[{name:"知识论_知识点理解版_匿名.docx", meta:"Word · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%9f%a5%e8%af%86%e8%ae%ba_%e7%9f%a5%e8%af%86%e7%82%b9%e7%90%86%e8%a7%a3%e7%89%88_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"58",
+categoryId:27,
+channel:"逻辑学导论",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:12.061Z",
+publishedAt:"2026-12-09T05:54:12.061Z",
+updatedAt:"2026-12-09T05:54:12.061Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"逻辑学导论填空题",
+desc:"逻辑学导论填空题整理。",
+detail:"逻辑学导论填空题整理。",
+tags:["其他"],
+files:[{name:"逻辑学导论_填空题_匿名.docx", meta:"Word · 0.01MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%80%bb%e8%be%91%e5%ad%a6%e5%af%bc%e8%ae%ba_%e5%a1%ab%e7%a9%ba%e9%a2%98_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"57",
+categoryId:27,
+channel:"逻辑学导论",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:11.793Z",
+publishedAt:"2026-12-09T05:54:11.793Z",
+updatedAt:"2026-12-09T05:54:11.793Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"逻辑学导论2025学习通答案（含解析）",
+desc:"逻辑学导论2025学习通答案整理，含解析。",
+detail:"逻辑学导论2025学习通答案整理，含解析。",
+tags:["其他"],
+files:[{name:"逻辑学导论_2025学习通答案_匿名.docx", meta:"Word · 0.06MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%80%bb%e8%be%91%e5%ad%a6%e5%af%bc%e8%ae%ba_2025%e5%ad%a6%e4%b9%a0%e9%80%9a%e7%ad%94%e6%a1%88_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"56",
+categoryId:26,
+channel:"知识论",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:11.657Z",
+publishedAt:"2026-12-09T05:54:11.657Z",
+updatedAt:"2026-12-09T05:54:11.657Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"知识论题库",
+desc:"知识论题库：练习题汇总。",
+detail:"知识论题库：练习题汇总。",
+tags:["其他"],
+files:[{name:"知识论_题库_匿名.docx", meta:"Word · 0.05MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%9f%a5%e8%af%86%e8%ae%ba_%e9%a2%98%e5%ba%93_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"55",
+categoryId:26,
+channel:"知识论",
+type:"重点笔记",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:11.494Z",
+publishedAt:"2026-12-09T05:54:11.494Z",
+updatedAt:"2026-12-09T05:54:11.494Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"知识论导论知识点背诵版",
+desc:"知识论导论知识点（背诵版）：考前背诵要点。",
+detail:"知识论导论知识点（背诵版）：考前背诵要点。",
+tags:["其他"],
+files:[{name:"知识论_知识点背诵版_匿名.docx", meta:"Word · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%9f%a5%e8%af%86%e8%ae%ba_%e7%9f%a5%e8%af%86%e7%82%b9%e8%83%8c%e8%af%b5%e7%89%88_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"54",
+categoryId:27,
+channel:"逻辑学导论",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:11.300Z",
+publishedAt:"2026-12-09T05:54:11.300Z",
+updatedAt:"2026-12-09T05:54:11.300Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"逻辑学导论题库2026整理（含答案解析）",
+desc:"逻辑学导论题库2026整理：含答案解析。",
+detail:"逻辑学导论题库2026整理：含答案解析。",
+tags:["其他"],
+files:[{name:"逻辑学导论_题库2026整理_匿名.pdf", meta:"PDF · 0.40MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e9%80%bb%e8%be%91%e5%ad%a6%e5%af%bc%e8%ae%ba_%e9%a2%98%e5%ba%932026%e6%95%b4%e7%90%86_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"53",
+categoryId:22,
+channel:"西方哲学智慧",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:03.934Z",
+publishedAt:"2026-12-09T05:54:03.934Z",
+updatedAt:"2026-12-09T05:54:03.934Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"西方哲学智慧填空题",
+desc:"西方哲学智慧填空题整理。",
+detail:"西方哲学智慧填空题整理。",
+tags:["其他"],
+files:[{name:"西方哲学智慧_填空题_匿名.docx", meta:"Word · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e8%a5%bf%e6%96%b9%e5%93%b2%e5%ad%a6%e6%99%ba%e6%85%a7_%e5%a1%ab%e7%a9%ba%e9%a2%98_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"52",
+categoryId:19,
+channel:"社会主义发展史",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:03.805Z",
+publishedAt:"2026-12-09T05:54:03.805Z",
+updatedAt:"2026-12-09T05:54:03.805Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"社会主义发展史章节测试题库",
+desc:"社会主义发展史章节测试题库：各章测试题整理。",
+detail:"社会主义发展史章节测试题库：各章测试题整理。",
+tags:["其他"],
+files:[{name:"社会主义发展史_章节测试题库_匿名.docx", meta:"Word · 0.05MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%a4%be%e4%bc%9a%e4%b8%bb%e4%b9%89%e5%8f%91%e5%b1%95%e5%8f%b2_%e7%ab%a0%e8%8a%82%e6%b5%8b%e8%af%95%e9%a2%98%e5%ba%93_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"51",
+categoryId:22,
+channel:"西方哲学智慧",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:03.686Z",
+publishedAt:"2026-12-09T05:54:03.686Z",
+updatedAt:"2026-12-09T05:54:03.686Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"西方哲学智慧章节测试答案",
+desc:"超星尔雅《西方哲学智慧》章节测试答案汇总。",
+detail:"超星尔雅《西方哲学智慧》章节测试答案汇总。",
+tags:["其他"],
+files:[{name:"西方哲学智慧_章节测试答案_匿名.pdf", meta:"PDF · 10.60MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e8%a5%bf%e6%96%b9%e5%93%b2%e5%ad%a6%e6%99%ba%e6%85%a7_%e7%ab%a0%e8%8a%82%e6%b5%8b%e8%af%95%e7%ad%94%e6%a1%88_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"50",
+categoryId:22,
+channel:"西方哲学智慧",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:03.566Z",
+publishedAt:"2026-12-09T05:54:03.566Z",
+updatedAt:"2026-12-09T05:54:03.566Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"西方哲学智慧题库",
+desc:"西方哲学智慧题库：练习题汇总。",
+detail:"西方哲学智慧题库：练习题汇总。",
+tags:["其他"],
+files:[{name:"西方哲学智慧_题库_匿名.pdf", meta:"PDF · 0.60MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e8%a5%bf%e6%96%b9%e5%93%b2%e5%ad%a6%e6%99%ba%e6%85%a7_%e9%a2%98%e5%ba%93_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"48",
+categoryId:21,
+channel:"新中国史",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:54:03.288Z",
+publishedAt:"2026-12-09T05:54:03.288Z",
+updatedAt:"2026-12-09T05:54:03.288Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"新中国史题库",
+desc:"新中国史题库：练习题汇总。",
+detail:"新中国史题库：练习题汇总。",
+tags:["其他"],
+files:[{name:"新中国史_题库_匿名.pdf", meta:"PDF · 0.70MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%96%b0%e4%b8%ad%e5%9b%bd%e5%8f%b2_%e9%a2%98%e5%ba%93_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"47",
+categoryId:19,
+channel:"社会主义发展史",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:53:47.162Z",
+publishedAt:"2026-12-09T05:53:47.162Z",
+updatedAt:"2026-12-09T05:53:47.162Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"社会主义发展史填空题",
+desc:"社会主义发展史填空题整理。",
+detail:"社会主义发展史填空题整理。",
+tags:["其他"],
+files:[{name:"社会主义发展史_填空题_匿名.docx", meta:"Word · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%a4%be%e4%bc%9a%e4%b8%bb%e4%b9%89%e5%8f%91%e5%b1%95%e5%8f%b2_%e5%a1%ab%e7%a9%ba%e9%a2%98_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"46",
+categoryId:20,
+channel:"安全教育",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:53:55.806Z",
+publishedAt:"2026-12-09T05:53:55.806Z",
+updatedAt:"2026-12-09T05:53:55.806Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"安全教育错题整理",
+desc:"大学生安全教育错题整理：易错题归纳。",
+detail:"大学生安全教育错题整理：易错题归纳。",
+tags:["其他"],
+files:[{name:"安全教育_错题整理_匿名.docx", meta:"Word · 0.03MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%ae%89%e5%85%a8%e6%95%99%e8%82%b2_%e9%94%99%e9%a2%98%e6%95%b4%e7%90%86_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"45",
+categoryId:18,
+channel:"改革开放史",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:53:55.644Z",
+publishedAt:"2026-12-09T05:53:55.644Z",
+updatedAt:"2026-12-09T05:53:55.644Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"改革开放史复习资料",
+desc:"改革开放史资料：课程视频题、章节测验及会议题、时间题整理。",
+detail:"改革开放史资料：课程视频题、章节测验及会议题、时间题整理。",
+tags:["其他"],
+files:[{name:"改革开放史_复习资料_匿名.docx", meta:"Word · 0.13MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%94%b9%e9%9d%a9%e5%bc%80%e6%94%be%e5%8f%b2_%e5%a4%8d%e4%b9%a0%e8%b5%84%e6%96%99_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"44",
+categoryId:18,
+channel:"改革开放史",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:53:55.521Z",
+publishedAt:"2026-12-09T05:53:55.521Z",
+updatedAt:"2026-12-09T05:53:55.521Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"改革开放史填空题",
+desc:"改革开放史填空题整理。",
+detail:"改革开放史填空题整理。",
+tags:["其他"],
+files:[{name:"改革开放史_填空题_匿名.docx", meta:"Word · 0.01MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%94%b9%e9%9d%a9%e5%bc%80%e6%94%be%e5%8f%b2_%e5%a1%ab%e7%a9%ba%e9%a2%98_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"43",
+categoryId:21,
+channel:"新中国史",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:53:55.380Z",
+publishedAt:"2026-12-09T05:53:55.380Z",
+updatedAt:"2026-12-09T05:53:55.380Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"新中国史填空题",
+desc:"新中国史填空题整理。",
+detail:"新中国史填空题整理。",
+tags:["其他"],
+files:[{name:"新中国史_填空题_匿名.docx", meta:"Word · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%96%b0%e4%b8%ad%e5%9b%bd%e5%8f%b2_%e5%a1%ab%e7%a9%ba%e9%a2%98_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"42",
+categoryId:20,
+channel:"安全教育",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:53:55.266Z",
+publishedAt:"2026-12-09T05:53:55.266Z",
+updatedAt:"2026-12-09T05:53:55.266Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"大学生安全教育",
+desc:"大学生安全教育课程资料整理。",
+detail:"大学生安全教育课程资料整理。",
+tags:["其他"],
+files:[{name:"安全教育_大学生安全教育_匿名.docx", meta:"Word · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%ae%89%e5%85%a8%e6%95%99%e8%82%b2_%e5%a4%a7%e5%ad%a6%e7%94%9f%e5%ae%89%e5%85%a8%e6%95%99%e8%82%b2_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"41",
+categoryId:18,
+channel:"改革开放史",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:53:55.115Z",
+publishedAt:"2026-12-09T05:53:55.115Z",
+updatedAt:"2026-12-09T05:53:55.115Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"改革开放史题库",
+desc:"改革开放史题库（改革史题库）：章节练习题汇总。",
+detail:"改革开放史题库（改革史题库）：章节练习题汇总。",
+tags:["其他"],
+files:[{name:"改革开放史_题库_匿名.pdf", meta:"PDF · 0.28MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%94%b9%e9%9d%a9%e5%bc%80%e6%94%be%e5%8f%b2_%e9%a2%98%e5%ba%93_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"39",
+categoryId:9,
+channel:"管理学",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:53:47.773Z",
+publishedAt:"2026-12-09T05:53:47.773Z",
+updatedAt:"2026-12-09T05:53:47.773Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"管理学复习资料",
+desc:"管理学复习资料：管理学导论等章节要点梳理，适合考前系统复习。",
+detail:"管理学复习资料：管理学导论等章节要点梳理，适合考前系统复习。",
+tags:["其他"],
+files:[{name:"管理学_复习资料_匿名.pdf", meta:"PDF · 1.63MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%ae%a1%e7%90%86%e5%ad%a6_%e5%a4%8d%e4%b9%a0%e8%b5%84%e6%96%99_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"38",
+categoryId:20,
+channel:"安全教育",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:53:47.609Z",
+publishedAt:"2026-12-09T05:53:47.609Z",
+updatedAt:"2026-12-09T05:53:47.609Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"大学生安全教育简答题",
+desc:"大学生安全教育简答题整理：实验室安全等简答题要点。",
+detail:"大学生安全教育简答题整理：实验室安全等简答题要点。",
+tags:["其他"],
+files:[{name:"安全教育_简答题_匿名.docx", meta:"Word · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%ae%89%e5%85%a8%e6%95%99%e8%82%b2_%e7%ae%80%e7%ad%94%e9%a2%98_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"36",
+categoryId:3,
+channel:"概率论与数理统计",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:53:47.343Z",
+publishedAt:"2026-12-09T05:53:47.343Z",
+updatedAt:"2026-12-09T05:53:47.343Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"概率论与数理统计历年试卷",
+desc:"概率论与数理统计历年期末试卷包：2009-2010至2016-2017等多学年试卷及部分答案。",
+detail:"概率论与数理统计历年期末试卷包：2009-2010至2016-2017等多学年试卷及部分答案。",
+tags:["其他"],
+files:[{name:"概率论与数理统计_历年试卷_匿名.zip", meta:"压缩包 · 3.23MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%a6%82%e7%8e%87%e8%ae%ba%e4%b8%8e%e6%95%b0%e7%90%86%e7%bb%9f%e8%ae%a1_%e5%8e%86%e5%b9%b4%e8%af%95%e5%8d%b7_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},{
+id:"35",
+categoryId:20,
+channel:"安全教育",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:53:47.208Z",
+publishedAt:"2026-12-09T05:53:47.208Z",
+updatedAt:"2026-12-09T05:53:47.208Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"安全教育",
+desc:"大学生安全教育资料整理。",
+detail:"大学生安全教育资料整理。",
+tags:["其他"],
+files:[{name:"安全教育_安全教育_匿名.docx", meta:"Word · 0.10MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%ae%89%e5%85%a8%e6%95%99%e8%82%b2_%e5%ae%89%e5%85%a8%e6%95%99%e8%82%b2_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"34",
+categoryId:20,
+channel:"安全教育",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:53:47.058Z",
+publishedAt:"2026-12-09T05:53:47.058Z",
+updatedAt:"2026-12-09T05:53:47.058Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"安全教育题库补充",
+desc:"大学生安全教育题库补充：公共安全、国家安全、消防安全、法制安全等单选题汇总。",
+detail:"大学生安全教育题库补充：公共安全、国家安全、消防安全、法制安全等单选题汇总。",
+tags:["其他"],
+files:[{name:"安全教育_题库补充_匿名.xlsx", meta:"Excel · 0.05MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%ae%89%e5%85%a8%e6%95%99%e8%82%b2_%e9%a2%98%e5%ba%93%e8%a1%a5%e5%85%85_%e5%8c%bf%e5%90%8d.xlsx"}],
+reviews:[]
+},{
+id:"33",
+categoryId:20,
+channel:"安全教育",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T05:53:46.857Z",
+publishedAt:"2026-12-09T05:53:46.857Z",
+updatedAt:"2026-12-09T05:53:46.857Z",
+version:1,
+updateNote:"asen 微信批量上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"安全教育200道题库",
+desc:"大学生安全教育200道题库：国家安全等专题单选题，附答案。",
+detail:"大学生安全教育200道题库：国家安全等专题单选题，附答案。",
+tags:["其他"],
+files:[{name:"安全教育_200道题库_匿名.xlsx", meta:"Excel · 0.06MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e5%ae%89%e5%85%a8%e6%95%99%e8%82%b2_200%e9%81%93%e9%a2%98%e5%ba%93_%e5%8c%bf%e5%90%8d.xlsx"}],
+reviews:[]
+},{
+id:"32",
+categoryId:9,
+channel:"管理学",
+type:"重点笔记",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T02:37:45.404Z",
+publishedAt:"2026-12-09T02:37:45.404Z",
+updatedAt:"2026-12-09T03:11:01.669Z",
+version:2,
+updateNote:"镜像文件链接已核实可打开",
+chapter:"导论、公共组织、公共政策等基本知识点",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"公共管理学基本知识点",
+desc:"《公共管理学》基本知识点整理：行政管理与公共行政、公共管理等核心概念与章节要点，适合考前梳理背诵。",
+detail:"《公共管理学》基本知识点整理：行政管理与公共行政、公共管理等核心概念与章节要点，适合考前梳理背诵。",
+tags:["其他"],
+files:[{name:"管理学_公共管理学基本知识点_匿名.docx", meta:"Word · 0.27MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e7%ae%a1%e7%90%86%e5%ad%a6_%e5%85%ac%e5%85%b1%e7%ae%a1%e7%90%86%e5%ad%a6%e5%9f%ba%e6%9c%ac%e7%9f%a5%e8%af%86%e7%82%b9_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"31",
+categoryId:17,
+channel:"植物学1",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-09T01:58:10.365Z",
+publishedAt:"2026-12-09T01:58:10.365Z",
+updatedAt:"2026-12-09T02:10:13.286Z",
+version:2,
+updateNote:"asen 批准上架；下载链接已验证",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"植物学1复习资料与往年习题",
+desc:"《植物学1》复习资料与往年习题整理：名词解释、简答等题型要点，含种子休眠、胚轴、种子类型等核心概念，适合期末复习背诵。",
+detail:"《植物学1》复习资料与往年习题整理：名词解释、简答等题型要点，含种子休眠、胚轴、种子类型等核心概念，适合期末复习背诵。",
+tags:["其他"],
+files:[{name:"植物学1_复习资料与往年习题_匿名.docx", meta:"Word · 0.82MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%a4%8d%e7%89%a9%e5%ad%a61_%e5%a4%8d%e4%b9%a0%e8%b5%84%e6%96%99%e4%b8%8e%e5%be%80%e5%b9%b4%e4%b9%a0%e9%a2%98_%e5%8c%bf%e5%90%8d.docx"}],
+reviews:[]
+},{
+id:"26",
+categoryId:15,
+channel:"中国近现代史纲要",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T10:19:00.705Z",
+publishedAt:"2026-12-08T10:19:00.705Z",
+updatedAt:"2026-12-08T10:19:49.126Z",
+version:2,
+updateNote:"asen 微信上传，匿名上架；.doc 转 .docx",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"中国近现代史纲要试卷A（2023-2024）",
+desc:"南京农业大学《中国近现代史纲要》2023-2024学年第二学期A卷，含材料分析题与论述题。",
+detail:"南京农业大学《中国近现代史纲要》2023-2024学年第二学期A卷，含材料分析题与论述题。",
+tags:["其他"],
+files:[{name:"中国近现代史纲要_2024试卷A_匿名.docx", meta:"Word · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E4%B8%AD%E5%9B%BD%E8%BF%91%E7%8E%B0%E4%BB%A3%E5%8F%B2%E7%BA%B2%E8%A6%81_2024%E8%AF%95%E5%8D%B7A_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"25",
+categoryId:14,
+channel:"思想道德与法治",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T10:11:11.176Z",
+publishedAt:"2026-12-08T10:11:11.176Z",
+updatedAt:"2026-12-08T16:15:48.230Z",
+version:3,
+updateNote:"下载链接改小写编码，避开 CDN 缓存的旧 404",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"思想道德与法治期末试卷（2020-2021）",
+desc:"南京农业大学《思想道德与法治》2020-2021学年期末考试试卷。",
+detail:"南京农业大学《思想道德与法治》2020-2021学年期末考试试卷。",
+tags:["其他"],
+files:[{name:"思想道德与法治_2020-2021期末试卷_匿名.pdf", meta:"PDF · 0.41MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%80%9d%e6%83%b3%e9%81%93%e5%be%b7%e4%b8%8e%e6%b3%95%e6%b2%bb_2020-2021%e6%9c%9f%e6%9c%ab%e8%af%95%e5%8d%b7_%e5%8c%bf%e5%90%8d.pdf"}],
+reviews:[]
+},{
+id:"30",
+categoryId:4,
+channel:"测量学",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T16:01:10.500Z",
+publishedAt:"2026-12-08T16:01:10.500Z",
+updatedAt:"2026-12-08T16:08:32.726Z",
+version:2,
+updateNote:"镜像文件链接已核实可打开",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"测量学2023年期末试卷",
+desc:"南京农业大学《测量学》2023年期末考试真题（扫描版），共3页。",
+detail:"南京农业大学《测量学》2023年期末考试真题（扫描版），共3页。",
+tags:["其他"],
+files:[{name:"测量学_2023年期末试卷_匿名.pdf", meta:"PDF · 0.94MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E6%B5%8B%E9%87%8F%E5%AD%A6_2023%E5%B9%B4%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
+id:"18",
+categoryId:13,
+channel:"政治学基础",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T10:10:14.751Z",
+publishedAt:"2026-12-08T10:10:14.751Z",
+updatedAt:"2026-12-08T10:10:44.527Z",
+version:2,
+updateNote:"asen 微信上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"政治学基础课程复习大纲及考试题型（2023年6月）",
+desc:"《政治学基础》课程复习大纲（2023年6月）：政治的起源与发展、政治权力与合法性、国家与政体、政党制度等章节复习要点，含考试题型说明。",
+detail:"《政治学基础》课程复习大纲（2023年6月）：政治的起源与发展、政治权力与合法性、国家与政体、政党制度等章节复习要点，含考试题型说明。",
+tags:["其他"],
+files:[{name:"政治学基础_课程复习大纲及考试题型_匿名.docx", meta:"Word · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E6%94%BF%E6%B2%BB%E5%AD%A6%E5%9F%BA%E7%A1%80_%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E5%A4%A7%E7%BA%B2%E5%8F%8A%E8%80%83%E8%AF%95%E9%A2%98%E5%9E%8B_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"19",
+categoryId:13,
+channel:"政治学基础",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T10:10:19.499Z",
+publishedAt:"2026-12-08T10:10:19.499Z",
+updatedAt:"2026-12-08T10:10:44.458Z",
+version:2,
+updateNote:"asen 微信上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"政治学基础课程复习大纲及考试题型（2024年6月）",
+desc:"《政治学基础》课程复习大纲（2024年6月）：政治的起源与发展、政治权力与合法性、国家与政体、政党制度等章节复习要点，含考试题型说明。",
+detail:"《政治学基础》课程复习大纲（2024年6月）：政治的起源与发展、政治权力与合法性、国家与政体、政党制度等章节复习要点，含考试题型说明。",
+tags:["其他"],
+files:[{name:"政治学基础_课程复习大纲及考试题型2024_匿名.docx", meta:"Word · 0.01MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E6%94%BF%E6%B2%BB%E5%AD%A6%E5%9F%BA%E7%A1%80_%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E5%A4%A7%E7%BA%B2%E5%8F%8A%E8%80%83%E8%AF%95%E9%A2%98%E5%9E%8B2024_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"21",
+categoryId:14,
+channel:"思想道德与法治",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T10:10:19.637Z",
+publishedAt:"2026-12-08T10:10:19.637Z",
+updatedAt:"2026-12-08T10:10:44.405Z",
+version:2,
+updateNote:"asen 微信上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"思想道德与法治期末试卷（2017-2018）",
+desc:"南京农业大学《思想道德与法治》2017-2018学年期末考试试卷。",
+detail:"南京农业大学《思想道德与法治》2017-2018学年期末考试试卷。",
+tags:["其他"],
+files:[{name:"思想道德与法治_2017-2018期末试卷_匿名.pdf", meta:"PDF · 0.43MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E6%80%9D%E6%83%B3%E9%81%93%E5%BE%B7%E4%B8%8E%E6%B3%95%E6%B2%BB_2017-2018%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
+id:"23",
+categoryId:14,
+channel:"思想道德与法治",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T10:10:19.741Z",
+publishedAt:"2026-12-08T10:10:19.741Z",
+updatedAt:"2026-12-08T10:10:44.341Z",
+version:2,
+updateNote:"asen 微信上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"思想道德与法治期末试卷（2022-2023）",
+desc:"南京农业大学《思想道德与法治》2022-2023学年期末考试试卷。",
+detail:"南京农业大学《思想道德与法治》2022-2023学年期末考试试卷。",
+tags:["其他"],
+files:[{name:"思想道德与法治_2022-2023期末试卷_匿名.pdf", meta:"PDF · 0.39MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E6%80%9D%E6%83%B3%E9%81%93%E5%BE%B7%E4%B8%8E%E6%B3%95%E6%B2%BB_2022-2023%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
+id:"22",
+categoryId:14,
+channel:"思想道德与法治",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T10:10:19.689Z",
+publishedAt:"2026-12-08T10:10:19.689Z",
+updatedAt:"2026-12-08T10:10:44.280Z",
+version:2,
+updateNote:"asen 微信上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"思想道德与法治期末试卷（2019-2020）",
+desc:"南京农业大学《思想道德与法治》2019-2020学年期末考试试卷。",
+detail:"南京农业大学《思想道德与法治》2019-2020学年期末考试试卷。",
+tags:["其他"],
+files:[{name:"思想道德与法治_2019-2020期末试卷_匿名.pdf", meta:"PDF · 0.41MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E6%80%9D%E6%83%B3%E9%81%93%E5%BE%B7%E4%B8%8E%E6%B3%95%E6%B2%BB_2019-2020%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
+id:"20",
+categoryId:13,
+channel:"政治学基础",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T10:10:19.584Z",
+publishedAt:"2026-12-08T10:10:19.584Z",
+updatedAt:"2026-12-08T10:10:44.193Z",
+version:2,
+updateNote:"asen 微信上传，匿名上架",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"政治学基础复习提纲",
+desc:"《政治学基础》复习提纲：按章节梳理核心概念与复习要点，适合考前系统梳理与背诵。",
+detail:"《政治学基础》复习提纲：按章节梳理核心概念与复习要点，适合考前系统梳理与背诵。",
+tags:["其他"],
+files:[{name:"政治学基础_复习提纲_匿名.pdf", meta:"PDF · 0.64MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E6%94%BF%E6%B2%BB%E5%AD%A6%E5%9F%BA%E7%A1%80_%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
+id:"17",
+categoryId:12,
+channel:"经济学",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T02:32:13.169Z",
+publishedAt:"2026-12-08T02:32:13.169Z",
+updatedAt:"2026-12-08T02:35:31.509Z",
+version:3,
+updateNote:"文件迁至镜像站",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"西方经济学下册配套题库（考研真题精选＋章节题库）",
+desc:"马工程《西方经济学（下册）》（第2版）配套题库：考研真题精选（名词解释、简答、计算、论述）＋宏观章节题库，共 169 页。",
+detail:"马工程《西方经济学（下册）》（第2版）配套题库：考研真题精选（名词解释、简答、计算、论述）＋宏观章节题库，共 169 页。",
+tags:["其他"],
+files:[{name:"经济学_下册配套题库_匿名.pdf", meta:"PDF · 3.3MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E4%B8%8B%E5%86%8C%E9%85%8D%E5%A5%97%E9%A2%98%E5%BA%93_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
+id:"16",
+categoryId:12,
+channel:"经济学",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T02:32:10.354Z",
+publishedAt:"2026-12-08T02:32:10.354Z",
+updatedAt:"2026-12-08T02:35:28.551Z",
+version:3,
+updateNote:"文件迁至镜像站",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"西方经济学上册复习笔记与习题详解",
+desc:"马工程《西方经济学（上册）》（第2版）配套复习笔记、课后习题详解与考研真题详解，微观部分全覆盖，共 211 页。",
+detail:"马工程《西方经济学（上册）》（第2版）配套复习笔记、课后习题详解与考研真题详解，微观部分全覆盖，共 211 页。",
+tags:["其他"],
+files:[{name:"经济学_上册复习笔记与习题详解_匿名.pdf", meta:"PDF · 5.4MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E4%B8%8A%E5%86%8C%E5%A4%8D%E4%B9%A0%E7%AC%94%E8%AE%B0%E4%B8%8E%E4%B9%A0%E9%A2%98%E8%AF%A6%E8%A7%A3_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
+id:"15",
+categoryId:12,
+channel:"经济学",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T02:32:06.747Z",
+publishedAt:"2026-12-08T02:32:06.747Z",
+updatedAt:"2026-12-08T02:35:24.763Z",
+version:3,
+updateNote:"文件迁至镜像站",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"经济学原理A卷真题（2023-2024）",
+desc:"南京农业大学《经济学原理》期末考试真题 A 卷（2023~2024 学年第二学期，公共管理学院 2023 级，课程号 ScPM2003，必修 4 学分），共 6 页。",
+detail:"南京农业大学《经济学原理》期末考试真题 A 卷（2023~2024 学年第二学期，公共管理学院 2023 级，课程号 ScPM2003，必修 4 学分），共 6 页。",
+tags:["其他"],
+files:[{name:"经济学_经济学原理A卷2023-2024_匿名.pdf", meta:"PDF · 0.21MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%8E%9F%E7%90%86A%E5%8D%B72023-2024_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
+id:"14",
+categoryId:12,
+channel:"经济学",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T02:32:00.227Z",
+publishedAt:"2026-12-08T02:32:00.227Z",
+updatedAt:"2026-12-08T02:35:21.439Z",
+version:3,
+updateNote:"文件迁至镜像站",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"经济学原理名词解释专题",
+desc:"《经济学原理》名词解释专题整理，涵盖绪论、微观与宏观各章核心名词解释，适合考前速记。",
+detail:"《经济学原理》名词解释专题整理，涵盖绪论、微观与宏观各章核心名词解释，适合考前速记。",
+tags:["其他"],
+files:[{name:"经济学_经济学原理名词解释专题_匿名.docx", meta:"Word · 0.03MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%8E%9F%E7%90%86%E5%90%8D%E8%AF%8D%E8%A7%A3%E9%87%8A%E4%B8%93%E9%A2%98_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"13",
+categoryId:12,
+channel:"经济学",
+type:"重点笔记",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T02:31:56.619Z",
+publishedAt:"2026-12-08T02:31:56.619Z",
+updatedAt:"2026-12-08T02:35:16.983Z",
+version:3,
+updateNote:"文件迁至镜像站",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"经济学原理重点笔记",
+desc:"经济学原理详细重点笔记，涵盖经济学发展史、稀缺性与机会成本、需求供给均衡等核心内容，图文并茂。",
+detail:"经济学原理详细重点笔记，涵盖经济学发展史、稀缺性与机会成本、需求供给均衡等核心内容，图文并茂。",
+tags:["其他"],
+files:[{name:"经济学_经济学原理重点笔记_匿名.docx", meta:"Word · 7.7MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%8E%9F%E7%90%86%E9%87%8D%E7%82%B9%E7%AC%94%E8%AE%B0_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"12",
+categoryId:12,
+channel:"经济学",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-08T02:31:53.585Z",
+publishedAt:"2026-12-08T02:31:53.585Z",
+updatedAt:"2026-12-08T02:35:13.852Z",
+version:3,
+updateNote:"文件迁至镜像站",
+chapter:"",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"经济学原理复习提纲（课程笔记）",
+desc:"南京农业大学《经济学原理》课程笔记及复习提纲（公共管理学院本科一年级，必修闭卷，4学分），含绪论、供求理论、弹性理论等章节要点。",
+detail:"南京农业大学《经济学原理》课程笔记及复习提纲（公共管理学院本科一年级，必修闭卷，4学分），含绪论、供求理论、弹性理论等章节要点。",
+tags:["其他"],
+files:[{name:"经济学_经济学原理复习提纲_匿名.docx", meta:"Word · 0.05MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%8E%9F%E7%90%86%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"10",
+categoryId:10,
+channel:"南农有关信息",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-07T15:43:20.436Z",
+publishedAt:"2026-12-07T15:43:20.436Z",
+updatedAt:"2026-12-07T15:43:20.436Z",
+version:1,
+updateNote:"asen 上传，匿名上架",
+chapter:"体育成绩核算权重与体质测试评分表",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"南农体育成绩核算细则",
+desc:"南京农业大学体育成绩核算细则：成绩权重构成、心肺耐力与体质测试换算、各单项评分表（BMI、肺活量、50米、立定跳远、1000/800米等），查分对表用。",
+detail:"南京农业大学体育成绩核算细则：成绩权重构成、心肺耐力与体质测试换算、各单项评分表（BMI、肺活量、50米、立定跳远、1000/800米等），查分对表用。",
+tags:["其他"],
+files:[{name:"南农_体育成绩核算细则_匿名.pdf", meta:"PDF · 0.1MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E5%8D%97%E5%86%9C_%E4%BD%93%E8%82%B2%E6%88%90%E7%BB%A9%E6%A0%B8%E7%AE%97%E7%BB%86%E5%88%99_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},{
+id:"9",
+categoryId:10,
+channel:"南农有关信息",
+type:"其他",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-07T15:43:17.269Z",
+publishedAt:"2026-12-07T15:43:17.269Z",
+updatedAt:"2026-12-07T15:43:17.269Z",
+version:1,
+updateNote:"asen 上传，匿名上架",
+chapter:"实习报告格式模板",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"南农实习报告模板",
+desc:"南京农业大学实习报告模板（教务处制）：封面、自我鉴定、实习单位与指导教师考核意见等标准格式，下载后按格式填写即可。",
+detail:"南京农业大学实习报告模板（教务处制）：封面、自我鉴定、实习单位与指导教师考核意见等标准格式，下载后按格式填写即可。",
+tags:["其他"],
+files:[{name:"南农_实习报告模板_匿名.docx", meta:"Word · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E5%8D%97%E5%86%9C_%E5%AE%9E%E4%B9%A0%E6%8A%A5%E5%91%8A%E6%A8%A1%E6%9D%BF_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"8",
+categoryId:9,
+channel:"管理学",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-07T15:17:55.668Z",
+publishedAt:"2026-12-07T15:17:55.668Z",
+updatedAt:"2026-12-07T15:17:55.668Z",
+version:1,
+updateNote:"asen 上传，匿名上架",
+chapter:"决策树、收益矩阵、网络图与关键路线",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"管理学计算专题（决策树与网络图）",
+desc:"管理学计算专题：不确定性决策方法（乐观、悲观、等概率、最小后悔准则）、决策树绘制、网络图与关键路线计算，含例题与图示。",
+detail:"管理学计算专题：不确定性决策方法（乐观、悲观、等概率、最小后悔准则）、决策树绘制、网络图与关键路线计算，含例题与图示。",
+tags:["其他"],
+files:[{name:"管理学_计算专题决策树与网络图_匿名.docx", meta:"Word · 1.4MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%AE%A1%E7%90%86%E5%AD%A6_%E8%AE%A1%E7%AE%97%E4%B8%93%E9%A2%98%E5%86%B3%E7%AD%96%E6%A0%91%E4%B8%8E%E7%BD%91%E7%BB%9C%E5%9B%BE_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"7",
+categoryId:9,
+channel:"管理学",
+type:"重点笔记",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-07T15:17:51.931Z",
+publishedAt:"2026-12-07T15:17:51.931Z",
+updatedAt:"2026-12-07T15:17:48.264Z",
+version:1,
+updateNote:"asen 上传，匿名上架",
+chapter:"决策与决策过程、领导、激励、沟通",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"管理学简答题整理（决策·领导·激励·沟通）",
+desc:"管理学简答题整理：决策的概念与过程、领导、激励理论、沟通等章节的问答要点，适合简答与论述题复习。",
+detail:"管理学简答题整理：决策的概念与过程、领导、激励理论、沟通等章节的问答要点，适合简答与论述题复习。",
+tags:["其他"],
+files:[{name:"管理学_简答题整理决策领导激励沟通_匿名.docx", meta:"Word · 0.03MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%AE%A1%E7%90%86%E5%AD%A6_%E7%AE%80%E7%AD%94%E9%A2%98%E6%95%B4%E7%90%86%E5%86%B3%E7%AD%96%E9%A2%86%E5%AF%BC%E6%BF%80%E5%8A%B1%E6%B2%9F%E9%80%9A_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"6",
+categoryId:9,
+channel:"管理学",
+type:"重点笔记",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-07T15:17:48.264Z",
+publishedAt:"2026-12-07T15:17:48.264Z",
+updatedAt:"2026-12-07T15:17:48.264Z",
+version:1,
+updateNote:"asen 上传，匿名上架",
+chapter:"绪论、第一章 管理导论",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"管理学重点笔记（绪论与管理导论）",
+desc:"管理学绪论与管理导论重点笔记：管理学研究体系、管理职能、管理的本质与目的、研究方法等核心要点整理。",
+detail:"管理学绪论与管理导论重点笔记：管理学研究体系、管理职能、管理的本质与目的、研究方法等核心要点整理。",
+tags:["其他"],
+files:[{name:"管理学_重点笔记绪论与管理导论_匿名.docx", meta:"Word · 0.03MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%AE%A1%E7%90%86%E5%AD%A6_%E9%87%8D%E7%82%B9%E7%AC%94%E8%AE%B0%E7%BB%AA%E8%AE%BA%E4%B8%8E%E7%AE%A1%E7%90%86%E5%AF%BC%E8%AE%BA_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"5",
+categoryId:9,
+channel:"管理学",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-07T15:17:44.000Z",
+publishedAt:"2026-12-07T15:17:44.000Z",
+updatedAt:"2026-12-07T15:17:44.000Z",
+version:1,
+updateNote:"asen 上传，匿名上架",
+chapter:"绪论、管理思想发展等章节练习",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"管理学章节练习题（含答案）",
+desc:"管理学章节练习题汇总：单选题等题型，附参考答案与解析，适合按章节自测巩固。",
+detail:"管理学章节练习题汇总：单选题等题型，附参考答案与解析，适合按章节自测巩固。",
+tags:["其他"],
+files:[{name:"管理学_章节练习题含答案_匿名.docx", meta:"Word · 1.8MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%AE%A1%E7%90%86%E5%AD%A6_%E7%AB%A0%E8%8A%82%E7%BB%83%E4%B9%A0%E9%A2%98%E5%90%AB%E7%AD%94%E6%A1%88_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"4",
+categoryId:9,
+channel:"管理学",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-07T15:17:40.587Z",
+publishedAt:"2026-12-07T15:17:40.587Z",
+updatedAt:"2026-12-07T15:17:40.587Z",
+version:1,
+updateNote:"asen 上传，匿名上架",
+chapter:"管理与管理学、管理思想、决策、组织、领导、控制等全册要点",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"管理学知识点整理（全册）",
+desc:"管理学全册知识点整理：按章节归纳核心概念与要点（管理职能、管理者角色与技能、决策、组织、领导、控制等），适合考前系统梳理与背诵。",
+detail:"管理学全册知识点整理：按章节归纳核心概念与要点（管理职能、管理者角色与技能、决策、组织、领导、控制等），适合考前系统梳理与背诵。",
+tags:["其他"],
+files:[{name:"管理学_知识点整理_匿名.docx", meta:"Word · 0.1MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E7%AE%A1%E7%90%86%E5%AD%A6_%E7%9F%A5%E8%AF%86%E7%82%B9%E6%95%B4%E7%90%86_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},{
+id:"3",
+categoryId:5,
+channel:"土地经济学",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-07T13:07:09.799Z",
+publishedAt:"2026-12-07T13:07:09.799Z",
+updatedAt:"2026-12-07T13:41:31.384Z",
+version:2,
+updateNote:"文件迁至镜像站，国内可正常下载",
+chapter:"导论、人地关系、土地市场、地租理论等",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"土地经济学复习提纲（课程笔记）",
+desc:"南京农业大学土地经济学课程笔记及复习提纲（2025–2026学年第一学期，闭卷）。按考点整理，重点考点带星标，含地租计量例题。适合考前系统复习。",
+detail:"南京农业大学土地经济学课程笔记及复习提纲（2025–2026学年第一学期，闭卷）。按考点整理，重点考点带星标，含地租计量例题。适合考前系统复习。",
+tags:["其他"],
+files:[{name:"土地经济学_复习提纲_匿名.docx", meta:"Word · 2.4MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E5%9C%9F%E5%9C%B0%E7%BB%8F%E6%B5%8E%E5%AD%A6_%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+}];
+
+var state = {channel:"全部", type:"全部类型", view:"feed", q:"", sort:"essence"};
+var favorites = loadFavorites();
+
+/* 评价存储（Supabase）：按资料 id 区分，page_id = post-<资料id> */
+var SUPABASE_COMMENTS_URL = "https://qlneztwmdxvqpeshrkzp.supabase.co/rest/v1/comments";
+var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFsbmV6dHdtZHh2cXBlc2hya3pwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTE2NjEsImV4cCI6MjExMjIyNzY2MX0.DGyzBioi6IznQDDKQOpiaP65blZEGtWWyPR6EWtAeNE";
+var reviewsCache = {};
+var currentDetailId = null;
+function reviewState(p){
+if(!reviewsCache[p.id]) reviewsCache[p.id] = {items:null, loading:false, error:false, promise:null};
+return reviewsCache[p.id];
+}
+function normalizeReview(r){
+var rating = Number(r.rating != null? r.rating: r.stars);
+if(!isFinite(rating)) rating = 5;
+return {
+name: r.nick || r.name || "匿名",
+stars: Math.max(1, Math.min(5, Math.round(rating))),
+text: r.content || r.text || "",
+date: r.created_at || r.date || "",
+example: !!r.example
+};
+}
+function supabaseHeaders(extra){
+var headers = {
+"apikey": SUPABASE_ANON_KEY,
+"Authorization": "Bearer " + SUPABASE_ANON_KEY
+};
+if(extra) Object.keys(extra).forEach(function(k){ headers[k] = extra[k];});
+return headers;
+}
+function fetchWithTimeout(url, options){
+var timer = null;
+if(window.AbortController){
+var controller = new AbortController();
+options.signal = controller.signal;
+timer = setTimeout(function(){ controller.abort();}, 20000);
+}
+return fetch(url, options).then(function(res){
+if(timer) clearTimeout(timer);
+return res;
+}, function(err){
+if(timer) clearTimeout(timer);
+throw err;
+});
+}
+function fetchReviews(p){
+var st = reviewState(p);
+if(st.loading && st.promise) return st.promise;
+st.loading = true;
+var url = SUPABASE_COMMENTS_URL + "?page_id=eq.post-" + encodeURIComponent(p.id)
++ "&select=*&order=created_at.desc";
+st.promise = fetchWithTimeout(url, {headers: supabaseHeaders()})
+.then(function(res){
+if(!res.ok) throw new Error("comments load failed: " + res.status);
+return res.json();
+})
+.then(function(rows){
+st.items = (Array.isArray(rows)? rows: []).map(normalizeReview);
+st.error = false;
+})
+.catch(function(){
+st.error = true;
+})
+.then(function(){
+st.loading = false;
+st.promise = null;
+render();
+refreshReviewSection(p);
+});
+return st.promise;
+}
+
+function loadFavorites(){
+try{
+var raw = window.localStorage.getItem("stk-favorites-v1");
+var arr = raw? JSON.parse(raw): [];
+var obj = {};
+if(Array.isArray(arr)) arr.forEach(function(id){ obj[id] = true;});
+return obj;
+}catch(e){ return {};}
+}
+function saveFavorites(){
+try{
+window.localStorage.setItem("stk-favorites-v1",
+JSON.stringify(Object.keys(favorites).filter(function(id){ return favorites[id];})));
+}catch(e){}
+}
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function channelMeta(name){
+for(var i=0;i<CHANNELS.length;i++) if(CHANNELS[i].name===name) return CHANNELS[i];
+return {name:name, color:"var(--other)", cls:"b-other"};
+}
+function postChannels(p){
+var arr = [];
+if(p.channel) arr.push(p.channel);
+var sec = p.secondaryChannel || p.subChannel || p.secondary || p.channel2 || p["副科目"] || "";
+if(sec && arr.indexOf(sec) < 0) arr.push(sec);
+if(Array.isArray(p.channels)) p.channels.forEach(function(c){
+if(c && arr.indexOf(c) < 0) arr.push(c);});
+return arr;
+}
+function postType(p){ return p.type || p.categoryType || "其他";}
+function postDateRaw(p){
+return p.updatedAt || p.updateTime || p.updated || p.time || p.date || p.createdAt || "";
+}
+function dateValue(p){
+var raw = postDateRaw(p);
+if(!raw) return 0;
+var t = Date.parse(String(raw).replace(/\//g,"-"));
+return isNaN(t)? 0: t;
+}
+function formatDate(p){
+var raw = postDateRaw(p);
+if(!raw) return p.example? "示例": "暂无";
+var m = String(raw).match(/\d{4}-\d{2}-\d{2}/);
+if(m) return m[0];
+var t = Date.parse(String(raw).replace(/\//g,"-"));
+if(!isNaN(t)) return new Date(t).toISOString().slice(0,10);
+return String(raw);
+}
+function versionLabel(p){
+var v = String(p.version || "v1");
+return /^\d/.test(v)? "v" + v: v;
+}
+function updateNote(p){ return p.updateNote || p.latestUpdate || p.update_note || "";}
+function yearTerm(p){ return p.yearTerm || p.semester || p.term || p["年份学期"] || "";}
+function chapter(p){ return p.chapter || p.topic || p.section || p["章节专题"] || "";}
+function verifyStatus(p){ return p.verifyStatus || p.verification || p["核实状态"] || "";}
+function approvedReviews(p){
+var st = reviewsCache[p.id];
+if(st && st.items) return st.items;
+return (p.reviews || []).filter(function(r){
+return r && r.approved!== false &&
+(!r.status || r.status === "approved" || r.status === "已通过");
+}).map(normalizeReview);
+}
+function avgRating(p){
+var rs = approvedReviews(p);
+if(!rs.length) return null;
+var sum = 0;
+rs.forEach(function(r){ sum += Number(r.stars) || 0;});
+return sum / rs.length;
+}
+function ratingText(p){
+var avg = avgRating(p);
+if(avg === null) return "";
+var n = approvedReviews(p).length;
+return "★ " + avg.toFixed(1) + "（" + n + " 条评价" + (p.example? "·示例": "") + "）";
+}
+/* 星级汇总：单份资料传 [p]，一个科目传该科目全部资料（按评价条数加权平均） */
+function ratingSummary(posts){
+var sum = 0, n = 0, pending = false;
+posts.forEach(function(p){
+approvedReviews(p).forEach(function(r){ sum += Number(r.stars) || 0; n++;});
+var st = reviewsCache[p.id];
+if(!st || (!st.items && !st.error)) pending = true;
+});
+return {avg: n? sum / n: null, n: n, pending: pending};
+}
+function starString(avg){
+var full = avg === null? 0: Math.max(0, Math.min(5, Math.round(avg)));
+var s = "";
+for(var i = 1; i <= 5; i++) s += i <= full? "★": "☆";
+return s;
+}
+/* 星星+分数与条数各成一段，窄屏换行时不拆词 */
+function ratingSummaryInner(sum, example){
+if(sum.n) return '<span class="rstars">' + starString(sum.avg) + " "
++ sum.avg.toFixed(1) + '</span> <span class="rcount">（' + sum.n
++ " 条评价" + (example? "·示例": "") + "）</span>";
+return '<span class="rstars">☆☆☆☆☆</span> <span class="rcount">'
++ (sum.pending? "评价加载中…": "暂无评价") + "</span>";
+}
+function ratingSummaryHtml(sum, cls, example, dataAttr){
+return '<span class="' + cls + (sum.n? "": " none") + '"'
++ (dataAttr? " " + dataAttr: "") + '>'
++ ratingSummaryInner(sum, example) + '</span>';
+}
+function ratingAriaText(sum){
+if(sum.n) return "平均 " + sum.avg.toFixed(1) + " 星，" + sum.n + " 条评价";
+return sum.pending? "评价加载中": "暂无评价";
+}
+/* 评价数据陆续加载回来后，刷新科目卡与最近收录上的星级（不用点进详情） */
+function updateHomeRatings(){
+Array.prototype.forEach.call(
+document.querySelectorAll("[data-subject-rating]"), function(el){
+var name = el.getAttribute("data-subject-rating");
+var sum = ratingSummary(POSTS.filter(function(p){
+return !p.example && postChannels(p).indexOf(name) >= 0;}));
+el.innerHTML = ratingSummaryInner(sum);
+el.className = "srating" + (sum.n? "": " none");
+if(el.parentNode) el.parentNode.setAttribute("aria-label",
+"查看" + name + "的资料，" + ratingAriaText(sum));
+});
+Array.prototype.forEach.call(
+document.querySelectorAll("[data-recent-rating]"), function(el){
+var id = el.getAttribute("data-recent-rating");
+var post = null;
+POSTS.forEach(function(p){ if(p.id === id) post = p;});
+if(!post) return;
+var sum = ratingSummary([post]);
+el.innerHTML = ratingSummaryInner(sum, post.example);
+el.className = "rrating" + (sum.n? "": " none");
+});
+renderLeaderboard();
+}
+/* ---- 总站榜单 · 前十名：点击量 / 下载量 / 评价量 / 星级 各取前 10 ----
+点击与下载没有现成的统计表，借用评价表存统计行：page_id = stat-click-<资料id> /
+stat-download-<资料id>，昵称「系统统计」，不进任何资料的评价列表（评价按
+page_id = post-<资料id> 精确查询）。同一会话对同一份资料只计一次。 */
+var statCounts = {click:{}, download:{}};
+var statState = "loading";
+function statCount(kind, id){ return statCounts[kind][id] || 0;}
+function recordStat(kind, id){
+var key = "stk-stat-" + kind + "-" + id;
+try{
+if(window.sessionStorage.getItem(key) === "1") return;
+window.sessionStorage.setItem(key, "1");
+}catch(e){}
+statCounts[kind][id] = statCount(kind, id) + 1;
+renderLeaderboard();
+fetchWithTimeout(SUPABASE_COMMENTS_URL, {
+method: "POST",
+headers: supabaseHeaders({
+"Content-Type": "application/json",
+"Prefer": "return=minimal"
+}),
+body: JSON.stringify({
+page_id: "stat-" + kind + "-" + id,
+nick: "系统统计",
+rating: 5,
+content: kind
+})
+}).then(function(res){
+if(!res.ok) throw new Error("stat record failed: " + res.status);
+}).catch(function(){
+statCounts[kind][id] = Math.max(0, statCount(kind, id) - 1);
+try{ window.sessionStorage.removeItem(key);}catch(e){}
+renderLeaderboard();
+});
+}
+function loadStats(){
+var url = SUPABASE_COMMENTS_URL
++ "?select=page_id&page_id=like.stat-*&limit=10000";
+fetchWithTimeout(url, {headers: supabaseHeaders()})
+.then(function(res){
+if(!res.ok) throw new Error("stats load failed: " + res.status);
+return res.json();
+})
+.then(function(rows){
+var known = {};
+POSTS.forEach(function(p){ known[p.id] = true;});
+var loaded = {click:{}, download:{}};
+(Array.isArray(rows)? rows: []).forEach(function(row){
+var m = String(row.page_id || "").match(/^stat-(click|download)-(.+)$/);
+if(m && known[m[2]]) loaded[m[1]][m[2]] = (loaded[m[1]][m[2]] || 0) + 1;
+});
+["click","download"].forEach(function(kind){
+Object.keys(loaded[kind]).forEach(function(id){
+statCounts[kind][id] = Math.max(statCount(kind, id), loaded[kind][id]);
+});
+});
+statState = "ready";
+})
+.catch(function(){ statState = "error";})
+.then(function(){ renderLeaderboard();});
+}
+function boardIcon(kind){
+var paths = {
+click: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+reviews: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+stars: '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/>'
+};
+return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
++ paths[kind] + '</svg>';
+}
+function renderLeaderboard(){
+var grid = document.getElementById("boardGrid");
+if(!grid) return;
+var entries = POSTS.filter(function(p){ return!p.example;}).map(function(p){
+var sum = ratingSummary([p]);
+return {p:p, click:statCount("click", p.id),
+download:statCount("download", p.id),
+reviews:sum.n, avg:sum.avg, pending:sum.pending};
+});
+var reviewsPending = entries.some(function(e){ return e.pending;});
+function top10(score, tieScore){
+return entries.filter(function(e){ return score(e) > 0;})
+.slice().sort(function(a, b){
+var d = score(b) - score(a);
+if(d) return d;
+d = tieScore(b) - tieScore(a);
+if(d) return d;
+return String(a.p.title || "").localeCompare(String(b.p.title || ""), "zh-Hans-CN");
+}).slice(0, 10);
+}
+function statEmpty(kind){
+if(statState === "loading") return "统计加载中…";
+if(statState === "error") return "统计加载失败，稍后再试";
+return kind === "click"
+? "暂无记录，等第一份资料被点开"
+: "暂无记录，等第一份资料被下载";
+}
+function reviewEmpty(){
+return reviewsPending? "评价加载中…": "暂无评价";
+}
+var cards = [
+{kind:"click", label:"点击量前十",
+sub:"打开详情次数最多",
+list: top10(function(e){ return e.click;}, function(e){ return e.download;}),
+value: function(e){ return e.click + " 次";},
+empty: statEmpty("click")},
+{kind:"download", label:"下载量前十",
+sub:"点开 / 下载文件次数最多",
+list: top10(function(e){ return e.download;}, function(e){ return e.click;}),
+value: function(e){ return e.download + " 次";},
+empty: statEmpty("download")},
+{kind:"reviews", label:"评价量前十",
+sub:"收到评价条数最多",
+list: top10(function(e){ return e.reviews;},
+function(e){ return e.avg === null? 0: e.avg;}),
+value: function(e){ return e.reviews + " 条";},
+empty: reviewEmpty()},
+{kind:"stars", label:"星级前十",
+sub:"平均星级最高，同星看评价数",
+list: top10(function(e){ return e.avg === null? 0: e.avg;},
+function(e){ return e.reviews;}),
+value: function(e){ return starString(e.avg) + " " + e.avg.toFixed(1);},
+valueCls: " stars-value",
+empty: reviewEmpty()}
+];
+grid.innerHTML = cards.map(function(card){
+var head = '<span class="blabel">' + boardIcon(card.kind)
++ esc(card.label) + '</span>'
++ '<span class="bsub">' + esc(card.sub) + '</span>';
+if(!card.list.length){
+return '<div class="board-panel">' + head
++ '<span class="bempty">' + esc(card.empty) + '</span></div>';
+}
+var rows = card.list.map(function(e, idx){
+var p = e.p;
+var meta = (postChannels(p)[0] || "") + " · " + postType(p);
+if(card.kind === "stars") meta += " · " + e.reviews + " 条评价";
+if(card.kind === "reviews" && e.avg !== null)
+meta += " · 平均 " + e.avg.toFixed(1) + " 星";
+if(card.kind === "click" && e.download) meta += " · 下载 " + e.download + " 次";
+if(card.kind === "download" && e.click) meta += " · 点击 " + e.click + " 次";
+var rank = idx + 1;
+return '<li><button type="button" class="board-row" data-board-post="'
++ esc(p.id) + '" aria-label="第 ' + rank + " 名：" + esc(p.title)
++ "，" + esc(card.label) + " " + esc(card.value(e)) + '">'
++ '<span class="rank' + (rank <= 3? " r" + rank: "") + '" aria-hidden="true">' + rank + '</span>'
++ '<span class="bmain"><span class="btitle">' + esc(p.title) + '</span>'
++ '<span class="bmeta">' + esc(meta) + '</span></span>'
++ '<span class="bvalue' + (card.valueCls || "") + '">'
++ esc(card.value(e)) + '</span></button></li>';
+}).join("");
+return '<div class="board-panel">' + head
++ '<ol class="board-list">' + rows + '</ol></div>';
+}).join("");
+Array.prototype.forEach.call(
+grid.querySelectorAll("[data-board-post]"), function(btn){
+btn.addEventListener("click", function(){
+openDetail(btn.getAttribute("data-board-post"));});
+});
+}
+function fileLinkOf(p, f){
+var link = f.link || f.url || f.href || f.fileLink || "";
+if(!link && p.fileLink && (p.files || []).length === 1) link = p.fileLink;
+return link;
+}
+function backupLinkOf(link){
+var prefix = "https://azh-digi.github.io/small-town-kid/files/";
+if(!link || link.indexOf(prefix)!== 0) return "";
+var fileName = link.slice(prefix.length);
+if(!fileName) return "";
+return "https://raw.githubusercontent.com/azh-digi/small-town-kid/refs/heads/main/files/" + fileName;
+}
+function fileExt(name){
+var parts = String(name || "").split(".");
+return parts.length > 1? parts.pop().toLowerCase(): "";
+}
+function isPreviewable(name){
+return ["pdf","png","jpg","jpeg","gif","webp","svg","bmp"].indexOf(fileExt(name)) >= 0;
+}
+
+function badgesHtml(p, includeVerify){
+var badges = "";
+if(p.pinned) badges += '<span class="badge b-pin">精华 · 置顶</span>';
+if(p.example) badges += '<span class="badge b-example">示例 · 可删除</span>';
+postChannels(p).forEach(function(name){
+badges += '<span class="badge '+channelMeta(name).cls+'">'+esc(name)+'</span>';
+});
+badges += '<span class="badge b-type">'+esc(postType(p))+'</span>';
+if(includeVerify && verifyStatus(p)){
+var vs = verifyStatus(p);
+badges += '<span class="badge '+((vs === "已修订" || vs === "正常")? "b-verified": "b-verify")+'">'+esc(vs)+'</span>';
+}
+return badges;
+}
+function fileChipHtml(p, f, prominent){
+var ext = (fileExt(f.name) || "文件").toUpperCase().slice(0,4);
+var link = fileLinkOf(p, f);
+var preview = isPreviewable(f.name);
+var online = fileExt(f.name) === "html" || fileExt(f.name) === "htm";
+var meta = f.meta || (ext + (f.size? " · " + f.size: ""));
+var inner = '<span class="fileicon">'+esc(ext)+'</span>'
++ '<span class="fmain"><span class="fname">'+esc(f.name)+'</span><br>'
++ '<span class="fmeta">'+esc(meta);
+if(link){
+if(online){
+/* HTML 互动页：点开直接在线使用，不是下载文件，也不给备用下载 */
+inner += '</span></span>'
++ '<span class="fileact">打开做题</span>';
+return '<a class="filechip file-link'+(prominent? " prominent": "")+'" href="'+esc(link)
++ '" target="_blank" rel="noopener noreferrer" aria-label="打开互动题库 '
++ esc(f.name) + '（在线做题，不是下载文件）">' + inner + '</a>';
+}
+var backup = backupLinkOf(link);
+if(backup){
+inner += '</span></span><span class="file-actions">'
++ '<a class="fileact file-link" data-download-post="'+esc(p.id)+'" href="'+esc(link)
++ '" target="_blank" rel="noopener noreferrer"'
++ (preview? "": ' download') + ' aria-label="'
++ (preview? "预览文件 ": "下载文件 ") + esc(f.name) + '">'
++ (preview? "预览": "下载文件") + '</a>'
++ '<a class="fileact backup" data-download-post="'+esc(p.id)+'" href="'+esc(backup)
++ '" target="_blank" rel="noopener noreferrer" download aria-label="备用下载文件 '
++ esc(f.name) + '">备用下载（慢了点这个）</a></span>';
+return '<div class="filechip has-backup'+(prominent? " prominent": "")+'">'
++ inner + '</div>';
+}
+inner += '</span></span>'
++ '<span class="fileact">'+(preview? "预览": "下载文件")+'</span>';
+return '<a class="filechip file-link'+(prominent? " prominent": "")+'" data-download-post="'+esc(p.id)+'" href="'+esc(link)
++ '" target="_blank" rel="noopener noreferrer"'
++ (preview? "": ' download') + ' aria-label="'
++ (preview? "预览文件 ": "下载文件 ") + esc(f.name) + '">' + inner + '</a>';
+}
+inner += " · " + (p.example
+? "示例占位，正式上架后可点开预览 / 下载"
+: "文件待补充，联系 asen 补上链接")
++ '</span></span><span class="fileact pending">文件待补充</span>';
+return '<div class="filechip'+(prominent? " prominent": "")+'">' + inner + '</div>';
+}
+function filesHtml(p, prominent){
+var files = p.files || [];
+if(!files.length){
+return '<div class="filechip'+(prominent? " prominent": "")+'">'
++ '<span class="fileicon">文件</span><span class="fmain">'
++ '<span class="fname">文件待补充</span><br>'
++ '<span class="fmeta">这份资料的文件链接还没补上，联系 asen。</span></span>'
++ '<span class="fileact pending">文件待补充</span></div>';
+}
+return files.map(function(f){ return fileChipHtml(p, f, prominent);}).join("");
+}
+function fixMailto(p){
+return "mailto:digiasen0514@163.com";
+}
+
+/* ---- 搜索：关键词 + 别名 + 连续中文容错 ---- */
+function compact(s){
+return String(s).toLowerCase().replace(/[\s｜|·、，。：:；;（）()\[\]#_\-]/g,"");
+}
+function isSubsequence(token, text){
+var i = 0;
+for(var j = 0; j < text.length && i < token.length; j++){
+if(text[j] === token[i]) i++;
+}
+return i === token.length;
+}
+function queryTokens(){
+return state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+}
+function matchQuery(p){
+var tokens = queryTokens();
+if(!tokens.length) return true;
+var channels = postChannels(p);
+var aliasText = channels.map(function(c){
+return (ALIASES[c] || []).join(" ");}).join(" ");
+var hay = [p.title, p.desc, p.detail, channels.join(" "), aliasText,
+postType(p), p.sharer, (p.tags || []).join(" "),
+(p.files || []).map(function(f){ return f.name;}).join(" "),
+yearTerm(p), chapter(p), p.source, updateNote(p), verifyStatus(p), versionLabel(p), (p.files||[]).map(function(f){return f.meta||'';}).join(' '),
+approvedReviews(p).map(function(r){ return r.name + " " + r.text;}).join(" ")
+].join(" ").toLowerCase();
+var titleTags = compact([p.title, (p.tags || []).join(""),
+channels.join(""), postType(p)].join(""));
+return tokens.every(function(tok){
+if(hay.indexOf(tok) >= 0) return true;
+if(/[\u4e00-\u9fff]/.test(tok) && tok.length >= 2){
+return isSubsequence(compact(tok), titleTags);
+}
+return false;
+});
+}
+function highlightTokens(){
+var out = [];
+queryTokens().forEach(function(tok){
+out.push(tok);
+Object.keys(ALIASES).forEach(function(channel){
+if(ALIASES[channel].some(function(a){ return a.toLowerCase() === tok;})){
+out.push(channel.toLowerCase());
+}
+});
+});
+return out.sort(function(a,b){ return b.length - a.length;});
+}
+function hl(text){
+text = String(text == null? "": text);
+var tokens = highlightTokens();
+if(!tokens.length) return esc(text);
+var lower = text.toLowerCase();
+var exact = tokens.filter(function(t){ return lower.indexOf(t) >= 0;});
+if(exact.length){
+var pattern = exact.map(function(t){
+return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}).join("|");
+return esc(text).replace(new RegExp("(" + pattern + ")","gi"), "<mark>$1</mark>");
+}
+var tok = tokens.filter(function(t){
+return /[\u4e00-\u9fff]/.test(t) && t.length >= 2;})[0];
+if(tok && isSubsequence(compact(tok), compact(text))){
+var need = compact(tok), idx = 0, out = "";
+for(var i = 0; i < text.length; i++){
+if(idx < need.length && text[i].toLowerCase() === need[idx]){
+out += "<mark>" + esc(text[i]) + "</mark>"; idx++;
+} else out += esc(text[i]);
+}
+return out;
+}
+return esc(text);
+}
+
+/* ---- 排序：精华优先（置顶在前）/ 最新上架 / 评分最高 ---- */
+function sortPosts(list, mode){
+mode = mode || state.sort;
+return list.slice().sort(function(a,b){
+var pin = (b.pinned? 1: 0) - (a.pinned? 1: 0);
+var date = dateValue(b) - dateValue(a);
+if(mode === "latest") return date || pin;
+if(mode === "rating"){
+var ra = avgRating(a), rb = avgRating(b);
+var diff = (rb === null? -1: rb) - (ra === null? -1: ra);
+return diff || pin || date;
+}
+return pin || date;
+});
+}
+function filteredPosts(){
+var list = POSTS.filter(function(p){
+if(state.channel!== "全部" && postChannels(p).indexOf(state.channel) < 0) return false;
+if(state.type!== "全部类型" && postType(p)!== state.type) return false;
+if(state.view === "essence" &&!p.pinned) return false;
+if(state.view === "favorites" &&!favorites[p.id]) return false;
+return matchQuery(p);
+});
+return sortPosts(list);
+}
+
+/* ---- 首页概览 / 科目入口 / 最近更新 ---- */
+function renderHome(){
+var real = POSTS.filter(function(p){ return!p.example;});
+var examples = POSTS.length - real.length;
+var latestReal = sortPosts(real, "latest").filter(function(p){
+return dateValue(p) > 0;})[0];
+document.getElementById("overviewStats").innerHTML =
+"已收录 <b>" + real.length + "</b> 份资料 · <b>" + (CHANNELS.length - 1)
++ "</b> 个科目 · 最近更新 <b>"
++ (latestReal? esc(formatDate(latestReal)): "暂无") + "</b>"
++ '<br><span class="sub">资料持续收录更新，可按科目查阅、搜索与下载。</span>'
++ (examples? '<br><span class="sub">另有 ' + examples
++ ' 条示例演示格式，资料收录后可删。</span>': "");
+
+document.getElementById("subjectGrid").innerHTML =
+CHANNELS.slice(1).map(function(c){
+var inChannel = real.filter(function(p){
+return postChannels(p).indexOf(c.name) >= 0;});
+var exInChannel = POSTS.filter(function(p){
+return p.example && postChannels(p).indexOf(c.name) >= 0;}).length;
+var latest = sortPosts(inChannel, "latest").filter(function(p){
+return dateValue(p) > 0;})[0];
+var sum = ratingSummary(inChannel);
+return '<button type="button" class="subject-card" data-subject="'+esc(c.name)+'"'
++ ' aria-label="查看'+esc(c.name)+'的资料，'+esc(ratingAriaText(sum))+'">'
++ '<span class="sname"><span class="dot" style="background:'+c.color+'"></span>'
++ esc(c.name) + '</span>'
++ '<span class="scount">' + inChannel.length + ' 份资料'
++ (exInChannel? "（另有示例）": "") + '</span>'
++ ratingSummaryHtml(sum, "srating", false,
+'data-subject-rating="'+esc(c.name)+'"')
++ '<span class="sdate">最近更新：'
++ (latest? esc(formatDate(latest)): "暂无") + '</span></button>';
+}).join("");
+Array.prototype.forEach.call(
+document.querySelectorAll("[data-subject]"), function(btn){
+btn.addEventListener("click", function(){
+state.channel = btn.getAttribute("data-subject");
+state.view = "feed";
+render();
+document.getElementById("toolbar").scrollIntoView({behavior:"smooth"});
+});
+});
+
+var recent = sortPosts(POSTS, "latest").slice(0,5);
+document.getElementById("recentList").innerHTML = recent.length
+? recent.map(function(p){
+return '<button type="button" class="recent-row" data-recent="'+p.id+'">'
++ '<span class="badges">'+badgesHtml(p,false)+'</span>'
++ '<span class="rtitle">'+esc(p.title)+'</span>'
++ ratingSummaryHtml(ratingSummary([p]), "rrating", p.example,
+'data-recent-rating="'+esc(p.id)+'"')
++ '<span class="rmeta">更新 '+esc(formatDate(p))+" · "+esc(versionLabel(p))
++ " · 分享人："+esc(p.sharer)+'</span></button>';
+}).join("")
+: '<div class="recent-empty">还没有资料，第一份投稿上架后会出现在这里。</div>';
+Array.prototype.forEach.call(
+document.querySelectorAll("[data-recent]"), function(btn){
+btn.addEventListener("click", function(){
+openDetail(btn.getAttribute("data-recent"));});
+});
+}
+
+/* ---- 筛选栏 ---- */
+function renderChips(){
+document.getElementById("chips").innerHTML = CHANNELS.map(function(c){
+return '<button type="button" class="chip" data-channel="'+esc(c.name)+'" aria-pressed="'
++ (state.channel===c.name) + '"><span class="dot" style="background:'+c.color+'"></span>'
++ esc(c.name) + '</button>';
+}).join("");
+Array.prototype.forEach.call(document.querySelectorAll("[data-channel]"), function(btn){
+btn.addEventListener("click", function(){
+state.channel = btn.getAttribute("data-channel"); render();
+});
+});
+document.getElementById("typeChips").innerHTML = TYPES.map(function(t){
+return '<button type="button" class="chip" data-type="'+esc(t)+'" aria-pressed="'
++ (state.type===t) + '">' + esc(t) + '</button>';
+}).join("");
+Array.prototype.forEach.call(document.querySelectorAll("[data-type]"), function(btn){
+btn.addEventListener("click", function(){
+state.type = btn.getAttribute("data-type"); render();
+});
+});
+}
+
+function postHtml(p){
+var tags = (p.tags || []).map(function(t){
+return '<button type="button" class="tag" data-tag="'+esc(t)+'">#'+esc(t)+'</button>';
+}).join("");
+var isFav =!!favorites[p.id];
+var reviewCount = approvedReviews(p).length;
+var reviewLabel = reviewCount
+? "评价 " + reviewCount + (p.example? "（示例）": "")
+: "写评价";
+return '<article class="material-card">'
++ '<div class="card-top"><span class="badges">'+badgesHtml(p,false)+'</span>'
++ '<span class="byline">分享人：'+hl(p.sharer)+'</span></div>'
++ '<h3><button type="button" class="titlebtn" data-post="'+p.id+'">'
++ hl(p.title) + '</button></h3>'
++ '<p class="desc">'+hl(p.desc)+'</p>'
++ '<div class="meta-line"><span>更新 '+esc(formatDate(p))+'</span>'
++ '<span>'+esc(versionLabel(p))+'</span>'
++ ratingSummaryHtml(ratingSummary([p]), "rating", p.example)
++ '</div>'
++ filesHtml(p,false)
++ '<div class="card-foot"><div class="tags">'+tags+'</div>'
++ '<button type="button" class="actbtn" data-post="'+p.id+'">查看详情</button>'
++ '<button type="button" class="actbtn" data-post="'+p.id+'">'
++ '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>'
++ reviewLabel + '</button>'
++ '<button type="button" class="actbtn" data-collect="'+p.id+'" aria-pressed="'+isFav+'">'
++ '<svg width="14" height="14" viewBox="0 0 24 24" fill="'+(isFav?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>'
++ (isFav? "已收藏": "收藏") + '</button>'
++ '</div></article>';
+}
+
+function fileRowHtml(p, f){
+return '<article class="material-card file-row">'
++ '<div class="card-top"><span class="badges">'+badgesHtml(p,false)+'</span>'
++ '<span class="byline">分享人：'+esc(p.sharer)+'</span></div>'
++ fileChipHtml(p, f, false)
++ '<p class="from">来自资料：'+hl(p.title)
++ ' · 更新 '+esc(formatDate(p))+" · "+esc(versionLabel(p))+" · "
++ ratingSummaryHtml(ratingSummary([p]), "rating", p.example) + '</p>'
++ '<div class="card-foot"><div class="tags"></div>'
++ '<button type="button" class="actbtn" data-post="'+p.id+'">查看资料详情</button>'
++ '</div></article>';
+}
+
+function emptyHtml(){
+var icon = '<div class="bigicon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>';
+if(state.q){
+return '<div class="empty">'+icon+'<h3>没搜到「'+esc(state.q)+'」</h3>'
++ '<p>换个关键词试试（科目可以搜简称，如马原、概统、GIS），或清除筛选看看全部资料。手里正好有这份资料的话，欢迎投稿补上。</p>'
++ '<button type="button" class="cta" data-clear="1">清除筛选</button>'
++ '<a class="cta-ghost" href="#tougao">去投稿这份资料</a></div>';
+}
+if(state.view==="favorites"){
+return '<div class="empty">'+icon+'<h3>还没有收藏的资料</h3>'
++ '<p>在资料卡片上点「收藏」，就会收进这里，下次打开还在，集中查阅方便。</p>'
++ '<button type="button" class="cta" data-gofeed="1">去逛逛资料</button></div>';
+}
+if(state.view==="files"){
+var filesTitle = state.channel==="全部"? "文件库还是空的": "「"+state.channel+"」还没有文件";
+var filesInvite = state.channel==="全部"
+? "投稿的课程资料、提纲和笔记审核收录后，文件会按四十五个科目汇总到这里，方便一次找齐。"
+: "这个科目的资料审核收录后，文件会汇总到这里。你手里有的话，发到 digiasen0514@163.com，审核后就收录到这个科目。";
+return '<div class="empty">'+icon+'<h3>'+esc(filesTitle)+'</h3>'
++ '<p>'+filesInvite+'</p>'
++ '<a class="cta" href="#tougao">发第一份资料</a></div>';
+}
+if(state.view==="essence"){
+return '<div class="empty">'+icon+'<h3>这个筛选下还没有精华</h3>'
++ '<p>特别有用的资料会被设为精华置顶，集中放在这里，查阅时不用到处翻。</p>'
++ '<a class="cta" href="#tougao">投稿好资料</a></div>';
+}
+var scopeName = state.channel==="全部"? "站里": "「"+state.channel+"」";
+var typeNote = state.type==="全部类型"? "": "「"+state.type+"」类型的";
+var invite = state.channel==="全部" && state.type==="全部类型"
+? "课程资料、复习提纲、重点笔记、专题资料与校园实用信息都可以投稿。资料收录后会以卡片形式出现在这里，可预览或下载文件。"
+: "这个筛选下还没有资料。你手里有的话，发到 digiasen0514@163.com，审核后就收录到这里。";
+return '<div class="empty">'+icon+'<h3>'+esc(scopeName)+'还没有'+esc(typeNote)+'资料</h3>'
++ '<p>'+invite+'</p><a class="cta" href="#tougao">发第一份资料</a></div>';
+}
+
+function clearFilters(){
+state.q = ""; state.channel = "全部"; state.type = "全部类型";
+document.getElementById("q").value = "";
+render();
+}
+function bindFeedEvents(feed){
+Array.prototype.forEach.call(feed.querySelectorAll("[data-post]"), function(el){
+el.addEventListener("click", function(){ openDetail(el.getAttribute("data-post"));});
+});
+Array.prototype.forEach.call(feed.querySelectorAll("[data-tag]"), function(btn){
+btn.addEventListener("click", function(){
+state.q = btn.getAttribute("data-tag");
+document.getElementById("q").value = state.q;
+render();
+document.getElementById("toolbar").scrollIntoView({behavior:"smooth"});
+});
+});
+Array.prototype.forEach.call(feed.querySelectorAll("[data-collect]"), function(btn){
+btn.addEventListener("click", function(){
+var id = btn.getAttribute("data-collect");
+favorites[id] =!favorites[id];
+if(!favorites[id]) delete favorites[id];
+saveFavorites();
+render();
+});
+});
+Array.prototype.forEach.call(feed.querySelectorAll("[data-clear]"), function(btn){
+btn.addEventListener("click", clearFilters);
+});
+Array.prototype.forEach.call(feed.querySelectorAll("[data-gofeed]"), function(btn){
+btn.addEventListener("click", function(){ state.view = "feed"; render();});
+});
+}
+
+function render(){
+updateHomeRatings();
+renderChips();
+Array.prototype.forEach.call(document.querySelectorAll(".viewtabs button"), function(btn){
+btn.setAttribute("aria-pressed", btn.getAttribute("data-view")===state.view? "true": "false");
+});
+document.getElementById("favCount").textContent =
+Object.keys(favorites).filter(function(id){ return favorites[id];}).length;
+document.getElementById("clearBtn").disabled =
+!(state.q || state.channel!== "全部" || state.type!== "全部类型");
+document.getElementById("sortSel").value = state.sort;
+var feed = document.getElementById("feed");
+var line = document.getElementById("resultline");
+var scope = state.channel==="全部"? "全部科目": state.channel;
+var typeScope = state.type==="全部类型"? "全部类型": state.type;
+var viewName = {feed:"资料动态", essence:"精华", files:"文件",
+favorites:"我的收藏"}[state.view];
+var list = filteredPosts();
+var real = list.filter(function(p){ return!p.example;}).length;
+var hasExample = list.some(function(p){ return p.example;});
+
+if(state.view==="files"){
+var rows = [];
+list.forEach(function(p){
+var files = (p.files && p.files.length)? p.files: [null];
+files.forEach(function(f){
+rows.push(f? fileRowHtml(p, f)
+: '<article class="material-card file-row">'
++ '<div class="card-top"><span class="badges">'+badgesHtml(p,false)+'</span>'
++ '<span class="byline">分享人：'+esc(p.sharer)+'</span></div>'
++ filesHtml(p,false)
++ '<p class="from">来自资料：'+hl(p.title)+" · "
++ ratingSummaryHtml(ratingSummary([p]), "rating", p.example) + '</p>'
++ '<div class="card-foot"><div class="tags"></div>'
++ '<button type="button" class="actbtn" data-post="'+p.id+'">查看资料详情</button>'
++ '</div></article>');
+});
+});
+line.textContent = scope + " · " + typeScope + " · 文件 · "
++ (rows.length? rows.length + " 个文件": "暂无文件")
++ (hasExample && rows.length? "（含示例文件）": "")
++ (state.q? " · 搜索「"+state.q+"」": "");
+feed.innerHTML = rows.length? rows.join(""): emptyHtml();
+bindFeedEvents(feed);
+return;
+}
+
+line.textContent = scope + " · " + typeScope + " · " + viewName
++ " · " + (real? real + " 份资料": "暂无资料")
++ (hasExample? "（含 1 条示例）": "")
++ (state.q? " · 搜索「"+state.q+"」": "");
+var html;
+if(!list.length){
+html = emptyHtml();
+} else {
+html = list.map(postHtml).join("");
+if(state.view==="feed" &&!real &&!state.q) html += emptyHtml();
+}
+feed.innerHTML = html;
+bindFeedEvents(feed);
+}
+
+function starsHtml(n){
+var s = "";
+for(var i=1;i<=5;i++) s += i<=n? "★": "☆";
+return '<span class="stars" role="img" aria-label="'+n+' 星（满分 5 星）">'+s+'</span>';
+}
+
+function formatReviewDate(raw){
+if(!raw) return "";
+var t = Date.parse(raw);
+if(isNaN(t)) return String(raw).slice(0,10);
+var d = new Date(t);
+function pad(n){ return (n < 10? "0": "") + n;}
+return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+}
+function reviewListHtml(p){
+var st = reviewsCache[p.id];
+var reviews = approvedReviews(p);
+var html = "";
+if(st && st.error){
+html += '<p class="review-empty">评价加载失败，稍后再试</p>';
+}
+if(reviews.length){
+html += reviews.map(function(r){
+return '<div class="review"><div class="review-head">'
++ '<span class="rname">'+esc(r.name)+'</span>' + starsHtml(r.stars)
++ (r.example? '<span class="badge b-example">示例评价</span>': '')
++ (r.date? '<span class="review-date">'+esc(formatReviewDate(r.date))+'</span>': '')
++ '</div><p>'+esc(r.text)+'</p></div>';
+}).join("");
+} else if(!(st && st.error)){
+html += (st && st.loading && !st.items)
+? '<p class="review-empty">评价加载中…</p>'
+: '<p class="review-empty">暂无评价，来写第一条吧。</p>';
+}
+return html;
+}
+function reviewHeadingHtml(p){
+var rating = ratingText(p);
+return '评价' + (rating
+? ' <span class="stars" style="font-size:15px">'+esc(rating)+'</span>'
+: '');
+}
+function refreshReviewSection(p){
+if(currentDetailId !== p.id) return;
+var heading = document.querySelector("[data-review-heading]");
+var list = document.querySelector("[data-review-list]");
+if(heading) heading.innerHTML = reviewHeadingHtml(p);
+if(list) list.innerHTML = reviewListHtml(p);
+}
+function reviewsHtml(p){
+var stars = "";
+for(var i=1;i<=5;i++){
+stars += '<label class="star-opt'+(i<=5? " on": "")+'">'
++ '<input type="radio" name="评分" value="'+i+'"'
++ (i===5? " checked": "")+' aria-label="'+i+' 星">'
++ '<span aria-hidden="true">★</span></label>';
+}
+return '<section class="reviews" aria-label="评价区">'
++ '<h3 data-review-heading>' + reviewHeadingHtml(p) + '</h3>'
++ '<div data-review-list>' + reviewListHtml(p) + '</div>'
++ '<form class="review-form" data-review-form>'
++ '<h4>写评价</h4>'
++ '<div class="review-field"><label for="reviewer-'+esc(p.id)+'">评价人 '
++ '<span class="hint">（选填，留空为匿名）</span></label>'
++ '<input type="text" id="reviewer-'+esc(p.id)+'" name="评价人" '
++ 'placeholder="留空即匿名" autocomplete="name"></div>'
++ '<div class="review-field"><span class="review-label" id="rating-label-'+esc(p.id)+'">评分</span>'
++ '<div class="star-pick" role="radiogroup" aria-labelledby="rating-label-'+esc(p.id)+'">'
++ stars + '</div></div>'
++ '<div class="review-field"><label for="review-text-'+esc(p.id)+'">评价内容 '
++ '<span class="hint">（必填，最多 500 字）</span></label>'
++ '<textarea id="review-text-'+esc(p.id)+'" name="评价" required maxlength="500" '
++ 'placeholder="这份资料怎么样、适合什么时候用"></textarea></div>'
++ '<p class="review-status ok" data-review-status role="status" hidden></p>'
++ '<div><button type="submit" class="reviewbtn" data-review-submit>提交评价</button></div>'
++ '</form>'
++ '<div class="review-actions"><a class="fixbtn" href="'+fixMailto(p)+'">纠错</a></div>'
++ '<p class="review-note">评价直接在页面填写并显示，支持匿名；不当评价管理员可删除。发现错误点「纠错」发邮件，标题写「资料纠错｜' + esc(p.title) + '」，正文说明问题位置和正确内容即可。</p>'
++ '</section>';
+}
+
+function bindReviewForm(p){
+var form = document.querySelector("[data-review-form]");
+if(!form) return;
+var reviewerInput = form.querySelector('[name="评价人"]');
+function selectedRating(){
+var checked = form.querySelector('[name="评分"]:checked');
+return checked? Number(checked.value): 5;
+}
+function paintStars(){
+var n = selectedRating();
+Array.prototype.forEach.call(form.querySelectorAll(".star-opt"), function(label){
+var input = label.querySelector('[name="评分"]');
+label.classList.toggle("on", Number(input.value) <= n);
+});
+}
+Array.prototype.forEach.call(form.querySelectorAll('[name="评分"]'), function(input){
+input.addEventListener("change", paintStars);
+});
+paintStars();
+form.addEventListener("submit", function(ev){
+ev.preventDefault();
+var textInput = form.querySelector('[name="评价"]');
+var text = textInput.value.trim();
+var status = form.querySelector("[data-review-status]");
+var submitBtn = form.querySelector("[data-review-submit]");
+function showStatus(msg, ok){
+status.textContent = msg;
+status.className = "review-status " + (ok? "ok": "err");
+status.hidden = false;
+}
+if(!text){
+showStatus("请填写评价内容", false);
+textInput.focus();
+return;
+}
+if(text.length > 500){
+showStatus("评价内容最多 500 字", false);
+textInput.focus();
+return;
+}
+var nick = reviewerInput.value.trim() || "匿名";
+var rating = selectedRating();
+submitBtn.disabled = true;
+submitBtn.textContent = "提交中…";
+status.hidden = true;
+fetchWithTimeout(SUPABASE_COMMENTS_URL, {
+method: "POST",
+headers: supabaseHeaders({
+"Content-Type": "application/json",
+"Prefer": "return=representation"
+}),
+body: JSON.stringify({
+page_id: "post-" + p.id,
+nick: nick,
+rating: rating,
+content: text
+})
+})
+.then(function(res){
+if(!res.ok) throw new Error("comments submit failed: " + res.status);
+return res.json().catch(function(){ return [];});
+})
+.then(function(rows){
+var created = (Array.isArray(rows) && rows[0])
+? normalizeReview(rows[0])
+: {name: nick, stars: rating, text: text, date: new Date().toISOString(), example: false};
+var st = reviewState(p);
+st.items = [created].concat(st.items || []);
+st.error = false;
+textInput.value = "";
+refreshReviewSection(p);
+render();
+showStatus("评价已提交，已显示在上方。", true);
+})
+.catch(function(){
+showStatus("提交失败，请稍后再试", false);
+})
+.then(function(){
+submitBtn.disabled = false;
+submitBtn.textContent = "提交评价";
+});
+});
+}
+
+function openDetail(id){
+var p = null;
+POSTS.forEach(function(x){ if(x.id===id) p = x;});
+if(!p) return;
+recordStat("click", p.id);
+var channels = postChannels(p);
+var kv = '<dt>科目</dt><dd>'+esc(channels[0] || "")
++ (channels.length > 1? "（副科目："+esc(channels.slice(1).join("、"))+"）": "")
++ (p.example? "（示例）": "") + '</dd>'
++ '<dt>类型</dt><dd>'+esc(postType(p))+'</dd>'
++ '<dt>分享人</dt><dd>'+esc(p.sharer)+'</dd>'
++ '<dt>上架时间</dt><dd>'+esc(formatDate({time:p.time||p.publishedAt||''}))+'</dd>'
++ '<dt>更新时间</dt><dd>'+esc(formatDate(p))+'</dd>'
++ '<dt>版本</dt><dd>'+esc(versionLabel(p))+'</dd>';
+if(yearTerm(p)) kv += '<dt>年份学期</dt><dd>'+esc(yearTerm(p))+'</dd>';
+if(chapter(p)) kv += '<dt>章节专题</dt><dd>'+esc(chapter(p))+'</dd>';
+if(p.source) kv += '<dt>来源</dt><dd>'+esc(p.source)+'</dd>';
+if(verifyStatus(p)){
+var vs = verifyStatus(p);
+kv += '<dt>核实状态</dt><dd><span class="badge '
++ ((vs === "已修订" || vs === "正常")? "b-verified": "b-verify") + '">'+esc(vs)+'</span></dd>';
+}
+document.getElementById("dlgBody").innerHTML =
+'<div class="badges">'+badgesHtml(p,true)+'</div>'
++ '<h2 id="dlgTitle">'+esc(p.title)+'</h2>'
++ '<div class="tags">'+(p.tags || []).map(function(t){
+return '<span class="tag">#'+esc(t)+'</span>';}).join("")+'</div>'
++ '<p class="detail">'+esc(p.detail)+'</p>'
++ filesHtml(p,true)
++ (updateNote(p)
+? '<div class="updatenote"><b>最新更新说明</b>（'+esc(versionLabel(p))
++ " · "+esc(formatDate(p))+'）<p>'+esc(updateNote(p))+'</p></div>'
+: '')
++ '<dl class="kv">' + kv + '</dl>'
++ reviewsHtml(p);
+bindReviewForm(p);
+currentDetailId = p.id;
+var dlg = document.getElementById("dlg");
+if(typeof dlg.showModal === "function") dlg.showModal();
+else dlg.setAttribute("open","");
+fetchReviews(p);
+}
+
+document.getElementById("dlgClose").addEventListener("click", function(){
+document.getElementById("dlg").close();
+});
+document.getElementById("dlg").addEventListener("click", function(ev){
+if(ev.target === this) this.close();
+});
+document.getElementById("dlg").addEventListener("close", function(){
+currentDetailId = null;
+});
+document.getElementById("q").addEventListener("input", function(){
+state.q = this.value; render();
+});
+Array.prototype.forEach.call(document.querySelectorAll(".viewtabs button"), function(btn){
+btn.addEventListener("click", function(){
+state.view = btn.getAttribute("data-view"); render();
+});
+});
+document.getElementById("sortSel").addEventListener("change", function(){
+state.sort = this.value; render();
+});
+document.getElementById("clearBtn").addEventListener("click", clearFilters);
+
+/* 一键投稿：在页面内展开投稿面板，复制模板后用纯地址 mailto 打开邮件 App */
+(function(){
+var panel = document.getElementById("submitPanel");
+var buttons = document.querySelectorAll(".oneclick-mail");
+Array.prototype.forEach.call(buttons, function(a){
+a.addEventListener("click", function(ev){
+ev.preventDefault();
+var ref = null;
+if(a.closest){
+ref = a.closest("#tougao") || a.closest(".overview,.submitbar,.copyrow");
+}
+if(!ref) ref = a.parentNode;
+if(ref && ref.parentNode && panel.previousElementSibling !== ref){
+ref.parentNode.insertBefore(panel, ref.nextSibling);
+}
+panel.hidden = false;
+Array.prototype.forEach.call(buttons, function(b){
+b.setAttribute("aria-expanded", b === a? "true": "false");
+});
+var reduced = window.matchMedia
+&& window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+panel.scrollIntoView({behavior: reduced? "auto": "smooth", block: "nearest"});
+});
+});
+document.getElementById("submitPanelClose").addEventListener("click", function(){
+panel.hidden = true;
+Array.prototype.forEach.call(buttons, function(b){
+b.setAttribute("aria-expanded", "false");
+});
+});
+})();
+
+function copyText(text, status, doneMsg, failMsg, selectEl){
+function done(){ status.textContent = doneMsg;}
+function fail(){
+if(selectEl && window.getSelection && document.createRange){
+try{
+var range = document.createRange();
+range.selectNodeContents(selectEl);
+var sel = window.getSelection();
+sel.removeAllRanges();
+sel.addRange(range);
+}catch(e){}
+}
+status.textContent = failMsg;
+}
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, fail);
+} else {
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy")? done(): fail();}
+catch(e){ fail();}
+document.body.removeChild(ta);
+}
+}
+document.getElementById("copyBtn").addEventListener("click", function(){
+copyText(document.getElementById("template").textContent,
+document.getElementById("copyStatus"),
+"已复制，粘贴到邮件里改一下就行，不改直接发也可以。",
+"没复制上，长按上面的格式手动复制也可以。");
+});
+document.getElementById("copyAddrBtn").addEventListener("click", function(){
+copyText("digiasen0514@163.com",
+document.getElementById("copyAddrStatus"),
+" 已复制。",
+" 没复制上，长按邮箱地址手动复制也可以。");
+});
+document.getElementById("copySubjectBtn").addEventListener("click", function(){
+var el = document.getElementById("submitSubjectText");
+copyText(el.textContent, document.getElementById("submitPanelStatus"),
+"标题示例已复制。",
+"没自动复制上，已选中标题文本，长按（或右键）复制即可。", el);
+});
+document.getElementById("copyBodyBtn").addEventListener("click", function(){
+var el = document.getElementById("submitBodyText");
+copyText(el.textContent, document.getElementById("submitPanelStatus"),
+"正文示例已复制。",
+"没自动复制上，已选中正文文本，长按（或右键）复制即可。", el);
+});
+document.getElementById("copyPanelAddrBtn").addEventListener("click", function(){
+var el = document.getElementById("submitAddrText");
+copyText(el.textContent, document.getElementById("submitPanelStatus"),
+"邮箱已复制。",
+"没自动复制上，已选中邮箱地址，长按（或右键）复制即可。", el);
+});
+
+/* 公告在小屏可收起，默认收起只露两行 */
+(function(){
+var box = document.getElementById("announce");
+var btn = document.getElementById("announceToggle");
+function setCollapsed(collapsed){
+box.classList.toggle("collapsed", collapsed);
+btn.setAttribute("aria-expanded", collapsed? "false": "true");
+btn.textContent = collapsed? "展开公告": "收起公告";
+}
+if(window.matchMedia && window.matchMedia("(max-width:640px)").matches){
+setCollapsed(true);
+}
+btn.addEventListener("click", function(){
+setCollapsed(!box.classList.contains("collapsed"));
+});
+})();
+
+/* 回到顶部 */
+(function(){
+var btn = document.getElementById("backTop");
+function onScroll(){
+btn.classList.toggle("show", window.scrollY > 600);
+}
+window.addEventListener("scroll", onScroll, {passive:true});
+onScroll();
+btn.addEventListener("click", function(){
+window.scrollTo({top:0, behavior:"smooth"});
+});
+})();
+
+/* ---- 聊天区 / 提意见区（与评价区共用 Supabase 项目与 anon key） ---- */
+var SUPABASE_CHAT_URL = "https://qlneztwmdxvqpeshrkzp.supabase.co/rest/v1/chat_messages";
+var SUPABASE_OPINIONS_URL = "https://qlneztwmdxvqpeshrkzp.supabase.co/rest/v1/opinions";
+
+function formatMsgTime(raw){
+if(!raw) return "";
+var t = Date.parse(raw);
+if(isNaN(t)) return String(raw).slice(0,10);
+var d = new Date(t);
+function pad(n){ return (n < 10? "0": "") + n;}
+return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate())
++ " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+function highlightHtml(text, kw){
+text = String(text == null? "": text);
+if(!kw) return esc(text);
+var lower = text.toLowerCase(), needle = kw.toLowerCase();
+var out = "", pos = 0, idx;
+while((idx = lower.indexOf(needle, pos)) >= 0){
+out += esc(text.slice(pos, idx)) + "<mark>"
++ esc(text.slice(idx, idx + needle.length)) + "</mark>";
+pos = idx + needle.length;
+}
+return out + esc(text.slice(pos));
+}
+function chatImgHtml(content){
+var idx = String(content || "").indexOf("\n[img]");
+if(idx < 0) return "";
+var url = String(content).slice(idx + 6).trim();
+/* 只认本页压缩生成的 base64 图片地址，其他内容一律不渲染，防止伪造地址注入属性 */
+if(url.length > 1600000) return "";
+if(!/^data:image\/(?:jpeg|jpg|png|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(url)) return "";
+return '<img class="chat-img" src="' + esc(url) + '" loading="lazy" alt="聊天图片">';
+}
+function boardMsgHtml(row, cls, kw){
+var content = row.content || "";
+var isAdmin = cls === "chat-msg" && content.indexOf("[admin]") === 0;
+if(isAdmin) content = content.slice(7).replace(/^\n/, "");
+/* 官方徽章只认数据库的 is_official 标记：昵称写成「小镇播报」也不会有徽章，
+   只有 is_official 为 true 的消息（机器人「小镇播报」发的天气/时政）才显示 */
+var isOfficial = cls === "chat-msg" && row.is_official === true;
+var imgIdx = content.indexOf("\n[img]");
+var text = imgIdx < 0? content: content.slice(0, imgIdx);
+var img = chatImgHtml(content);
+return '<div class="'+cls+(isOfficial? ' is-official': '')+'"><div class="msg-head">'
++ '<span class="msg-name">'+highlightHtml(row.nick || "匿名", kw)+'</span>'
++ (isOfficial? '<span class="admin-badge official-badge">官方</span>': '')
++ (isAdmin && !isOfficial? '<span class="admin-badge">管理员</span>': '')
++ (row.created_at
+? '<span class="msg-date">'+esc(formatMsgTime(row.created_at))+'</span>': '')
++ '</div>' + (text? '<p>'+highlightHtml(text, kw)+'</p>': '') + img + '</div>';
+}
+function boardStatus(el, msg, ok){
+el.textContent = msg;
+el.className = "review-status " + (ok? "ok": "err");
+el.hidden = false;
+}
+
+/* 聊天区：固定高度滚动框；先加载最近 50 条（倒序取、正序显示）并滚到底部，
+顶部按钮往前分页加载更早消息；每 20 秒刷新只追加新消息；
+查找历史时暂停自动刷新追加，返回全部后恢复 */
+var chatItems = null;
+var chatLoadFailed = false;
+var chatHasEarlier = false;
+var chatLoadingEarlier = false;
+var chatEarlierError = false;
+var chatSearchMode = false;
+var chatSearchKeyword = "";
+var chatSearchItems = null;
+var chatSearchError = false;
+function chatListEl(){ return document.getElementById("chatList");}
+function chatNearBottom(){
+var list = chatListEl();
+return list.scrollHeight - list.scrollTop - list.clientHeight < 80;
+}
+function chatScrollBottom(){
+var list = chatListEl();
+list.scrollTop = list.scrollHeight;
+document.getElementById("chatNewMsg").hidden = true;
+}
+function updateChatTop(){
+var loadBtn = document.getElementById("chatLoadEarlier");
+var returnBtn = document.getElementById("chatReturnAll");
+var head = document.getElementById("chatSearchHead");
+if(chatSearchMode){
+loadBtn.hidden = true;
+returnBtn.hidden = false;
+head.hidden = false;
+if(chatSearchError){
+head.textContent = "查找失败，稍后再试";
+} else if(chatSearchItems){
+head.textContent = "查找结果：包含『" + chatSearchKeyword
++ "』的消息共 " + chatSearchItems.length + " 条";
+} else {
+head.textContent = "正在查找『" + chatSearchKeyword + "』…";
+}
+return;
+}
+returnBtn.hidden = true;
+head.hidden = true;
+if(!chatItems || !chatItems.length){
+loadBtn.hidden = true;
+return;
+}
+loadBtn.hidden = false;
+if(chatLoadingEarlier){
+loadBtn.disabled = true;
+loadBtn.textContent = "加载中…";
+} else if(!chatHasEarlier){
+loadBtn.disabled = true;
+loadBtn.textContent = "已经到最早一条了";
+} else {
+loadBtn.disabled = false;
+loadBtn.textContent = chatEarlierError? "加载失败，点击重试": "加载更早消息";
+}
+}
+function renderChat(){
+var box = document.getElementById("chatMessages");
+updateChatTop();
+if(chatSearchMode){
+if(!chatSearchItems){
+box.innerHTML = '<p class="board-empty">查找中…</p>';
+return;
+}
+if(chatSearchError){
+box.innerHTML = '<p class="board-empty">查找失败，稍后再试</p>';
+return;
+}
+if(!chatSearchItems.length){
+box.innerHTML = '<p class="board-empty">没有找到包含『'
++ esc(chatSearchKeyword) + '』的消息</p>';
+return;
+}
+box.innerHTML = chatSearchItems.map(function(row){
+return boardMsgHtml(row, "chat-msg", chatSearchKeyword);}).join("");
+return;
+}
+if(!chatItems){
+box.innerHTML = '<p class="board-empty">'
++ (chatLoadFailed? "聊天加载失败，稍后再试": "聊天加载中…") + '</p>';
+return;
+}
+if(!chatItems.length){
+box.innerHTML = '<p class="board-empty">还没有人说话，来聊第一句吧</p>';
+return;
+}
+box.innerHTML = chatItems.map(function(row){
+return boardMsgHtml(row, "chat-msg");}).join("");
+}
+function chatSeenIds(){
+var seen = {};
+(chatItems || []).forEach(function(r){
+if(r.id != null) seen[r.id] = true;
+});
+return seen;
+}
+function loadChat(){
+if(chatSearchMode) return Promise.resolve();
+/* 已加载过时只增量拉最新时间点之后的消息，避免每 20 秒把带图片的
+最近 50 条整包重拉一遍（图片是 base64 存正文，全量重拉又慢又费流量） */
+var refreshUrl = null;
+if(chatItems && chatItems.length){
+var latestTs = "";
+chatItems.forEach(function(r){
+if(r.created_at && r.created_at > latestTs) latestTs = r.created_at;
+});
+if(latestTs){
+refreshUrl = SUPABASE_CHAT_URL + "?select=*&created_at=gte."
++ encodeURIComponent(latestTs) + "&order=created_at.asc&limit=50";
+}
+}
+return fetchWithTimeout(
+refreshUrl || (SUPABASE_CHAT_URL + "?select=*&order=created_at.desc&limit=50"),
+{headers: supabaseHeaders()})
+.then(function(res){
+if(!res.ok) throw new Error("chat load failed: " + res.status);
+return res.json();
+})
+.then(function(rows){
+rows = Array.isArray(rows)? rows: [];
+var asc = refreshUrl? rows.slice(): rows.slice().reverse();
+chatLoadFailed = false;
+if(!chatItems){
+chatItems = asc;
+chatHasEarlier = rows.length >= 50;
+renderChat();
+if(!chatSearchMode) chatScrollBottom();
+return;
+}
+var seen = chatSeenIds();
+var latest = "";
+chatItems.forEach(function(r){
+if(r.created_at && r.created_at > latest) latest = r.created_at;
+});
+var fresh = asc.filter(function(r){
+return r.id != null && !seen[r.id]
+&& (!latest || !r.created_at || r.created_at >= latest);
+});
+if(!fresh.length) return;
+var wasNearBottom = chatNearBottom();
+chatItems = chatItems.concat(fresh);
+renderChat();
+if(chatSearchMode) return;
+if(wasNearBottom){
+chatScrollBottom();
+} else {
+document.getElementById("chatNewMsg").hidden = false;
+}
+})
+.catch(function(){
+if(!chatItems){
+chatLoadFailed = true;
+renderChat();
+}
+});
+}
+document.getElementById("chatLoadEarlier").addEventListener("click", function(){
+if(chatSearchMode || chatLoadingEarlier || !chatHasEarlier
+|| !chatItems || !chatItems.length) return;
+var oldest = chatItems[0];
+if(!oldest.created_at) return;
+var list = chatListEl();
+var prevHeight = list.scrollHeight;
+var prevTop = list.scrollTop;
+chatLoadingEarlier = true;
+chatEarlierError = false;
+updateChatTop();
+fetchWithTimeout(
+SUPABASE_CHAT_URL + "?select=*&created_at=lt." + encodeURIComponent(oldest.created_at)
++ "&order=created_at.desc&limit=50",
+{headers: supabaseHeaders()})
+.then(function(res){
+if(!res.ok) throw new Error("chat earlier failed: " + res.status);
+return res.json();
+})
+.then(function(rows){
+rows = Array.isArray(rows)? rows: [];
+if(rows.length < 50) chatHasEarlier = false;
+var seen = chatSeenIds();
+var earlier = rows.slice().reverse().filter(function(r){
+return r.id == null || !seen[r.id];
+});
+chatItems = earlier.concat(chatItems);
+chatLoadingEarlier = false;
+renderChat();
+if(!chatSearchMode){
+list.scrollTop = prevTop + (list.scrollHeight - prevHeight);
+}
+})
+.catch(function(){
+chatLoadingEarlier = false;
+chatEarlierError = true;
+updateChatTop();
+});
+});
+document.getElementById("chatSearchForm").addEventListener("submit", function(ev){
+ev.preventDefault();
+var kw = document.getElementById("chatSearchInput").value.trim();
+if(!kw){
+document.getElementById("chatSearchInput").focus();
+return;
+}
+chatSearchMode = true;
+chatSearchKeyword = kw;
+chatSearchItems = null;
+chatSearchError = false;
+document.getElementById("chatNewMsg").hidden = true;
+renderChat();
+chatListEl().scrollTop = 0;
+var enc = encodeURIComponent(kw)
+.replace(/\(/g, "%28").replace(/\)/g, "%29");
+fetchWithTimeout(
+SUPABASE_CHAT_URL + "?select=*&or=(content.ilike.*" + enc
++ "*,nick.ilike.*" + enc + "*)&order=created_at.desc&limit=50",
+{headers: supabaseHeaders()})
+.then(function(res){
+if(!res.ok) throw new Error("chat search failed: " + res.status);
+return res.json();
+})
+.then(function(rows){
+if(!chatSearchMode || chatSearchKeyword !== kw) return;
+chatSearchItems = Array.isArray(rows)? rows: [];
+chatSearchError = false;
+renderChat();
+chatListEl().scrollTop = 0;
+})
+.catch(function(){
+if(!chatSearchMode || chatSearchKeyword !== kw) return;
+chatSearchItems = [];
+chatSearchError = true;
+renderChat();
+chatListEl().scrollTop = 0;
+});
+});
+document.getElementById("chatReturnAll").addEventListener("click", function(){
+chatSearchMode = false;
+chatSearchKeyword = "";
+chatSearchItems = null;
+chatSearchError = false;
+document.getElementById("chatSearchInput").value = "";
+renderChat();
+chatScrollBottom();
+loadChat();
+});
+document.getElementById("chatNewMsg").addEventListener("click", function(){
+chatScrollBottom();
+});
+chatListEl().addEventListener("scroll", function(){
+if(chatNearBottom()) document.getElementById("chatNewMsg").hidden = true;
+}, {passive: true});
+var chatImageData = "";
+function chatCompressImage(file){
+return new Promise(function(resolve, reject){
+var reader = new FileReader();
+reader.onload = function(){
+var img = new Image();
+img.onload = function(){
+var maxSide = 1000;
+var w = img.width, h = img.height;
+if(Math.max(w, h) > maxSide){
+var scale = maxSide / Math.max(w, h);
+w = Math.round(w * scale); h = Math.round(h * scale);
+}
+var canvas = document.createElement("canvas");
+function encode(ew, eh, quality){
+canvas.width = ew; canvas.height = eh;
+canvas.getContext("2d").drawImage(img, 0, 0, ew, eh);
+return canvas.toDataURL("image/jpeg", quality);
+}
+/* 图片以 base64 存进消息正文，太大会让整表拉取变慢甚至发送失败：
+先按 1000px/0.75 压，还超过约 480KB 就逐级降质、缩小，直到够小 */
+var dataUrl = encode(w, h, 0.75);
+if(dataUrl.length > 480000) dataUrl = encode(w, h, 0.55);
+if(dataUrl.length > 480000 && Math.max(w, h) > 700){
+w = Math.round(w * 0.7); h = Math.round(h * 0.7);
+dataUrl = encode(w, h, 0.55);
+}
+if(dataUrl.length > 480000) dataUrl = encode(w, h, 0.4);
+resolve(dataUrl);
+};
+img.onerror = reject;
+img.src = reader.result;
+};
+reader.onerror = reject;
+reader.readAsDataURL(file);
+});
+}
+document.getElementById("chatImage").addEventListener("change", function(){
+var file = this.files && this.files[0];
+var status = document.getElementById("chatStatus");
+if(!file) return;
+if(file.size > 10 * 1024 * 1024){
+boardStatus(status, "图片不能超过 10MB", false);
+this.value = "";
+return;
+}
+chatCompressImage(file).then(function(dataUrl){
+chatImageData = dataUrl;
+var preview = document.getElementById("chatImagePreview");
+preview.src = dataUrl;
+preview.hidden = false;
+document.getElementById("chatImageRemove").hidden = false;
+status.hidden = true;
+}).catch(function(){
+boardStatus(status, "图片读取失败，换一张试试", false);
+});
+});
+document.getElementById("chatImageRemove").addEventListener("click", function(){
+chatImageData = "";
+document.getElementById("chatImage").value = "";
+document.getElementById("chatImagePreview").hidden = true;
+this.hidden = true;
+});
+document.getElementById("chatForm").addEventListener("submit", function(ev){
+ev.preventDefault();
+var nickInput = document.getElementById("chatNick");
+var contentInput = document.getElementById("chatContent");
+var status = document.getElementById("chatStatus");
+var submitBtn = document.getElementById("chatSubmit");
+var content = contentInput.value.trim();
+if(!content && !chatImageData){
+boardStatus(status, "请填写聊天内容或选择图片", false);
+contentInput.focus();
+return;
+}
+if(content.length > 300){
+boardStatus(status, "聊天内容最多 300 字", false);
+contentInput.focus();
+return;
+}
+var nick = nickInput.value.trim() || "匿名";
+submitBtn.disabled = true;
+submitBtn.textContent = "发送中…";
+status.hidden = true;
+sendChat(nick, content);
+});
+function sendChat(nick, content){
+var contentInput = document.getElementById("chatContent");
+var status = document.getElementById("chatStatus");
+var submitBtn = document.getElementById("chatSubmit");
+if(chatImageData) content = content + "\n[img]" + chatImageData;
+fetchWithTimeout(SUPABASE_CHAT_URL, {
+method: "POST",
+headers: supabaseHeaders({
+"Content-Type": "application/json",
+"Prefer": "return=representation"
+}),
+body: JSON.stringify({nick: nick, content: content})
+})
+.then(function(res){
+if(!res.ok) throw new Error("chat submit failed: " + res.status);
+return res.json().catch(function(){ return [];});
+})
+.then(function(rows){
+var created = (Array.isArray(rows) && rows[0])
+? rows[0]
+: {nick: nick, content: content, created_at: new Date().toISOString()};
+if(chatSearchMode){
+chatSearchMode = false;
+chatSearchKeyword = "";
+chatSearchItems = null;
+chatSearchError = false;
+document.getElementById("chatSearchInput").value = "";
+}
+if(!chatItems){
+chatItems = [];
+chatHasEarlier = true;
+}
+if(created.id == null || !chatSeenIds()[created.id]){
+chatItems = chatItems.concat([created]);
+}
+renderChat();
+chatScrollBottom();
+contentInput.value = "";
+chatImageData = "";
+document.getElementById("chatImage").value = "";
+document.getElementById("chatImagePreview").hidden = true;
+document.getElementById("chatImageRemove").hidden = true;
+boardStatus(status, "已发送。", true);
+})
+.catch(function(){
+boardStatus(status, "发送失败，请稍后再试", false);
+})
+.then(function(){
+submitBtn.disabled = false;
+submitBtn.textContent = "发送";
+});
+}
+setInterval(loadChat, 20000);
+
+/* 提意见区：时间倒序，新意见在顶部 */
+var opinionItems = null;
+function opinionHtml(row){
+var html = boardMsgHtml(row, "opinion");
+var reply = row.reply == null? "": String(row.reply).trim();
+if(!reply) return html;
+var replyHtml = '<div class="opinion-reply"><div class="reply-head">'
++ '<span class="reply-label">管理员回复</span>'
++ (row.replied_at
+? '<span class="msg-date">'+esc(formatMsgTime(row.replied_at))+'</span>': '')
++ '</div><p>'+esc(reply)+'</p></div>';
+return html.slice(0, html.length - "</div>".length) + replyHtml + "</div>";
+}
+function renderOpinions(){
+var list = document.getElementById("opinionList");
+if(!opinionItems){
+list.innerHTML = '<p class="board-empty">意见加载失败，稍后再试</p>';
+return;
+}
+if(!opinionItems.length){
+list.innerHTML = '<p class="board-empty">还没有意见，欢迎第一条</p>';
+return;
+}
+list.innerHTML = opinionItems.map(function(row){
+return opinionHtml(row);}).join("");
+}
+function loadOpinions(){
+return fetchWithTimeout(
+SUPABASE_OPINIONS_URL + "?select=*&order=created_at.desc&limit=100",
+{headers: supabaseHeaders()})
+.then(function(res){
+if(!res.ok) throw new Error("opinions load failed: " + res.status);
+return res.json();
+})
+.then(function(rows){
+opinionItems = Array.isArray(rows)? rows: [];
+renderOpinions();
+})
+.catch(function(){
+if(!opinionItems) renderOpinions();
+});
+}
+var opinionImageData = "";
+document.getElementById("opinionImage").addEventListener("change", function(){
+var file = this.files && this.files[0];
+var status = document.getElementById("opinionStatus");
+if(!file) return;
+if(file.size > 10 * 1024 * 1024){
+boardStatus(status, "图片不能超过 10MB", false);
+this.value = "";
+return;
+}
+chatCompressImage(file).then(function(dataUrl){
+opinionImageData = dataUrl;
+var preview = document.getElementById("opinionImagePreview");
+preview.src = dataUrl;
+preview.hidden = false;
+document.getElementById("opinionImageRemove").hidden = false;
+status.hidden = true;
+}).catch(function(){
+boardStatus(status, "图片读取失败，换一张试试", false);
+});
+});
+document.getElementById("opinionImageRemove").addEventListener("click", function(){
+opinionImageData = "";
+document.getElementById("opinionImage").value = "";
+document.getElementById("opinionImagePreview").hidden = true;
+this.hidden = true;
+});
+document.getElementById("opinionForm").addEventListener("submit", function(ev){
+ev.preventDefault();
+var nickInput = document.getElementById("opinionNick");
+var contentInput = document.getElementById("opinionContent");
+var status = document.getElementById("opinionStatus");
+var submitBtn = document.getElementById("opinionSubmit");
+var content = contentInput.value.trim();
+if(!content && !opinionImageData){
+boardStatus(status, "请填写意见内容或选择图片", false);
+contentInput.focus();
+return;
+}
+if(content.length > 500){
+boardStatus(status, "意见内容最多 500 字", false);
+contentInput.focus();
+return;
+}
+var nick = nickInput.value.trim() || "匿名";
+submitBtn.disabled = true;
+submitBtn.textContent = "提交中…";
+status.hidden = true;
+if(opinionImageData) content = content + "\n[img]" + opinionImageData;
+fetchWithTimeout(SUPABASE_OPINIONS_URL, {
+method: "POST",
+headers: supabaseHeaders({
+"Content-Type": "application/json",
+"Prefer": "return=representation"
+}),
+body: JSON.stringify({nick: nick, content: content})
+})
+.then(function(res){
+if(!res.ok) throw new Error("opinions submit failed: " + res.status);
+return res.json().catch(function(){ return [];});
+})
+.then(function(rows){
+var created = (Array.isArray(rows) && rows[0])
+? rows[0]
+: {nick: nick, content: content, created_at: new Date().toISOString()};
+opinionItems = [created].concat(opinionItems || []);
+renderOpinions();
+contentInput.value = "";
+opinionImageData = "";
+document.getElementById("opinionImage").value = "";
+document.getElementById("opinionImagePreview").hidden = true;
+document.getElementById("opinionImageRemove").hidden = true;
+boardStatus(status, "意见已提交，已显示在上方。", true);
+})
+.catch(function(){
+boardStatus(status, "提交失败，请稍后再试", false);
+})
+.then(function(){
+submitBtn.disabled = false;
+submitBtn.textContent = "提交意见";
+});
+});
+
+document.addEventListener("click", function(ev){
+var a = ev.target && ev.target.closest
+? ev.target.closest("a[data-download-post]"): null;
+if(a) recordStat("download", a.getAttribute("data-download-post"));
+});
+renderHome();
+render();
+loadStats();
+loadChat();
+loadOpinions();
+POSTS.forEach(function(p){ fetchReviews(p);});
+
+/* ---- PWA：安装提示与 Service Worker ---- */
+(function(){
+var bar = document.getElementById("installBar");
+var installBtn = document.getElementById("installBtn");
+var closeBtn = document.getElementById("installClose");
+var deferredPrompt = null;
+var standalone = false;
+try{
+standalone = (window.matchMedia
+&& window.matchMedia("(display-mode: standalone)").matches)
+|| window.navigator.standalone === true;
+}catch(e){}
+function dismissed(){
+try{
+return window.localStorage.getItem("stk-install-dismissed-v1") === "1";
+}catch(e){ return false;}
+}
+function rememberDismissed(){
+try{
+window.localStorage.setItem("stk-install-dismissed-v1", "1");
+}catch(e){}
+}
+if(bar && !standalone && !dismissed()) bar.hidden = false;
+if(closeBtn) closeBtn.addEventListener("click", function(){
+if(bar) bar.hidden = true;
+rememberDismissed();
+});
+window.addEventListener("beforeinstallprompt", function(ev){
+ev.preventDefault();
+deferredPrompt = ev;
+if(standalone || dismissed()) return;
+if(bar) bar.hidden = false;
+if(installBtn) installBtn.hidden = false;
+});
+if(installBtn) installBtn.addEventListener("click", function(){
+if(!deferredPrompt) return;
+/* 触发浏览器安装提示（BeforeInstallPromptEvent 的方法，非 window 弹窗） */
+deferredPrompt["prompt"]();
+var choice = deferredPrompt.userChoice;
+deferredPrompt = null;
+installBtn.hidden = true;
+if(choice && choice.then) choice.then(function(result){
+if(result && result.outcome === "accepted"){
+if(bar) bar.hidden = true;
+rememberDismissed();
+}
+}).catch(function(){});
+});
+window.addEventListener("appinstalled", function(){
+deferredPrompt = null;
+if(bar) bar.hidden = true;
+rememberDismissed();
+});
+try{
+if(location.hostname === "azh-digi.github.io"
+&& "serviceWorker" in navigator){
+navigator.serviceWorker.register("/small-town-kid/sw.js")
+.catch(function(){});
+}
+}catch(e){}
+})();
+
+/* ---- 访问量统计（Supabase visits 表，同一会话只计一次；仅管理员可见，公开页不显示） ---- */
+(function(){
+var SUPABASE_VISITS_URL = "https://qlneztwmdxvqpeshrkzp.supabase.co/rest/v1/visits";
+var counted = false;
+try{
+counted = window.sessionStorage.getItem("stk-visit-counted") === "1";
+}catch(e){}
+if(counted) return;
+fetchWithTimeout(SUPABASE_VISITS_URL, {
+method: "POST",
+headers: supabaseHeaders({
+"Content-Type": "application/json",
+"Prefer": "return=minimal"
+}),
+body: JSON.stringify({})
+}).then(function(res){
+if(res.ok){
+try{
+window.sessionStorage.setItem("stk-visit-counted", "1");
+}catch(e){}
+}
+}).catch(function(){});
+})();
+</script>
+</body>
+</html>
