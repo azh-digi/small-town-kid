@@ -48,6 +48,7 @@
 --appstat:#b54708; --appstat-bg:#fdf0e3;
 --cadastre:#7c3aed; --cadastre-bg:#ede9fe;
 --landscape:#059669; --landscape-bg:#d1fae5;
+--orgchem:#6941c6; --orgchem-bg:#ebe9fe;
 --other:#54606b; --other-bg:#e8ecef; --pin:#9a5b00; --pin-bg:#fdf0d5;
 --avatar-bg:#f2f2ef; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(30,36,33,.07),0 4px 14px rgba(30,36,33,.05);
@@ -86,6 +87,7 @@
 --appstat:#f5b27a; --appstat-bg:#3a2a16;
 --cadastre:#c4b5fd; --cadastre-bg:#2e2445;
 --landscape:#6ee7b7; --landscape-bg:#17332a;
+--orgchem:#b7a6f9; --orgchem-bg:#2b2450;
 --other:#a7b4bf; --other-bg:#2a3238; --pin:#e6b95c; --pin-bg:#38300f;
 --avatar-bg:#e8e8e4; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);}
@@ -289,6 +291,7 @@ box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
 .b-appstat{background:var(--appstat-bg);color:var(--appstat)}
 .b-cadastre{background:var(--cadastre-bg);color:var(--cadastre)}
 .b-landscape{background:var(--landscape-bg);color:var(--landscape)}
+.b-orgchem{background:var(--orgchem-bg);color:var(--orgchem)}
 .b-other{background:var(--other-bg);color:var(--other)}
 .material-card h3{margin:10px 0 6px;font-size:18px;line-height:1.4}
 .titlebtn{background:none;border:0;padding:2px 0;text-align:left;font:inherit;font-weight:700;cursor:pointer}
@@ -869,7 +872,8 @@ var CHANNELS = [
 {id:47, name:"Python程序设计", color:"#175cd3", cls:"b-python"},
 {id:48, name:"应用统计学", color:"#b54708", cls:"b-appstat"},
 {id:49, name:"地籍管理", color:"var(--cadastre)", cls:"b-cadastre"},
-{id:50, name:"景观生态学", color:"var(--landscape)", cls:"b-landscape"}
+{id:50, name:"景观生态学", color:"var(--landscape)", cls:"b-landscape"},
+{id:51, name:"有机化学", color:"var(--orgchem)", cls:"b-orgchem"}
 ];
 var TYPES = ["全部类型","真题","复习提纲","重点笔记","专题资料","课件","题库","互动刷题","其他"];
 var ALIASES = {
@@ -916,10 +920,11 @@ var ALIASES = {
 "生物统计学":["生统", "生物统计", "试验统计方法", "试验统计"],
 "数据库系统":["数据库", "数据库系统概论"],
 "地籍管理":["地籍"],
-"景观生态学":["景观生态", "景观"]
+"景观生态学":["景观生态", "景观"],
+"有机化学":["有机"]
 };
 
-/* 资料数据（由管理台同步，getpublishedcontent version 233）：每条含 channel 主科目、
+/* 资料数据（由管理台同步，getpublishedcontent version 237）：每条含 channel 主科目、
 secondaryChannel 副科目（选填）、type 类型、version 版本号、updatedAt 更新时间、
 updateNote 最新更新说明（选填）、yearTerm 年份学期（选填）、chapter 章节专题（选填）、
 source 来源（选填）、verifyStatus 核实状态（选填）、files:[{name,meta,link}]（link 为文件链接，
@@ -947,6 +952,83 @@ detail:"军事理论结课考试复习材料（V2026），共9页。投稿人申
 tags:["复习提纲"],
 files:[{name:"军事理论_结课考试复习材料V2026_wzs.pdf", meta:"PDF · 0.43MB",
 link:"https://azh-digi.github.io/small-town-kid/files/%e5%86%9b%e4%ba%8b%e7%90%86%e8%ae%ba_%e7%bb%93%e8%af%be%e8%80%83%e8%af%95%e5%a4%8d%e4%b9%a0%e6%9d%90%e6%96%99V2026_wzs.pdf"}],
+reviews:[]
+},
+{
+id:"129",
+categoryId:51,
+channel:"有机化学",
+type:"课件",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-14T08:42:19.989Z",
+publishedAt:"2026-12-14T08:42:19.989Z",
+updatedAt:"2026-12-14T08:42:19.989Z",
+version:1,
+updateNote:"",
+chapter:"",
+source:"同学投稿",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"有机化学课件",
+desc:"有机化学课件共15章PPT：绪论、饱和烃、不饱和烃、芳香烃、旋光异构、卤代烃、醇酚醚、醛酮醌、羧酸和羧酸衍生物、取代酸、含氮化合物、杂环化合物、脂类化合物、糖类、氨基酸蛋白质和核酸（缺第6章）。",
+detail:"有机化学课件共15章PPT：绪论、饱和烃、不饱和烃、芳香烃、旋光异构、卤代烃、醇酚醚、醛酮醌、羧酸和羧酸衍生物、取代酸、含氮化合物、杂环化合物、脂类化合物、糖类、氨基酸蛋白质和核酸（缺第6章）。",
+tags:["其他"],
+files:[{name:"有机化学_课件_匿名.zip", meta:"压缩包 · 20.27MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%9c%89%e6%9c%ba%e5%8c%96%e5%ad%a6_%e8%af%be%e4%bb%b6_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"128",
+categoryId:51,
+channel:"有机化学",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-14T08:42:19.928Z",
+publishedAt:"2026-12-14T08:42:19.928Z",
+updatedAt:"2026-12-14T08:42:19.928Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2016-2023",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"有机化学期末真题合集（下）",
+desc:"南农有机化学期末试卷合集（下）：2016-2017 答案后半部分、2018-2019 试卷图片，及 2017-2018、2018-2019、2020-2021、2022-2023 学年试卷 PDF。与上册合为完整合集。",
+detail:"南农有机化学期末试卷合集（下）：2016-2017 答案后半部分、2018-2019 试卷图片，及 2017-2018、2018-2019、2020-2021、2022-2023 学年试卷 PDF。与上册合为完整合集。",
+tags:["真题"],
+files:[{name:"有机化学_期末真题合集下_匿名.zip", meta:"压缩包 · 14.98MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%9c%89%e6%9c%ba%e5%8c%96%e5%ad%a6_%e6%9c%9f%e6%9c%ab%e7%9c%9f%e9%a2%98%e5%90%88%e9%9b%86%e4%b8%8b_%e5%8c%bf%e5%90%8d.zip"}],
+reviews:[]
+},
+{
+id:"127",
+categoryId:51,
+channel:"有机化学",
+type:"真题",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-14T08:42:15.676Z",
+publishedAt:"2026-12-14T08:42:15.676Z",
+updatedAt:"2026-12-14T08:42:15.676Z",
+version:1,
+updateNote:"",
+chapter:"",
+yearTerm:"2005-2017",
+source:"期末试卷",
+verifyStatus:"正常",
+linkVerified:true,
+pinned:false,
+title:"有机化学期末真题合集（上）",
+desc:"南农有机化学期末试卷合集（上）：2005-2006、2006-2007、2008-2009、2014-2015、2015-2016 学年试卷图片，及 2016-2017 答案前半部分。与下册合为完整合集。",
+detail:"南农有机化学期末试卷合集（上）：2005-2006、2006-2007、2008-2009、2014-2015、2015-2016 学年试卷图片，及 2016-2017 答案前半部分。与下册合为完整合集。",
+tags:["真题"],
+files:[{name:"有机化学_期末真题合集上_匿名.zip", meta:"压缩包 · 15.89MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%e6%9c%89%e6%9c%ba%e5%8c%96%e5%ad%a6_%e6%9c%9f%e6%9c%ab%e7%9c%9f%e9%a2%98%e5%90%88%e9%9b%86%e4%b8%8a_%e5%8c%bf%e5%90%8d.zip"}],
 reviews:[]
 },
 {
