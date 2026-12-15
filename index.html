@@ -321,8 +321,10 @@ a.fileact{text-decoration:none;display:inline-flex;align-items:center;justify-co
 a.fileact:hover{opacity:.85}
 .fileact.backup{background:var(--surface);border:1px solid var(--line);color:var(--accent)}
 .fileact.backup:hover{border-color:var(--accent);opacity:1}
+a.fileact.primary{background:var(--accent);color:var(--accent-ink)}
 @media (max-width:640px){
 .file-actions{flex:1 1 100%;flex-wrap:wrap}
+.filechip.prominent .fileact{padding:8px 14px;font-size:14px}
 }
 .card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;
 border-top:1px solid var(--line);padding-top:12px}
@@ -4607,15 +4609,32 @@ return '<a class="filechip file-link'+(prominent? " prominent": "")+'" href="'+e
 }
 var backup = backupLinkOf(link);
 if(backup){
+/* 可预览文件给三个按钮：预览 / 下载文件（主链接）/ 备用下载；
+   非可预览文件：下载文件（主链接）/ 备用下载 */
+inner += '</span></span><span class="file-actions">'
++ (preview
+? '<a class="fileact file-link" data-download-post="'+esc(p.id)+'" href="'+esc(link)
++ '" target="_blank" rel="noopener noreferrer" aria-label="预览文件 '
++ esc(f.name) + '">预览</a>'
+: '')
++ '<a class="fileact file-link primary" data-download-post="'+esc(p.id)+'" href="'+esc(link)
++ '" target="_blank" rel="noopener noreferrer" download aria-label="下载文件 '
++ esc(f.name) + '">下载文件</a>'
++ '<a class="fileact backup" data-download-post="'+esc(p.id)+'" href="'+esc(backup)
++ '" target="_blank" rel="noopener noreferrer" download title="主下载慢了点这个" aria-label="备用下载文件 '
++ esc(f.name) + '（主下载慢了点这个）">备用下载</a></span>';
+return '<div class="filechip has-backup'+(prominent? " prominent": "")+'">'
++ inner + '</div>';
+}
+if(preview){
+/* 无备用链接的可预览文件同样给明确的下载按钮，避免以为没有下载链接 */
 inner += '</span></span><span class="file-actions">'
 + '<a class="fileact file-link" data-download-post="'+esc(p.id)+'" href="'+esc(link)
-+ '" target="_blank" rel="noopener noreferrer"'
-+ (preview? "": ' download') + ' aria-label="'
-+ (preview? "预览文件 ": "下载文件 ") + esc(f.name) + '">'
-+ (preview? "预览": "下载文件") + '</a>'
-+ '<a class="fileact backup" data-download-post="'+esc(p.id)+'" href="'+esc(backup)
-+ '" target="_blank" rel="noopener noreferrer" download aria-label="备用下载文件 '
-+ esc(f.name) + '">备用下载（慢了点这个）</a></span>';
++ '" target="_blank" rel="noopener noreferrer" aria-label="预览文件 '
++ esc(f.name) + '">预览</a>'
++ '<a class="fileact file-link primary" data-download-post="'+esc(p.id)+'" href="'+esc(link)
++ '" target="_blank" rel="noopener noreferrer" download aria-label="下载文件 '
++ esc(f.name) + '">下载文件</a></span>';
 return '<div class="filechip has-backup'+(prominent? " prominent": "")+'">'
 + inner + '</div>';
 }
