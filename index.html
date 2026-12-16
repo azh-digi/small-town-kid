@@ -49,6 +49,12 @@
 --cadastre:#7c3aed; --cadastre-bg:#ede9fe;
 --landscape:#059669; --landscape-bg:#d1fae5;
 --orgchem:#6941c6; --orgchem-bg:#ebe9fe;
+--botany2:#15803d; --botany2-bg:#dcfce7;
+--plantprotect:#65a30d; --plantprotect-bg:#ecfccb;
+--agrometeo:#0284c7; --agrometeo-bg:#e0f2fe;
+--bizenglish:#7c3aed; --bizenglish-bg:#ede9fe;
+--agroecology:#059669; --agroecology-bg:#d1fae5;
+--plantphysio:#16a34a; --plantphysio-bg:#dcfce7;
 --other:#54606b; --other-bg:#e8ecef; --pin:#9a5b00; --pin-bg:#fdf0d5;
 --avatar-bg:#f2f2ef; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(30,36,33,.07),0 4px 14px rgba(30,36,33,.05);
@@ -88,6 +94,12 @@
 --cadastre:#c4b5fd; --cadastre-bg:#2e2445;
 --landscape:#6ee7b7; --landscape-bg:#17332a;
 --orgchem:#b7a6f9; --orgchem-bg:#2b2450;
+--botany2:#86efac; --botany2-bg:#1d3326;
+--plantprotect:#bef264; --plantprotect-bg:#2a3312;
+--agrometeo:#7dd3fc; --agrometeo-bg:#17333d;
+--bizenglish:#c4b5fd; --bizenglish-bg:#2e2445;
+--agroecology:#6ee7b7; --agroecology-bg:#17332a;
+--plantphysio:#86efac; --plantphysio-bg:#17301f;
 --other:#a7b4bf; --other-bg:#2a3238; --pin:#e6b95c; --pin-bg:#38300f;
 --avatar-bg:#e8e8e4; --avatar-ink:#111111;
 --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.25);}
@@ -292,6 +304,12 @@ box-shadow:var(--shadow);padding:16px 18px;margin:0 0 16px}
 .b-cadastre{background:var(--cadastre-bg);color:var(--cadastre)}
 .b-landscape{background:var(--landscape-bg);color:var(--landscape)}
 .b-orgchem{background:var(--orgchem-bg);color:var(--orgchem)}
+.b-botany2{background:var(--botany2-bg);color:var(--botany2)}
+.b-plantprotect{background:var(--plantprotect-bg);color:var(--plantprotect)}
+.b-agrometeo{background:var(--agrometeo-bg);color:var(--agrometeo)}
+.b-bizenglish{background:var(--bizenglish-bg);color:var(--bizenglish)}
+.b-agroecology{background:var(--agroecology-bg);color:var(--agroecology)}
+.b-plantphysio{background:var(--plantphysio-bg);color:var(--plantphysio)}
 .b-other{background:var(--other-bg);color:var(--other)}
 .material-card h3{margin:10px 0 6px;font-size:18px;line-height:1.4}
 .titlebtn{background:none;border:0;padding:2px 0;text-align:left;font:inherit;font-weight:700;cursor:pointer}
@@ -875,7 +893,13 @@ var CHANNELS = [
 {id:48, name:"应用统计学", color:"#b54708", cls:"b-appstat"},
 {id:49, name:"地籍管理", color:"var(--cadastre)", cls:"b-cadastre"},
 {id:50, name:"景观生态学", color:"var(--landscape)", cls:"b-landscape"},
-{id:51, name:"有机化学", color:"var(--orgchem)", cls:"b-orgchem"}
+{id:51, name:"有机化学", color:"var(--orgchem)", cls:"b-orgchem"},
+{id:52, name:"植物学2", color:"var(--botany2)", cls:"b-botany2"},
+{id:53, name:"植物保护通论", color:"var(--plantprotect)", cls:"b-plantprotect"},
+{id:54, name:"农业气象学", color:"var(--agrometeo)", cls:"b-agrometeo"},
+{id:55, name:"商务英语听说", color:"var(--bizenglish)", cls:"b-bizenglish"},
+{id:56, name:"农业生态学", color:"var(--agroecology)", cls:"b-agroecology"},
+{id:57, name:"植物生理学", color:"var(--plantphysio)", cls:"b-plantphysio"}
 ];
 var TYPES = ["全部类型","真题","复习提纲","重点笔记","专题资料","课件","题库","互动刷题","其他"];
 var ALIASES = {
@@ -906,7 +930,7 @@ var ALIASES = {
 "C语言程序设计":["C语言", "C程序设计", "程序设计"],
 "园艺学":["园艺"],
 "线性代数":["线代"],
-"体育理论":["体育", "篮球", "篮球课"],
+"体育理论":["体育", "篮球", "篮球课", "网球", "网球课"],
 "工程制图":["工图", "机械制图"],
 "模拟电子技术":["模电", "模拟电子"],
 "高等数学":["高数"],
@@ -923,10 +947,16 @@ var ALIASES = {
 "数据库系统":["数据库", "数据库系统概论"],
 "地籍管理":["地籍"],
 "景观生态学":["景观生态", "景观"],
-"有机化学":["有机"]
+"有机化学":["有机"],
+"植物学2":["植物学二", "植物学II"],
+"植物保护通论":["植保", "植物保护"],
+"农业气象学":["农业气象", "农气"],
+"商务英语听说":["商务英语", "商英"],
+"农业生态学":["农业生态"],
+"植物生理学":["植物生理", "植生"]
 };
 
-/* 资料数据（由管理台同步，getpublishedcontent version 253）：每条含 channel 主科目、
+/* 资料数据（由管理台同步，getpublishedcontent version 270）：每条含 channel 主科目、
 secondaryChannel 副科目（选填）、type 类型、version 版本号、updatedAt 更新时间、
 updateNote 最新更新说明（选填）、yearTerm 年份学期（选填）、chapter 章节专题（选填）、
 source 来源（选填）、verifyStatus 核实状态（选填）、files:[{name,meta,link}]（link 为文件链接，
@@ -954,6 +984,256 @@ detail:"军事理论结课考试复习材料（V2026），共9页。投稿人申
 tags:["复习提纲"],
 files:[{name:"军事理论_结课考试复习材料V2026_wzs.pdf", meta:"PDF · 0.43MB",
 link:"https://azh-digi.github.io/small-town-kid/files/%e5%86%9b%e4%ba%8b%e7%90%86%e8%ae%ba_%e7%bb%93%e8%af%be%e8%80%83%e8%af%95%e5%a4%8d%e4%b9%a0%e6%9d%90%e6%96%99V2026_wzs.pdf"}],
+reviews:[]
+},
+{
+id:"154",
+categoryId:44,
+channel:"微生物学",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-16T02:22:59.672Z",
+publishedAt:"2026-12-16T02:22:59.672Z",
+updatedAt:"2026-12-16T02:22:59.672Z",
+version:1,
+updateNote:"投稿上架",
+chapter:"",
+source:"网易投稿邮箱（收件箱）",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"基础微生物学复习资料",
+desc:"基础微生物学复习资料：投稿人自述较详细，按当年老师划的重点整理，不一定符合每次考试要求。",
+detail:"基础微生物学复习资料：投稿人自述较详细，按当年老师划的重点整理，不一定符合每次考试要求。",
+tags:["复习提纲","基础微生物","微生物学"],
+files:[{name:"微生物学_基础微生物学复习资料_匿名.docx", meta:"DOCX · 6.34MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E5%BE%AE%E7%94%9F%E7%89%A9%E5%AD%A6_%E5%9F%BA%E7%A1%80%E5%BE%AE%E7%94%9F%E7%89%A9%E5%AD%A6%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},
+{
+id:"153",
+categoryId:32,
+channel:"体育理论",
+type:"题库",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-16T02:22:53.169Z",
+publishedAt:"2026-12-16T02:22:53.169Z",
+updatedAt:"2026-12-16T02:22:53.169Z",
+version:1,
+updateNote:"投稿上架",
+chapter:"",
+source:"网易投稿邮箱（收件箱）",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"网球理论题库",
+desc:"网球理论题库：判断、选择等题目及答案整理，适合网球理论考试复习。",
+detail:"网球理论题库：判断、选择等题目及答案整理，适合网球理论考试复习。",
+tags:["其他","网球","体育理论","题库"],
+files:[{name:"体育理论_网球理论题库_匿名.docx", meta:"DOCX · 0.02MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E4%BD%93%E8%82%B2%E7%90%86%E8%AE%BA_%E7%BD%91%E7%90%83%E7%90%86%E8%AE%BA%E9%A2%98%E5%BA%93_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},
+{
+id:"152",
+categoryId:57,
+channel:"植物生理学",
+type:"重点笔记",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-16T02:22:46.614Z",
+publishedAt:"2026-12-16T02:22:46.614Z",
+updatedAt:"2026-12-16T02:22:46.614Z",
+version:1,
+updateNote:"投稿上架",
+chapter:"",
+source:"网易投稿邮箱（收件箱）",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"植物生理学名词解释",
+desc:"植物生理学名词解释：按章节整理，含水分生理、渗透作用、水势等核心概念。",
+detail:"植物生理学名词解释：按章节整理，含水分生理、渗透作用、水势等核心概念。",
+tags:["重点笔记","植物生理学","名词解释"],
+files:[{name:"植物生理学_名词解释_匿名.docx", meta:"DOCX · 0.04MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E6%A4%8D%E7%89%A9%E7%94%9F%E7%90%86%E5%AD%A6_%E5%90%8D%E8%AF%8D%E8%A7%A3%E9%87%8A_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},
+{
+id:"151",
+categoryId:56,
+channel:"农业生态学",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-16T02:22:42.403Z",
+publishedAt:"2026-12-16T02:22:42.403Z",
+updatedAt:"2026-12-16T02:22:42.403Z",
+version:1,
+updateNote:"投稿上架",
+chapter:"",
+source:"网易投稿邮箱（收件箱）",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"农业生态学复习资料",
+desc:"农业生态学复习资料：按章节整理核心概念与要点。投稿人说明为按当年老师划的重点整理，不一定符合每次考试要求。",
+detail:"农业生态学复习资料：按章节整理核心概念与要点。投稿人说明为按当年老师划的重点整理，不一定符合每次考试要求。",
+tags:["复习提纲","农业生态学"],
+files:[{name:"农业生态学_复习资料_匿名.docx", meta:"DOCX · 0.07MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E5%86%9C%E4%B8%9A%E7%94%9F%E6%80%81%E5%AD%A6_%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},
+{
+id:"150",
+categoryId:55,
+channel:"商务英语听说",
+type:"专题资料",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-16T02:22:19.300Z",
+publishedAt:"2026-12-16T02:22:19.300Z",
+updatedAt:"2026-12-16T02:22:19.300Z",
+version:1,
+updateNote:"投稿上架",
+chapter:"",
+source:"网易投稿邮箱（收件箱）",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"商务英语听说口语考试题目",
+desc:"商务英语听说口语考试题目：共25道情景对话题，含求职面试、酒店入住、电话沟通等场景。",
+detail:"商务英语听说口语考试题目：共25道情景对话题，含求职面试、酒店入住、电话沟通等场景。",
+tags:["其他","商务英语听说","口语考试"],
+files:[{name:"商务英语听说_口语考试题目_匿名.pdf", meta:"PDF · 0.10MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E5%95%86%E5%8A%A1%E8%8B%B1%E8%AF%AD%E5%90%AC%E8%AF%B4_%E5%8F%A3%E8%AF%AD%E8%80%83%E8%AF%95%E9%A2%98%E7%9B%AE_%E5%8C%BF%E5%90%8D.pdf"}],
+reviews:[]
+},
+{
+id:"149",
+categoryId:54,
+channel:"农业气象学",
+type:"题库",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-16T02:22:11.230Z",
+publishedAt:"2026-12-16T02:22:11.230Z",
+updatedAt:"2026-12-16T02:22:11.230Z",
+version:1,
+updateNote:"投稿上架",
+chapter:"",
+source:"网易投稿邮箱（收件箱）",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"农业气象学题库",
+desc:"农业气象学题库：问答题及评分规则整理。投稿人提醒考试选择、判断题多来自题库，建议配合知识点一起看。",
+detail:"农业气象学题库：问答题及评分规则整理。投稿人提醒考试选择、判断题多来自题库，建议配合知识点一起看。",
+tags:["其他","农业气象学","题库"],
+files:[{name:"农业气象学_题库_匿名.docx", meta:"DOCX · 0.06MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E5%86%9C%E4%B8%9A%E6%B0%94%E8%B1%A1%E5%AD%A6_%E9%A2%98%E5%BA%93_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},
+{
+id:"148",
+categoryId:54,
+channel:"农业气象学",
+type:"重点笔记",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-16T02:22:06.648Z",
+publishedAt:"2026-12-16T02:22:06.648Z",
+updatedAt:"2026-12-16T02:22:06.648Z",
+version:1,
+updateNote:"投稿上架",
+chapter:"",
+source:"网易投稿邮箱（收件箱）",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"农业气象学整理版知识点",
+desc:"农业气象学整理版知识点：大气分层、太阳高度角、地面辐射、热量收支等重点问题整理，含图示。",
+detail:"农业气象学整理版知识点：大气分层、太阳高度角、地面辐射、热量收支等重点问题整理，含图示。",
+tags:["重点笔记","农业气象学"],
+files:[{name:"农业气象学_整理版知识点_匿名.docx", meta:"DOCX · 8.21MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E5%86%9C%E4%B8%9A%E6%B0%94%E8%B1%A1%E5%AD%A6_%E6%95%B4%E7%90%86%E7%89%88%E7%9F%A5%E8%AF%86%E7%82%B9_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},
+{
+id:"147",
+categoryId:53,
+channel:"植物保护通论",
+type:"重点笔记",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-16T02:22:02.960Z",
+publishedAt:"2026-12-16T02:22:02.960Z",
+updatedAt:"2026-12-16T02:22:02.960Z",
+version:1,
+updateNote:"投稿上架",
+chapter:"",
+source:"网易投稿邮箱（收件箱）",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"植物保护通论重点整理",
+desc:"植物保护通论重点整理：绪论、植物病害等章节核心概念与要点梳理。",
+detail:"植物保护通论重点整理：绪论、植物病害等章节核心概念与要点梳理。",
+tags:["重点笔记","植物保护通论"],
+files:[{name:"植物保护通论_重点整理_匿名.docx", meta:"DOCX · 0.32MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E6%A4%8D%E7%89%A9%E4%BF%9D%E6%8A%A4%E9%80%9A%E8%AE%BA_%E9%87%8D%E7%82%B9%E6%95%B4%E7%90%86_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},
+{
+id:"146",
+categoryId:52,
+channel:"植物学2",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-16T02:21:59.327Z",
+publishedAt:"2026-12-16T02:21:59.327Z",
+updatedAt:"2026-12-16T02:21:59.327Z",
+version:1,
+updateNote:"投稿上架",
+chapter:"",
+source:"网易投稿邮箱（收件箱）",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"植物学II复习资料",
+desc:"植物学II复习资料：名词解释整理，含单体雄蕊、颈卵器、伞形花序等重点。投稿人说明植物学一、二分两学期授课、使用同一本书。",
+detail:"植物学II复习资料：名词解释整理，含单体雄蕊、颈卵器、伞形花序等重点。投稿人说明植物学一、二分两学期授课、使用同一本书。",
+tags:["复习提纲","植物学2"],
+files:[{name:"植物学2_植物学II复习资料_匿名.docx", meta:"DOCX · 0.05MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E6%A4%8D%E7%89%A9%E5%AD%A62_%E6%A4%8D%E7%89%A9%E5%AD%A6II%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99_%E5%8C%BF%E5%90%8D.docx"}],
+reviews:[]
+},
+{
+id:"145",
+categoryId:17,
+channel:"植物学1",
+type:"复习提纲",
+sharer:"匿名",
+isAnonymous:true,
+time:"2026-12-16T02:21:54.826Z",
+publishedAt:"2026-12-16T02:21:54.826Z",
+updatedAt:"2026-12-16T02:21:54.826Z",
+version:1,
+updateNote:"投稿上架",
+chapter:"",
+source:"网易投稿邮箱（收件箱）",
+verifyStatus:"正常",
+linkVerified:false,
+pinned:false,
+title:"植物学I复习资料",
+desc:"植物学I复习资料：名词解释等核心概念整理，含次生结构、早材晚材等重点。投稿人说明植物学一、二分两学期授课、使用同一本书。",
+detail:"植物学I复习资料：名词解释等核心概念整理，含次生结构、早材晚材等重点。投稿人说明植物学一、二分两学期授课、使用同一本书。",
+tags:["复习提纲","植物学1"],
+files:[{name:"植物学1_植物学I复习资料_匿名.docx", meta:"DOCX · 5.89MB",
+link:"https://azh-digi.github.io/small-town-kid/files/%E6%A4%8D%E7%89%A9%E5%AD%A61_%E6%A4%8D%E7%89%A9%E5%AD%A6I%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99_%E5%8C%BF%E5%90%8D.docx"}],
 reviews:[]
 },
 {
@@ -4959,7 +5239,7 @@ return '<div class="empty">'+icon+'<h3>还没有收藏的资料</h3>'
 if(state.view==="files"){
 var filesTitle = state.channel==="全部"? "文件库还是空的": "「"+state.channel+"」还没有文件";
 var filesInvite = state.channel==="全部"
-? "投稿的课程资料、提纲和笔记审核收录后，文件会按四十八个科目汇总到这里，方便一次找齐。"
+? "投稿的课程资料、提纲和笔记审核收录后，文件会按五十四个科目汇总到这里，方便一次找齐。"
 : "这个科目的资料审核收录后，文件会汇总到这里。你手里有的话，发到 digiasen0514@163.com，审核后就收录到这个科目。";
 return '<div class="empty">'+icon+'<h3>'+esc(filesTitle)+'</h3>'
 + '<p>'+filesInvite+'</p>'
