@@ -352,6 +352,9 @@ a.fileact:hover{opacity:.85}
 .fileact.backup{background:var(--surface);border:1px solid var(--line);color:var(--accent)}
 .fileact.backup:hover{border-color:var(--accent);opacity:1}
 a.fileact.primary{background:var(--accent);color:var(--accent-ink)}
+button.fileact{border:0;cursor:pointer;font:inherit;display:inline-flex;
+align-items:center;justify-content:center;min-height:40px}
+button.fileact:hover{opacity:.85}
 @media (max-width:640px){
 .file-actions{flex:1 1 100%;flex-wrap:wrap}
 .filechip.prominent .fileact{padding:8px 14px;font-size:14px}
@@ -420,6 +423,40 @@ dialog{border:1px solid var(--line);border-radius:18px;background:var(--surface)
 color:var(--ink);padding:0;width:min(620px,calc(100vw - 28px));
 max-height:calc(100dvh - 44px)}
 dialog::backdrop{background:rgba(12,16,14,.5)}
+
+/* ---- 文件预览弹层（Office / HTML / 图片 / 压缩包清单） ---- */
+#pvDlg{width:min(960px,calc(100vw - 28px));height:min(88dvh,920px);
+max-height:calc(100dvh - 28px)}
+.pv{display:flex;flex-direction:column;height:100%}
+.pv-head{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;
+border-bottom:1px solid var(--line)}
+.pv-title{flex:1;min-width:0;font-weight:700;font-size:15px;word-break:break-all}
+.pv-close{flex:none;border:1px solid var(--line);background:var(--surface-2);
+color:var(--ink);border-radius:999px;width:44px;height:44px;font-size:16px;
+line-height:1;cursor:pointer}
+.pv-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.pv-status{margin:0;padding:10px 16px;background:var(--accent-bg);
+color:var(--ink);font-size:14px}
+.pv-frame{flex:1;width:100%;min-height:0;border:0;background:var(--surface)}
+.pv-count{margin:0;padding:14px 16px 6px;color:var(--muted);font-size:14px}
+.pv-list{flex:1;min-height:0;overflow:auto;margin:0;padding:0 16px 10px;list-style:none}
+.pv-list li{display:flex;gap:14px;align-items:baseline;padding:9px 2px;
+border-bottom:1px solid var(--line)}
+.pv-list li:last-child{border-bottom:0}
+.pv-list .zname{flex:1;min-width:0;word-break:break-all;font-size:14.5px}
+.pv-list .zsize{flex:none;color:var(--muted);font-size:13px;white-space:nowrap}
+.pv-imgwrap{flex:1;min-height:0;overflow:auto;display:flex;padding:14px;
+background:var(--surface-2)}
+.pv-imgwrap img{margin:auto;max-width:100%;max-height:100%;cursor:zoom-in}
+.pv-imgwrap img.zoomed{max-width:none;max-height:none;cursor:zoom-out}
+.pv-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+padding:12px 14px;border-top:1px solid var(--line);
+padding-bottom:max(12px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.pv-foot .fileact{min-height:44px;padding:10px 20px;font-size:14.5px}
+@media (max-width:640px){
+#pvDlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;
+margin:0;border:0;border-radius:0}
+}
 .dlg{padding:22px;overflow:auto;max-height:calc(100dvh - 44px)}
 .dlg h2{margin:10px 0 8px;font-size:20px;line-height:1.4}
 .dlg .detail{white-space:pre-wrap;margin:14px 0}
@@ -852,6 +889,17 @@ h1{font-size:24px}
 <div class="dlg">
 <button type="button" class="closebtn" id="dlgClose" aria-label="关闭详情">✕</button>
 <div id="dlgBody"></div>
+</div>
+</dialog>
+
+<dialog id="pvDlg" aria-labelledby="pvTitle">
+<div class="pv">
+<div class="pv-head">
+<div class="pv-title" id="pvTitle"></div>
+<button type="button" class="pv-close" id="pvClose" aria-label="关闭预览">✕</button>
+</div>
+<div class="pv-body" id="pvBody"></div>
+<div class="pv-foot" id="pvFoot"></div>
 </div>
 </dialog>
 
@@ -5340,9 +5388,141 @@ function fileExt(name){
 var parts = String(name || "").split(".");
 return parts.length > 1? parts.pop().toLowerCase(): "";
 }
-function isPreviewable(name){
-return ["pdf","png","jpg","jpeg","gif","webp","svg","bmp"].indexOf(fileExt(name)) >= 0;
+
+/* 压缩包内文件清单（按帖子 id 索引）：预览时列出包内文件名与大小 */
+var ZIP_MANIFESTS = {"168":[{"name":"python 程序设计2021.pdf","size":7973546},{"name":"B33F4AADA569C4D5043D3C1706A12D64.jpg","size":2834198},{"name":"E9941834CC703D30009723C277A2567A(1).jpg","size":2372347},{"name":"Python 2023真题(1).pdf","size":2150990},{"name":"Python选择填空题(2) (3)(1).docx","size":1084342},{"name":"Python题库1(1)白皮书电子题库.docx","size":505129},{"name":"python基础练习题100道(1).pdf","size":213568},{"name":"《Python程序设计》习题与答案-python.doc","size":171008},{"name":"answer 20-21-1 COST1120 A.pdf","size":65448},{"name":"1_Python程序设计  I 2022秋A1答案.docx","size":45418}],"169":[{"name":"Python2021A卷..pdf","size":5686450},{"name":"Python2021期末试题 A+B卷 (2)(1).pdf","size":4321810},{"name":"22·23  p1.jpg","size":2570341},{"name":"A7447B3D0ABBE2CAF31120B54F7BB3AF.jpg","size":2282725},{"name":"python 期末复习注意点(1).docx","size":1173773},{"name":"2020秋Python II B卷..pdf","size":675344},{"name":"2020秋Python超详解(1).pdf","size":416981},{"name":"python练习题-答案.docx","size":174052},{"name":"Python练习册熬制版 (2)(1).docx","size":74108},{"name":"answer 20-21-1 COST1120 B.pdf","size":45256}],"167":[{"name":"python(1).pdf","size":21188993}],"163":[{"name":"第00章 导论-习题(2021).pdf","size":396680},{"name":"第01章 需求供给和均衡价格-习题(2021).pdf","size":524142},{"name":"第02章 消费者选择-习题(2022).pdf","size":610660},{"name":"第03章 企业的生产与成本-习题(2022).pdf","size":509473},{"name":"第04章 完全竞争市场-习题(2021).pdf","size":427470},{"name":"第05章 不完全竞争市场-习题(2021).pdf","size":460095},{"name":"第09章 宏观经济的基本指标及其衡量-习题(2022.pdf","size":216375},{"name":"第10章 国民收入的决定：收入-支出模型-习题(.pdf","size":553101},{"name":"第11章 短期国民收入的决定：IS-LM模型-习题(20.pdf","size":364338},{"name":"经济学原理.docx","size":8104511}],"171":[{"name":"题库-2025年新版题库（66页）.pdf","size":1426794},{"name":"题库-大题26道（26页）.pdf","size":827765},{"name":"题库-课后习题及典型题（难度较高183页）(1).pdf","size":3359161}],"170":[{"name":"2 遗传与人类基因组计划 2025.pdf","size":4271139},{"name":"7 生物技术 2025.pdf","size":7021389},{"name":"8 人体健康与疾病预防-1 2025.pdf","size":5889796},{"name":"9 人体健康与疾病预防-2 2025.pdf","size":5670592}],"166":[{"name":"Python复习纲要.docx","size":19239},{"name":"PYTHON知识总结.docx","size":7898609}],"165":[{"name":"9经济学原理（六）完全竞争市场分析.pdf","size":1298571},{"name":"经济学原理.docx","size":18467},{"name":"经济学原理（三）1.pdf","size":1455207},{"name":"经济学题库.docx","size":26763},{"name":"西方经济学原理笔记整理讲解.docx","size":48819},{"name":"西方经济学宏观知识点整理全.docx","size":919068},{"name":"西方经济学笔记_6721719910637_.pic.jpg","size":660109},{"name":"西方经济学笔记_6731719910638_.pic.jpg","size":616211},{"name":"西方经济学笔记_6741719910639_.pic.jpg","size":537640},{"name":"西方经济学笔记_6751719910640_.pic.jpg","size":590500},{"name":"西方经济学笔记_6761719910641_.pic.jpg","size":442306},{"name":"西方经济学笔记_6771719910642_.pic.jpg","size":492348},{"name":"西方经济学笔记_WechatIMG633.jpg","size":613434},{"name":"西方经济学笔记_WechatIMG634.jpg","size":550359},{"name":"西方经济学笔记_WechatIMG635.jpg","size":599083},{"name":"西方经济学笔记_WechatIMG636.jpg","size":518165},{"name":"西方经济学笔记_WechatIMG637.jpg","size":628024}],"164":[{"name":"10经济学原理（七）垄断.pdf","size":1553695},{"name":"11经济学原理（七）垄断竞争与寡头.pdf","size":2981464},{"name":"13经济学原理（九）国民收入核算.pdf","size":2194795},{"name":"14经济学原理（十）简单国民收入决定理论-作业答案 - 副本.pdf","size":1970026},{"name":"15经济学原理（十一）产品市场和货币市场的一般均衡.pdf","size":2349322},{"name":"16经济学原理（十二）宏观经济政策分析.pdf","size":1008979},{"name":"19经济学原理（十五）失业与通货膨胀.pdf","size":1358665},{"name":"1经济学原理（一）经济学十大原理.pdf","size":1515839},{"name":"2020-2021经济学题型概览.pdf","size":426130},{"name":"2021-2022经济学原理试卷.pdf","size":425047},{"name":"2022经济学原理测试.pdf","size":428735},{"name":"2经济学原理（二）供给、需求与市场均衡.pdf","size":1466920},{"name":"3经济学原理（二）弹性及其应用.pdf","size":975920},{"name":"4经济学原理（二）供给、需求与政府政策.pdf","size":855386},{"name":"6经济学原理（三）不确定性和风险.pdf","size":566003},{"name":"7经济学原理（四）生产和企业组织.pdf","size":1445005},{"name":"8经济学原理（五）成本分析.pdf","size":1957393}],"143":[{"name":"土地经济学PPT/1 第一章 导论.pdf","size":2022378},{"name":"土地经济学PPT/2 第二章 人地关系理论.pdf","size":2006545},{"name":"土地经济学PPT/3 第三章 土地市场理论.pdf","size":1850972},{"name":"土地经济学PPT/4 第四章 地租理论.pdf","size":2402623},{"name":"土地经济学PPT/5 第五章 地价理论.pdf","size":1877827},{"name":"土地经济学PPT/6 第六章 外部性理论与土地资源价值.pdf","size":1534676},{"name":"土地经济学PPT/7 第八章 土地资源配置.pdf","size":1500605},{"name":"土地经济学PPT/8 第九章 土地报酬规律与集约利用.pdf","size":1890505},{"name":"土地经济学PPT/9 第十章 规模经济原理与土地规模经营.pdf","size":1446925},{"name":"土地经济学PPT/10 第十一章 土地可持续利用.pdf","size":1880618},{"name":"土地经济学PPT/11 第十三章 土地制度概论.pdf","size":782753},{"name":"土地经济学PPT/12 第十四章 土地产权制度.pdf","size":1819988}],"129":[{"name":"有机化学课件/10 羧酸和羧酸衍生物.ppt","size":2049536},{"name":"有机化学课件/11 取代酸.ppt","size":822272},{"name":"有机化学课件/12 含氮化合物.ppt","size":1829888},{"name":"有机化学课件/13 杂环化合物.PPT.ppt","size":861696},{"name":"有机化学课件/14 脂类化合物.pptx","size":1088680},{"name":"有机化学课件/15 糖类.ppt","size":2512384},{"name":"有机化学课件/16 氨基酸、蛋白质和核酸.ppt","size":2336768},{"name":"有机化学课件/1绪  论.ppt","size":2138624},{"name":"有机化学课件/2 饱和烃.ppt","size":2170368},{"name":"有机化学课件/3 不饱和烃.ppt","size":3434496},{"name":"有机化学课件/4 芳香烃.ppt","size":3104768},{"name":"有机化学课件/5 旋光异构.ppt","size":3659264},{"name":"有机化学课件/7 卤代烃.ppt","size":1125376},{"name":"有机化学课件/8 醇、酚、醚.ppt","size":1649152},{"name":"有机化学课件/9 醛酮醌.ppt","size":1070592}],"128":[{"name":"有机化学试卷/16-17 答案5.jpg","size":3046856},{"name":"有机化学试卷/16-17 答案6.jpg","size":2950362},{"name":"有机化学试卷/16-17 答案7.jpg","size":2458622},{"name":"有机化学试卷/18-19 1.jpg","size":202161},{"name":"有机化学试卷/18-19 2.jpg","size":195599},{"name":"有机化学试卷/18-19 3.jpg","size":207210},{"name":"有机化学试卷/18-19 4.jpg","size":200219},{"name":"有机化学试卷/18-19 5.jpg","size":241708},{"name":"有机化学试卷/18-19 6.jpg","size":54038},{"name":"有机化学试卷/南京农业大学《有机化学》2017-2018学年期末试卷.pdf","size":1563993},{"name":"有机化学试卷/南京农业大学《有机化学》2018-2019学年期末试卷.pdf","size":897369},{"name":"有机化学试卷/南京农业大学《有机化学》2020-2021学年有机化学期末试卷.pdf","size":2024997},{"name":"有机化学试卷/有机化学22-23.pdf","size":3403521}],"127":[{"name":"有机化学试卷/14-15 1.jpg","size":92250},{"name":"有机化学试卷/14-15 2.jpg","size":83357},{"name":"有机化学试卷/14-15 3.jpg","size":58291},{"name":"有机化学试卷/14-15 4.jpg","size":69301},{"name":"有机化学试卷/14-15 5.jpg","size":66911},{"name":"有机化学试卷/14-15 6.jpg","size":64720},{"name":"有机化学试卷/14-15 7.jpg","size":64194},{"name":"有机化学试卷/14-15 8.jpg","size":74951},{"name":"有机化学试卷/15-16 1.jpg","size":254325},{"name":"有机化学试卷/15-16 2.jpg","size":267954},{"name":"有机化学试卷/15-16 3.jpg","size":64194},{"name":"有机化学试卷/15-16 4.jpg","size":74951},{"name":"有机化学试卷/15-16 5.jpg","size":72152},{"name":"有机化学试卷/16-17 答案1.jpg","size":2880237},{"name":"有机化学试卷/16-17 答案2.jpg","size":3044643},{"name":"有机化学试卷/16-17 答案3.jpg","size":2888068},{"name":"有机化学试卷/16-17 答案4.jpg","size":2921503},{"name":"有机化学试卷/2005-2006学年期末试卷/1.png","size":166320},{"name":"有机化学试卷/2005-2006学年期末试卷/2.png","size":169988},{"name":"有机化学试卷/2005-2006学年期末试卷/3.png","size":89963},{"name":"有机化学试卷/2005-2006学年期末试卷/4.png","size":91779},{"name":"有机化学试卷/2005-2006学年期末试卷/5.png","size":163771},{"name":"有机化学试卷/2005-2006学年期末试卷/6.png","size":154943},{"name":"有机化学试卷/2005-2006学年期末试卷/7.png","size":106764},{"name":"有机化学试卷/2005-2006学年期末试卷/8.png","size":53824},{"name":"有机化学试卷/2006-2007学年期末试卷/1.png","size":198958},{"name":"有机化学试卷/2006-2007学年期末试卷/2.png","size":246815},{"name":"有机化学试卷/2006-2007学年期末试卷/3.png","size":146691},{"name":"有机化学试卷/2006-2007学年期末试卷/4.png","size":102997},{"name":"有机化学试卷/2006-2007学年期末试卷/5.png","size":171369},{"name":"有机化学试卷/2006-2007学年期末试卷/6.png","size":108184},{"name":"有机化学试卷/2006-2007学年期末试卷/7.png","size":183545},{"name":"有机化学试卷/2006-2007学年期末试卷/8.png","size":140287},{"name":"有机化学试卷/2006-2007学年期末试卷/9.png","size":106514},{"name":"有机化学试卷/2008-2009学年期末试卷/1.png","size":242952},{"name":"有机化学试卷/2008-2009学年期末试卷/2.png","size":195235},{"name":"有机化学试卷/2008-2009学年期末试卷/3.png","size":249347},{"name":"有机化学试卷/2008-2009学年期末试卷/4.png","size":282318},{"name":"有机化学试卷/2008-2009学年期末试卷/5.png","size":189961},{"name":"有机化学试卷/2008-2009学年期末试卷/6.png","size":189683},{"name":"有机化学试卷/2008-2009学年期末试卷/7.png","size":141570},{"name":"有机化学试卷/2008-2009学年期末试卷/8.png","size":123958},{"name":"有机化学试卷/2008-2009学年期末试卷/9.png","size":105989}],"122":[{"name":"南京农业大学《土地经济学》2021-2022.pdf","size":165782},{"name":"南京农业大学试题《土地经济学》.pdf","size":349648}],"119":[{"name":"17-18(1)线代A.doc","size":255735},{"name":"2013-14(2)答案.pdf","size":194242},{"name":"2015-2016线性代数试卷（有答案）.doc","size":344089},{"name":"2015线代B.doc","size":109386},{"name":"2015线性代数试卷.doc","size":344089},{"name":"线代12-13-1（有答案）.pdf","size":140723},{"name":"线代14-15-1有答案.pdf","size":120351},{"name":"线性代数公式必记.pdf","size":1069684},{"name":"线性代数复习必做之33题.pdf","size":1848604}],"118":[{"name":"新建文件夹/微积分/11-12-2(1).pdf","size":140454},{"name":"新建文件夹/微积分/13-14年第2学期高等数学试题（含答案）(1).pdf","size":143089},{"name":"新建文件夹/微积分/14-15年第2学期高等数学试题（含答案）(1).pdf","size":145191},{"name":"新建文件夹/微积分/15-16第一学期期末试卷（答案）.pdf","size":256795},{"name":"新建文件夹/微积分/16-17高数上学期A卷试题（无答案）.pdf","size":238016},{"name":"新建文件夹/微积分/18-19第一学期高数试卷及参考答案.pdf","size":233192},{"name":"新建文件夹/微积分/19-20-1高数期末（A)卷 (1).pdf","size":165779},{"name":"新建文件夹/微积分/19-20-1高数期末（A)卷.pdf","size":165779},{"name":"新建文件夹/微积分/2.本科一级B试题及答案(1).pdf","size":165513},{"name":"新建文件夹/微积分/2014-2015学年第一学期高等数学期末考试（附答案-2015年1月）.pdf","size":150481},{"name":"新建文件夹/微积分/2016高数期末B卷答案.pdf","size":224416},{"name":"新建文件夹/微积分/2017-2018高数上学期A卷及答案 (1).pdf","size":148196},{"name":"新建文件夹/微积分/2017-2018高数上学期A卷及答案.pdf","size":148196},{"name":"新建文件夹/微积分/2017高数期末卷A.pdf","size":283408},{"name":"新建文件夹/微积分/2018-2019A答案.doc","size":57981},{"name":"新建文件夹/微积分/2018.6高数下期末试卷.pdf","size":333111},{"name":"新建文件夹/微积分/2018.6高数下期末试卷答案(3).pdf","size":235111},{"name":"新建文件夹/微积分/2019-2020-1高数上A 答案.pdf","size":190891},{"name":"新建文件夹/微积分/2019-20高数下B卷.doc","size":208384},{"name":"新建文件夹/微积分/高数16-17-1(1).pdf","size":212100},{"name":"新建文件夹/微积分/高数下2018-2019.doc","size":220672}],"117":[{"name":"新建文件夹/地理信息系统/GIS产品输出类型和常见的输出设备有哪些.docx","size":13233},{"name":"新建文件夹/地理信息系统/GIS系统测试方法有哪些.docx","size":14828},{"name":"新建文件夹/地理信息系统/GIS系统评价应考虑哪些因素？.docx","size":12600},{"name":"新建文件夹/地理信息系统/专题地图的特征和构成要素？.docx","size":11521},{"name":"新建文件夹/地理信息系统/专题地图的表示方法有哪些？.docx","size":11809},{"name":"新建文件夹/地理信息系统/什么是数据库，库中的数据分为几级，文件之间如何联系.docx","size":10444},{"name":"新建文件夹/地理信息系统/什么是数据质量？.docx","size":11350},{"name":"新建文件夹/地理信息系统/什么是游程编码？游程编码的压缩效果与哪些因素有关？.docx","size":13949},{"name":"新建文件夹/地理信息系统/什么是空间数据压缩？常见的矢量数据有损压缩方法有哪些？.docx","size":11951},{"name":"新建文件夹/地理信息系统/什么是空间数据的拓扑关系？.docx","size":10564},{"name":"新建文件夹/地理信息系统/仿射变换的原理及其误差纠正的方法.docx","size":12741},{"name":"新建文件夹/地理信息系统/何为数据质量，如何控制数据质量？.docx","size":10777},{"name":"新建文件夹/地理信息系统/何为空间数据？空间数据采集的任务是什么？.docx","size":12808},{"name":"新建文件夹/地理信息系统/何为高斯—克吕格投影，其投影的基本条件是什么，其长度变形的规律如何？.docx","size":11603},{"name":"新建文件夹/地理信息系统/何谓数据库数据模型？传统模型各适于表达何种逻辑关系？.docx","size":11194},{"name":"新建文件夹/地理信息系统/地图图面一般包括哪些内容，地图图面配置需要注意哪些问题.docx","size":10357},{"name":"新建文件夹/地理信息系统/地图投影的变形有哪几种？.docx","size":12575},{"name":"新建文件夹/地理信息系统/地图投影选择一般要考虑哪些因素？.docx","size":10450},{"name":"新建文件夹/地理信息系统/地理信息的特征有哪些.doc","size":24064},{"name":"新建文件夹/地理信息系统/地理信息系统的构成.docx","size":10930},{"name":"新建文件夹/地理信息系统/地理信息系统通常包含哪些功能？.doc","size":24576},{"name":"新建文件夹/地理信息系统/我国使哪两个坐标系？.docx","size":13550},{"name":"新建文件夹/地理信息系统/比较缓冲区查询与缓冲区分析的概念.docx","size":10600},{"name":"新建文件夹/地理信息系统/空间数据有哪些基本特征？.docx","size":13022},{"name":"新建文件夹/地理信息系统/空间数据类型分类.docx","size":11455},{"name":"新建文件夹/地理信息系统/简述GIS中三维空间分析的主要内容与方法.docx","size":17163},{"name":"新建文件夹/地理信息系统/简述地理信息系统的功能.docx","size":15437},{"name":"新建文件夹/地理信息系统/简述空间数据库的设计步骤.docx","size":14547},{"name":"新建文件夹/地理信息系统/简述空间数据索引及基本类型.docx","size":14340},{"name":"新建文件夹/地理信息系统/试述空间分析的步骤.docx","size":12894},{"name":"新建文件夹/地理信息系统/高斯克吕格投影为什么采用分带投影方法？.docx","size":10303}],"106":[{"name":"习题-SQL.doc","size":59392},{"name":"习题-SQL（修订版）.doc","size":62976},{"name":"习题-设计ER图.doc","size":287744},{"name":"复习题库-关系.doc","size":36864},{"name":"复习题库1.doc","size":228864},{"name":"复习题库1（修订版）.doc","size":211456},{"name":"复习题库2.doc","size":407552},{"name":"复习题库3.doc","size":70144},{"name":"数据库系统概论复习题.doc","size":178176},{"name":"说明.txt","size":580},{"name":"课堂练习.doc","size":28672},{"name":"速成课资料/SQL语言.pdf","size":556949},{"name":"速成课资料/大题解题方法.pdf","size":2078829},{"name":"速成课资料/范式级别判断.pdf","size":87927},{"name":"速成课资料/选填题知识点.pdf","size":747785}],"108":[{"name":"试卷图片01.png","size":707508},{"name":"试卷图片02.png","size":2265262},{"name":"试卷图片03.png","size":2295907},{"name":"试卷图片04.png","size":504281},{"name":"试卷图片05.png","size":917967},{"name":"试卷图片06.png","size":1351247},{"name":"试卷图片07.png","size":1178153},{"name":"试卷图片08.png","size":1107549},{"name":"试卷图片09.png","size":1602370},{"name":"试卷图片10.png","size":832119},{"name":"试卷图片11.png","size":606383},{"name":"试卷图片12.png","size":341711},{"name":"试卷图片13.png","size":1487312},{"name":"试卷图片14.png","size":979850},{"name":"试卷图片15.png","size":807864},{"name":"试卷图片16.png","size":1588401}],"107":[{"name":"真题卷/16-17数据库A.doc","size":80384},{"name":"真题卷/数据库2015下DA.doc","size":54784},{"name":"真题卷/数据库9上A答案.doc","size":46592},{"name":"真题卷/数据库9上试卷.doc","size":62976},{"name":"真题卷/数据库原理A1.doc","size":49152},{"name":"真题卷/数据库原理试题-2013A-含参考答案.doc","size":84411},{"name":"真题卷/数据库原理试题-2014A（只有选择题和填空题答案）.doc","size":67584},{"name":"真题卷/数据库系统试题-2018上A.doc","size":57856},{"name":"真题卷/数据库试卷A.doc","size":75264},{"name":"考前练习卷/考前练习卷01.png","size":554900},{"name":"考前练习卷/考前练习卷02.png","size":291387},{"name":"考前练习卷/考前练习卷03.png","size":236178},{"name":"考前练习卷/考前练习卷04.png","size":358005},{"name":"考前练习卷/考前练习卷05.png","size":382255},{"name":"考前练习卷/考前练习卷06.png","size":507468},{"name":"考前练习卷/考前练习卷07.png","size":831605},{"name":"考前练习卷/考前练习卷08.png","size":381387},{"name":"考前练习卷/考前练习卷09.png","size":347457},{"name":"考前练习卷/考前练习卷10.png","size":365022},{"name":"考前练习卷/考前练习卷11.png","size":446184},{"name":"考前练习卷/考前练习卷12.png","size":450297},{"name":"考前练习卷/考前练习卷13.png","size":319450},{"name":"考前练习卷/考前练习卷14.png","size":426858},{"name":"考前练习卷/考前练习卷15.png","size":566655},{"name":"考前练习卷/考前练习卷16.png","size":486375},{"name":"考前练习卷/考前练习卷17.png","size":395493},{"name":"考前练习卷/考前练习卷18.png","size":541631},{"name":"考前练习卷/考前练习卷19.png","size":440273},{"name":"考前练习卷/考前练习卷20.png","size":508930},{"name":"考前练习卷/考前练习卷21.png","size":336535},{"name":"考前练习卷/考前练习卷22.png","size":422589},{"name":"考前练习卷/考前练习卷23.png","size":495563},{"name":"考前练习卷/考前练习卷24.png","size":379148},{"name":"考前练习卷/考前练习卷25.png","size":450740},{"name":"考前练习卷/考前练习卷26.png","size":431029},{"name":"考前练习卷/考前练习卷27.png","size":255725},{"name":"考前练习卷/考前练习卷28.png","size":373655},{"name":"考前练习卷/考前练习卷29.png","size":333179}],"105":[{"name":"名词解释.docx","size":20160},{"name":"数据库2020题目.pdf","size":2007646},{"name":"数据库打印.docx","size":2276694},{"name":"数据库期末复习整理.docx","size":22408},{"name":"数据库期末复习整理.pdf","size":121607},{"name":"数据库期末复习整理（1）.docx","size":36993},{"name":"数据库真题集.pdf","size":759243},{"name":"数据库知识点（yt）.pdf","size":1919786},{"name":"数据库系统复习资料.pdf","size":1663077},{"name":"数据库系统概论概念合集.docx","size":417775},{"name":"数据库黄.pdf","size":1992726},{"name":"简答题.docx","size":18724}],"104":[{"name":"chapter1-绪论.pptx","size":6309162},{"name":"chapter2-关系数据库.pptx","size":6315012},{"name":"chapter3-1关系数据库标准语言SQL.pptx","size":3815196},{"name":"chapter3-2关系数据库标准语言SQL.pptx","size":856699},{"name":"chapter3-3关系数据库标准语言SQL.pptx","size":506463},{"name":"chapter4-数据库安全性.pptx","size":1045006},{"name":"chapter5-数据库完整性.pptx","size":476245},{"name":"chapter6关系数据库规范化.pptx","size":1805957}],"103":[{"name":"SQL Server数据库实用教程 赵明渊.pdf","size":13028638},{"name":"源代码/商店实验数据库shopexpm建库建表和插入样本数据源代码.txt","size":3076},{"name":"源代码/教学管理数据库teachmanage建库建表和插入样本数据源代码.txt","size":2716},{"name":"源代码/源代码使用说明.docx","size":19082},{"name":"源代码/第10章 事务和锁例题源代码.txt","size":3417},{"name":"源代码/第2章 数据定义例题源代码.txt","size":8595},{"name":"源代码/第3章 数据操纵例题源代码.txt","size":2703},{"name":"源代码/第4章  数据查询源代码.txt","size":6356},{"name":"源代码/第5章 视图和索引例题源代码.txt","size":3245},{"name":"源代码/第6章  数据库程序设计例题源代码.txt","size":8344},{"name":"源代码/第7章 数据库编程技术例题源代码.txt","size":9186},{"name":"源代码/第8章 系统安全管理例题源代码.txt","size":2781},{"name":"源代码/第9章 备份和还原例题源代码.txt","size":2135}],"102":[{"name":"第10章 事务和锁.ppt","size":272384},{"name":"第1章 数据库概述.ppt","size":6696448},{"name":"第2章 数据定义.ppt","size":1959936},{"name":"第3章 数据操纵.ppt","size":1005568},{"name":"第4章 数据查询.ppt","size":421888},{"name":"第5章 视图和索引.ppt","size":595456},{"name":"第6章 数据库程序设计.ppt","size":478720},{"name":"第7章 数据库编程技术.ppt","size":416768},{"name":"第8章 系统安全管理.ppt","size":1387008},{"name":"第9章 备份和还原.ppt","size":899584}],"101":[{"name":"chapter10.pptx","size":562138},{"name":"chapter11并发控制.pptx","size":729016},{"name":"chapter7数据库设计.pptx","size":3261279},{"name":"chapter8数据库编程.pptx","size":3300156},{"name":"chapter9-关系查询处理和查询优化.pptx","size":858597}],"90":[{"name":"马原题库.pdf","size":23161900}],"91":[{"name":"Θ⌐¼σàïµÇ¥Σ╕╗Σ╣ëσƒ║µ£¼σÄƒτÉåσñìΣ╣áµÅÉτ║▓.pdf","size":292931},{"name":"Θ⌐¼σÄƒΣ╣áΘóÿµîçσ»╝-2021Σ┐«Φ«óτëê.pdf","size":556802},{"name":"Θ⌐¼σÄƒσÄåσ╣┤ΦÇâΦ»òΘóÿτ¢«.pdf","size":10047558},{"name":"Θ⌐¼σÄƒσñìΣ╣á.docx","size":63299},{"name":"Θ⌐¼σÄƒσñìΣ╣áΦ╡äµûÖ-20240626.pdf","size":587493},{"name":"Θ⌐¼σÄƒτ╗âΣ╣áµÇ¥ΦÇâΘóÿ∩╝êσÉ½τ¡öµíê∩╝ë.doc","size":211508},{"name":"Θ⌐¼σÄƒΦªüτé╣.docx","size":31063},{"name":"Θ⌐¼σÄƒΦ»╛σÉÄΣ╣áΘóÿ.pdf","size":197615}],"92":[{"name":"南京农业大学马克思主义基本原理2017-2018期末试卷.pdf","size":452824},{"name":"南京农业大学马克思主义基本原理2018-2019期末试卷.pdf","size":460470},{"name":"南京农业大学马克思主义基本原理2018-2019期末试卷-2.pdf","size":508386},{"name":"南京农业大学马克思主义基本原理2021-2022期末试卷.pdf","size":458110},{"name":"南京农业大学马克思主义基本原理2022-2023期末试卷.pdf","size":243496}],"93":[{"name":"马原思维导图2023.pdf","size":455466},{"name":"马原思维导图2024.pdf","size":19044598}],"94":[{"name":"基础生物化学整理(14页).pdf","size":1894668},{"name":"生物化学习题册(48页).pdf","size":877493},{"name":"生物化学名词解释(34页).pdf","size":2663972},{"name":"生物化学学习指导(143页).pdf","size":12812599},{"name":"生物化学梳理(30页).pdf","size":1648796},{"name":"生物化学试卷(70页).pdf","size":6064791}],"95":[{"name":"基础微生物学知识点总结.pdf","size":417080},{"name":"微生物学讲义（带答案）.pdf","size":2059286},{"name":"微生物学试卷.pdf","size":4464495},{"name":"微生物学试卷讲义.pdf","size":4541089},{"name":"微生物考点与名词解释.pdf","size":1360204}],"96":[{"name":"生物统计学(24页).pdf","size":1210823},{"name":"生统名词解释.pdf","size":197629}],"68":[{"name":"1武术.doc","size":79410},{"name":"乒乓球.docx","size":26890},{"name":"体育理论-大一上.docx","size":105540},{"name":"体育舞蹈（新版）.doc","size":1285360},{"name":"体育舞蹈（旧版）.doc","size":4230656},{"name":"体育题库.doc","size":4936704},{"name":"健美操.doc","size":123392},{"name":"健美操.docx","size":30684},{"name":"定向越野.docx","size":17098},{"name":"户外拓展.docx","size":26814},{"name":"拳击题库.docx","size":20539},{"name":"排球理论试题库.doc","size":122368},{"name":"理论考试答案.xls","size":244736},{"name":"瑜伽.doc","size":61440},{"name":"瑜伽题库带答案.docx","size":290329},{"name":"篮球.docx","size":27559},{"name":"网球体育理论考试.doc","size":144384},{"name":"羽毛球（新版）.docx","size":38778},{"name":"羽毛球（旧版）.docx","size":31789},{"name":"舞龙题库.doc","size":30720},{"name":"足球.docx","size":25721},{"name":"跆拳道.doc","size":474624}],"69":[{"name":"2021线性代数A期末考试A卷.pdf","size":201632},{"name":"2021线性代数A期末考试A卷答案.pdf","size":194675},{"name":"2022线性代数A期末考试A卷.pdf","size":220769},{"name":"2022线性代数A期末考试A卷答案.pdf","size":310362},{"name":"2023线性代数A期末考试A卷.pdf","size":256887},{"name":"2023线性代数A期末考试A卷答案.pdf","size":319220}],"74":[{"name":"任务1   机械AutoCAD绘图环境设置.ppt","size":2251264},{"name":"任务10 装配图的绘制  .ppt","size":1027072},{"name":"任务2  基本几何图形的绘制 .ppt","size":1435136},{"name":"任务3   复杂几何图形的绘制.ppt","size":1200640},{"name":"任务4  平面图形的尺寸标注.ppt","size":763392},{"name":"任务5  标准件与常用件的绘制  .ppt","size":2112000},{"name":"任务6  轴套类零件图的绘制  .ppt","size":935936},{"name":"任务7  盘盖类零件图的绘制.ppt","size":640512},{"name":"任务8  叉架类零件图的绘制 .ppt","size":643072},{"name":"任务9  箱体类零件图的绘制  .ppt","size":1000960}],"70":[{"name":"0607 (1).pdf","size":285204},{"name":"0607 (2).pdf","size":260373},{"name":"0607 (3).pdf","size":374139},{"name":"0607 (4).pdf","size":202273},{"name":"06电路试卷B.doc","size":371200},{"name":"06电路试卷B.pdf","size":210204},{"name":"11电路试卷.doc","size":768512},{"name":"11电路试卷.pdf","size":686516},{"name":"14╡τ┬╖.doc","size":214528},{"name":"14电路.doc","size":210938},{"name":"14电路.pdf","size":301791},{"name":"17-18电路试卷.pdf","size":864896},{"name":"2012-2013电路试卷(A卷)答案.doc","size":2657280},{"name":"2012-2013电路试卷(A卷)答案.pdf","size":248358},{"name":"2012-2013电路试卷A卷.doc","size":714752},{"name":"2012-2013电路试卷A卷.pdf","size":321061},{"name":"2013-2014╡τ┬╖╞┌─⌐┐╝╩╘╩╘╛φ(B╛φ)┤≡░╕.doc","size":141824},{"name":"2013-2014╡τ┬╖╩╘╛φB╛φ 2.doc","size":95232},{"name":"2013-2014电路期末考试试卷(B卷)答案.doc","size":148264},{"name":"2013-2014电路期末考试试卷(B卷)答案.pdf","size":300053},{"name":"2013-2014电路试卷B卷 2.doc","size":514128},{"name":"2013-2014电路试卷B卷 2.pdf","size":267832},{"name":"2015-2016╤º─Ω╥╗╤º╞┌╡τ(B╛φ┤≡░╕ú⌐(2).DOC","size":61952},{"name":"2015-2016学年一学期电(B卷答案）(2).DOC","size":51296},{"name":"2015-2016学年一学期电(B卷答案）(2).pdf","size":216505},{"name":"2015-2016第一学期电路A卷.doc","size":112038},{"name":"2015-2016第一学期电路A卷.pdf","size":270959},{"name":"2015-2016第一学期电路B卷.pdf","size":170666},{"name":"2017电路A(12.25).doc","size":304262},{"name":"2017电路A(12.25).pdf","size":375087},{"name":"2017电路A答案.docx","size":172703},{"name":"2017电路A答案.pdf","size":457204},{"name":"2017电路理论试卷B.doc","size":65024},{"name":"2017电路理论试卷B.pdf","size":248403},{"name":"2018─Ω╡τ┬╖└φ┬█a.doc","size":1648841},{"name":"2018─Ω╡τ┬╖└φ┬█a┤≡░╕.doc","size":2432717},{"name":"2019─Ω╡τ┬╖A╛φ┤≡░╕.wps","size":1466368},{"name":"2019─Ω╡τ┬╖└φ┬█A╓╒╕σ.pdf","size":375569},{"name":"╡τ┬╖╩╘╛φ.rar","size":2212529},{"name":"电路A.doc","size":650240},{"name":"电路A答案.doc","size":536576},{"name":"电路B.doc","size":1408000},{"name":"电路B答案.doc","size":1428992},{"name":"电路试卷06-07.pdf","size":2045711},{"name":"电路试卷06A.doc","size":557568},{"name":"电路试卷06A.pdf","size":214539},{"name":"电路试卷07A.doc","size":1847296},{"name":"电路试卷07A.pdf","size":289577},{"name":"电路试卷12B.doc","size":1553408},{"name":"电路试卷12B.pdf","size":393966},{"name":"电路试卷2013-2014年A卷.wps.doc","size":614912},{"name":"电路试卷2013-2014年A卷.wps.pdf","size":303677}],"73":[{"name":"高数下.zip","size":2463579}],"71":[{"name":"期末考试复习.docx","size":13370},{"name":"机械制图选择题.pdf","size":135256},{"name":"机械制图选择题1_答案.pdf","size":142673},{"name":"第八章零件图-答案.pdf","size":641504},{"name":"装配图习题 - 答案.pdf","size":4802144},{"name":"读装配图答案.docx","size":58983},{"name":"读装配图练习.pdf","size":367827},{"name":"读零件图_答案.pdf","size":1771943}],"67":[{"name":"物理往年试卷.rar","size":2993171}],"36":[{"name":"试卷/09-10.pdf","size":151885},{"name":"试卷/10-11.pdf","size":128492},{"name":"试卷/12-13.pdf","size":151622},{"name":"试卷/13-14答案（无试卷）.pdf","size":220924},{"name":"试卷/14-15.pdf","size":160650},{"name":"试卷/14年概率统计期末试卷（无答案）.pdf","size":153415},{"name":"试卷/15-16.pdf","size":179404},{"name":"试卷/16-17.pdf","size":224866},{"name":"试卷/16-17答案.pdf","size":264397},{"name":"试卷/17-18.pdf","size":299922},{"name":"试卷/17-18答案.pdf","size":424895},{"name":"试卷/18-19.pdf","size":309991},{"name":"试卷/18-19期中（无答案）.pdf","size":175016},{"name":"试卷/18-19答案.pdf","size":246541},{"name":"试卷/20-21.pdf","size":304152},{"name":"试卷/20-21答案.pdf","size":437131}]};
+function previewKind(p, f){
+var ext = fileExt(f.name);
+if(ext === "pdf") return "pdf";
+if(["doc","docx","xls","xlsx","ppt","pptx"].indexOf(ext) >= 0) return "office";
+if(ext === "zip"){
+var list = ZIP_MANIFESTS[p.id];
+return (list && list.length)? "zip": "";
 }
+if(ext === "html" || ext === "htm") return "html";
+if(["jpg","jpeg","png","gif","webp","bmp","svg"].indexOf(ext) >= 0) return "image";
+return "";
+}
+function humanSize(n){
+n = Number(n) || 0;
+if(n < 1024) return n + " B";
+var units = ["KB","MB","GB"];
+var v = n;
+for(var i = 0; i < units.length; i++){
+v = v / 1024;
+if(v < 1024 || i === units.length - 1){
+return (Math.round(v * 10) / 10) + " " + units[i];
+}
+}
+return n + " B";
+}
+var pvTimer = null;
+function openPreview(p, f){
+var kind = previewKind(p, f);
+if(!kind || kind === "pdf") return;
+var link = fileLinkOf(p, f);
+if(!link) return;
+var backup = backupLinkOf(link);
+recordStat("download", p.id);
+document.getElementById("pvTitle").textContent = f.name;
+var body = document.getElementById("pvBody");
+var foot = document.getElementById("pvFoot");
+var downloadBtn = '<a class="fileact file-link primary" data-download-post="'
++ esc(p.id) + '" href="' + esc(link)
++ '" target="_blank" rel="noopener noreferrer" download aria-label="下载文件 '
++ esc(f.name) + '">下载文件</a>';
+var backupBtn = backup
+? '<a class="fileact backup" data-download-post="' + esc(p.id)
++ '" href="' + esc(backup)
++ '" target="_blank" rel="noopener noreferrer" download title="主下载慢了点这个"'
++ ' aria-label="备用下载文件 ' + esc(f.name)
++ '（主下载慢了点这个）">备用下载</a>'
+: "";
+if(kind === "zip"){
+var list = ZIP_MANIFESTS[p.id] || [];
+var total = 0;
+list.forEach(function(e){ total += Number(e.size) || 0;});
+body.innerHTML = '<p class="pv-count">共 ' + list.length + ' 个文件 · 合计 '
++ humanSize(total) + '</p><ul class="pv-list">'
++ list.map(function(e){
+return '<li><span class="zname">' + esc(e.name)
++ '</span><span class="zsize">' + humanSize(e.size) + '</span></li>';
+}).join("") + '</ul>';
+foot.innerHTML = downloadBtn + backupBtn;
+} else if(kind === "image"){
+body.innerHTML = '<p class="pv-status" id="pvStatus">正在打开预览…</p>'
++ '<div class="pv-imgwrap"><img id="pvImg" src="' + esc(link)
++ '" alt="' + esc(f.name) + '"></div>';
+foot.innerHTML = downloadBtn + backupBtn;
+var img = document.getElementById("pvImg");
+var imgStatus = document.getElementById("pvStatus");
+img.addEventListener("load", function(){
+imgStatus.textContent = "点图片可以放大，再点一下缩小。";
+});
+img.addEventListener("error", function(){
+imgStatus.textContent = "图片没打开，可以直接下载文件看。";
+});
+img.addEventListener("click", function(){
+img.classList.toggle("zoomed");
+});
+} else {
+/* Office 文档走微软在线查看器，HTML 直接打开原链接 */
+var src = kind === "office"
+? "https://view.officeapps.live.com/op/view.aspx?src="
++ encodeURIComponent(link)
+: link;
+body.innerHTML = '<p class="pv-status" id="pvStatus">正在打开预览…</p>'
++ '<iframe class="pv-frame" id="pvFrame" src="' + esc(src)
++ '" title="预览 ' + esc(f.name) + '" allowfullscreen></iframe>';
+foot.innerHTML = (kind === "html"
+? '<a class="fileact file-link primary" href="' + esc(link)
++ '" target="_blank" rel="noopener noreferrer" aria-label="在新窗口打开 '
++ esc(f.name) + '">打开做题</a>'
++ downloadBtn.replace("file-link primary", "file-link")
+: downloadBtn + backupBtn);
+var frame = document.getElementById("pvFrame");
+var status = document.getElementById("pvStatus");
+if(pvTimer) clearTimeout(pvTimer);
+pvTimer = setTimeout(function(){
+status.textContent = "预览打开得有点慢，可能是网络或文件较大。可以再等一下，也可以直接下载文件看。";
+}, 20000);
+frame.addEventListener("load", function(){
+/* 跨域 iframe 分不清加载成功还是错误页：留一句提示，几秒后自动收起，
+   底部下载按钮一直在，不会白屏卡死 */
+status.textContent = "如果预览一直没出来，可以直接下载文件看。";
+if(pvTimer) clearTimeout(pvTimer);
+pvTimer = setTimeout(function(){ status.hidden = true;}, 8000);
+});
+}
+var dlg = document.getElementById("pvDlg");
+if(typeof dlg.showModal === "function"){
+if(!dlg.open) dlg.showModal();
+} else dlg.setAttribute("open", "");
+}
+document.getElementById("pvClose").addEventListener("click", function(){
+document.getElementById("pvDlg").close();
+});
+document.getElementById("pvDlg").addEventListener("click", function(ev){
+if(ev.target === this) this.close();
+});
+document.getElementById("pvDlg").addEventListener("close", function(){
+if(pvTimer){ clearTimeout(pvTimer); pvTimer = null;}
+document.getElementById("pvBody").innerHTML = "";
+document.getElementById("pvFoot").innerHTML = "";
+});
+document.addEventListener("click", function(ev){
+var btn = ev.target && ev.target.closest
+? ev.target.closest("button[data-preview-post]"): null;
+if(!btn) return;
+var post = null;
+POSTS.forEach(function(x){
+if(x.id === btn.getAttribute("data-preview-post")) post = x;
+});
+if(!post) return;
+var idx = Number(btn.getAttribute("data-preview-file")) || 0;
+var file = (post.files || [])[idx];
+if(file) openPreview(post, file);
+});
 
 function badgesHtml(p, includeVerify){
 var badges = "";
@@ -5358,34 +5538,44 @@ badges += '<span class="badge '+((vs === "已修订" || vs === "正常")? "b-ver
 }
 return badges;
 }
-function fileChipHtml(p, f, prominent){
+function fileChipHtml(p, f, prominent, fileIdx){
 var ext = (fileExt(f.name) || "文件").toUpperCase().slice(0,4);
 var link = fileLinkOf(p, f);
-var preview = isPreviewable(f.name);
-var online = fileExt(f.name) === "html" || fileExt(f.name) === "htm";
+var kind = previewKind(p, f);
 var meta = f.meta || (ext + (f.size? " · " + f.size: ""));
 var inner = '<span class="fileicon">'+esc(ext)+'</span>'
 + '<span class="fmain"><span class="fname">'+esc(f.name)+'</span><br>'
 + '<span class="fmeta">'+esc(meta);
 if(link){
-if(online){
-/* HTML 互动页：点开直接在线使用，不是下载文件，也不给备用下载 */
-inner += '</span></span>'
-+ '<span class="fileact">打开做题</span>';
-return '<a class="filechip file-link'+(prominent? " prominent": "")+'" href="'+esc(link)
+/* 预览按钮：PDF 直接新窗口打开（不变），Office / 压缩包 / HTML / 图片
+   在页内弹层预览；无清单的压缩包和不支持预览的格式不给预览按钮 */
+var previewBtn = "";
+if(kind === "pdf"){
+previewBtn = '<a class="fileact file-link" data-download-post="'+esc(p.id)
++ '" href="'+esc(link)
++ '" target="_blank" rel="noopener noreferrer" aria-label="预览文件 '
++ esc(f.name) + '">预览</a>';
+} else if(kind){
+previewBtn = '<button type="button" class="fileact" data-preview-post="'
++ esc(p.id) + '" data-preview-file="' + (fileIdx || 0)
++ '" aria-label="预览文件 ' + esc(f.name) + '">预览</button>';
+}
+if(kind === "html"){
+/* HTML 互动页：可弹层预览，也可新窗口打开做题，不给备用下载 */
+inner += '</span></span><span class="file-actions">'
++ previewBtn
++ '<a class="fileact file-link primary" href="'+esc(link)
 + '" target="_blank" rel="noopener noreferrer" aria-label="打开互动题库 '
-+ esc(f.name) + '（在线做题，不是下载文件）">' + inner + '</a>';
++ esc(f.name) + '（在线做题，不是下载文件）">打开做题</a></span>';
+return '<div class="filechip has-backup'+(prominent? " prominent": "")+'">'
++ inner + '</div>';
 }
 var backup = backupLinkOf(link);
 if(backup){
 /* 可预览文件给三个按钮：预览 / 下载文件（主链接）/ 备用下载；
-   非可预览文件：下载文件（主链接）/ 备用下载 */
+   不可预览文件：下载文件（主链接）/ 备用下载 */
 inner += '</span></span><span class="file-actions">'
-+ (preview
-? '<a class="fileact file-link" data-download-post="'+esc(p.id)+'" href="'+esc(link)
-+ '" target="_blank" rel="noopener noreferrer" aria-label="预览文件 '
-+ esc(f.name) + '">预览</a>'
-: '')
++ previewBtn
 + '<a class="fileact file-link primary" data-download-post="'+esc(p.id)+'" href="'+esc(link)
 + '" target="_blank" rel="noopener noreferrer" download aria-label="下载文件 '
 + esc(f.name) + '">下载文件</a>'
@@ -5395,12 +5585,10 @@ inner += '</span></span><span class="file-actions">'
 return '<div class="filechip has-backup'+(prominent? " prominent": "")+'">'
 + inner + '</div>';
 }
-if(preview){
+if(kind){
 /* 无备用链接的可预览文件同样给明确的下载按钮，避免以为没有下载链接 */
 inner += '</span></span><span class="file-actions">'
-+ '<a class="fileact file-link" data-download-post="'+esc(p.id)+'" href="'+esc(link)
-+ '" target="_blank" rel="noopener noreferrer" aria-label="预览文件 '
-+ esc(f.name) + '">预览</a>'
++ previewBtn
 + '<a class="fileact file-link primary" data-download-post="'+esc(p.id)+'" href="'+esc(link)
 + '" target="_blank" rel="noopener noreferrer" download aria-label="下载文件 '
 + esc(f.name) + '">下载文件</a></span>';
@@ -5408,11 +5596,10 @@ return '<div class="filechip has-backup'+(prominent? " prominent": "")+'">'
 + inner + '</div>';
 }
 inner += '</span></span>'
-+ '<span class="fileact">'+(preview? "预览": "下载文件")+'</span>';
++ '<span class="fileact">下载文件</span>';
 return '<a class="filechip file-link'+(prominent? " prominent": "")+'" data-download-post="'+esc(p.id)+'" href="'+esc(link)
-+ '" target="_blank" rel="noopener noreferrer"'
-+ (preview? "": ' download') + ' aria-label="'
-+ (preview? "预览文件 ": "下载文件 ") + esc(f.name) + '">' + inner + '</a>';
++ '" target="_blank" rel="noopener noreferrer" download aria-label="'
++ "下载文件 " + esc(f.name) + '">' + inner + '</a>';
 }
 inner += " · " + (p.example
 ? "示例占位，正式上架后可点开预览 / 下载"
@@ -5429,7 +5616,7 @@ return '<div class="filechip'+(prominent? " prominent": "")+'">'
 + '<span class="fmeta">这份资料的文件链接还没补上，联系 asen。</span></span>'
 + '<span class="fileact pending">文件待补充</span></div>';
 }
-return files.map(function(f){ return fileChipHtml(p, f, prominent);}).join("");
+return files.map(function(f, i){ return fileChipHtml(p, f, prominent, i);}).join("");
 }
 function fixMailto(p){
 return "mailto:digiasen0514@163.com";
@@ -5655,7 +5842,7 @@ function fileRowHtml(p, f){
 return '<article class="material-card file-row">'
 + '<div class="card-top"><span class="badges">'+badgesHtml(p,false)+'</span>'
 + '<span class="byline">分享人：'+esc(p.sharer)+'</span></div>'
-+ fileChipHtml(p, f, false)
++ fileChipHtml(p, f, false, (p.files || []).indexOf(f))
 + '<p class="from">来自资料：'+hl(p.title)
 + ' · 更新 '+esc(formatDate(p))+" · "+esc(versionLabel(p))+" · "
 + ratingSummaryHtml(ratingSummary([p]), "rating", p.example) + '</p>'
