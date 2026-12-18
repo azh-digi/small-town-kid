@@ -5048,17 +5048,38 @@ if(timer) clearTimeout(timer);
 throw err;
 });
 }
+/* Supabase 单次最多返回 1000 行，超过的行会被静默截掉。
+需要拉全的查询（统计行、单帖评价）按每页 1000 行分页拉完再用；
+baseUrl 必须自带稳定排序，否则翻页会漏行或重复。
+任一页失败就整体抛错，调用方按失败处理，不拿半截数据冒充完整结果。 */
+function fetchAllCommentRows(baseUrl){
+var pageSize = 1000;
+var rows = [];
+var offset = 0;
+function nextPage(){
+var url = baseUrl + "&limit=" + pageSize + "&offset=" + offset;
+return fetchWithTimeout(url, {headers: supabaseHeaders()})
+.then(function(res){
+if(!res.ok) throw new Error("comments load failed: " + res.status);
+return res.json();
+})
+.then(function(page){
+if(!Array.isArray(page)) throw new Error("comments load failed: bad payload");
+rows = rows.concat(page);
+if(page.length < pageSize) return rows;
+offset += pageSize;
+return nextPage();
+});
+}
+return nextPage();
+}
 function fetchReviews(p){
 var st = reviewState(p);
 if(st.loading && st.promise) return st.promise;
 st.loading = true;
 var url = SUPABASE_COMMENTS_URL + "?page_id=eq.post-" + encodeURIComponent(p.id)
-+ "&select=*&order=created_at.desc";
-st.promise = fetchWithTimeout(url, {headers: supabaseHeaders()})
-.then(function(res){
-if(!res.ok) throw new Error("comments load failed: " + res.status);
-return res.json();
-})
++ "&select=*&order=created_at.desc,id.desc";
+st.promise = fetchAllCommentRows(url)
 .then(function(rows){
 st.items = (Array.isArray(rows)? rows: []).map(normalizeReview);
 st.error = false;
@@ -5248,12 +5269,8 @@ renderLeaderboard();
 }
 function loadStats(){
 var url = SUPABASE_COMMENTS_URL
-+ "?select=page_id&page_id=like.stat-*&limit=10000";
-fetchWithTimeout(url, {headers: supabaseHeaders()})
-.then(function(res){
-if(!res.ok) throw new Error("stats load failed: " + res.status);
-return res.json();
-})
++ "?select=page_id&page_id=like.stat-*&order=id.asc";
+fetchAllCommentRows(url)
 .then(function(rows){
 var known = {};
 POSTS.forEach(function(p){ known[p.id] = true;});
